@@ -1,0 +1,10 @@
+name = "thaisnap-ai"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "."
+
+# Set secret keys in Cloudflare Dashboard -> Workers & Pages -> thaisnap-ai -> Settings -> Variables and Secrets:
+#   GEMINI_API_KEY        = "AIzaSy..."                     (from Google AI Studio)
+#   PASS_SIGNING_SECRET   = "any-random-32-char-password"   (signs 14-day & 365-day Pass Codes without a database)
+#   STRIPE_SECRET_KEY     = "sk_live_..."                   (optional: if using Stripe Payment Links)
+#   LEMONSQUEEZY_STORE_ID = "12345"                         (optional: if using Lemon Squeezy License Keys)
+#   PROMO_PASS_CODE       = "CREATORVIP"                    (optional: free code for TikTok/IG creators)

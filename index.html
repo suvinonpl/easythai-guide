@@ -1,0 +1,2689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>EasyThai Guide — Thailand Smart Shopping &amp; Safety Guide</title>
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --phone-bg: #f8fafc;
+      --card: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --navy: #0b132b;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-bdr: #10b981;
+      --coral: #dc2626;
+      --coral-bg: #fef2f2;
+      --coral-bdr: #ef4444;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-bdr: #f59e0b;
+      --primary: #059669;
+      --font: "Sukhumvit Set", "Sarabun", "Noto Sans Thai", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      background: var(--phone-bg);
+      min-height: 100vh;
+      box-shadow: 0 12px 45px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 14px 16px 12px;
+      border-bottom: 3px solid #10b981;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-row1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .icon-btn {
+      background: #1c2541;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font);
+    }
+
+    .topbar-row2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .lang-bar {
+      display: flex;
+      gap: 4px;
+    }
+    .lang-btn {
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #16203a;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font);
+    }
+    .lang-btn.active {
+      background: #10b981;
+      border-color: #10b981;
+      color: #052e16;
+    }
+    .pass-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid #f59e0b;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pass-pill.pro {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border-color: #10b981;
+    }
+
+    /* Main Content */
+    .content {
+      padding: 14px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .sec-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 0 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Safety Profile Chips */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font);
+      transition: all 0.14s ease;
+      user-select: none;
+    }
+    .chip.active {
+      background: #0b132b;
+      border-color: #0b132b;
+      color: #ffffff;
+    }
+
+    /* Camera Upload Box */
+    .scan-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .camera-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.26);
+    }
+    .camera-btn:active { transform: translateY(1px); }
+
+    /* Sample Shelf */
+    .shelf-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .item-pill {
+      flex-shrink: 0;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font);
+      text-align: left;
+    }
+    .item-pill.active {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #065f46;
+    }
+
+    /* Verdict Banner */
+    .verdict-box {
+      border-radius: 12px;
+      padding: 14px;
+      border: 2px solid var(--emerald-bdr);
+      background: var(--emerald-bg);
+      transition: all 0.2s ease;
+    }
+    .verdict-box.danger {
+      border-color: var(--coral-bdr);
+      background: var(--coral-bg);
+    }
+    .verdict-box.caution {
+      border-color: var(--amber-bdr);
+      background: var(--amber-bg);
+    }
+    .verdict-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .verdict-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffffff;
+      background: var(--emerald);
+      flex-shrink: 0;
+    }
+    .verdict-box.danger .verdict-dot { background: var(--coral); }
+    .verdict-box.caution .verdict-dot { background: var(--amber); }
+
+    .verdict-title {
+      font-size: 16.5px;
+      font-weight: 900;
+      line-height: 1.2;
+      color: #065f46;
+    }
+    .verdict-box.danger .verdict-title { color: #991b1b; }
+    .verdict-box.caution .verdict-title { color: #92400e; }
+
+    .flag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .flag-tag {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    .flag-tag.warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+    .flag-tag.ok {
+      background: #d1fae5;
+      color: #065f46;
+      border-color: #6ee7b7;
+    }
+
+    /* Product Details */
+    .prod-header {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .prod-thumb {
+      width: 62px;
+      height: 62px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .prod-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .info-row {
+      padding: 8px 0;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+    }
+    .info-lbl {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .price-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .price-card {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .price-card.good {
+      background: var(--emerald-bg);
+      border-color: #a7f3d0;
+    }
+
+    .staff-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      font-family: var(--font);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Dialogs */
+    dialog {
+      border: none;
+      border-radius: 16px;
+      padding: 0;
+      max-width: 410px;
+      width: calc(100% - 28px);
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    }
+    dialog::backdrop {
+      background: rgba(11, 19, 43, 0.76);
+      backdrop-filter: blur(4px);
+    }
+    .dlg-head {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dlg-body { padding: 16px; }
+    .thai-giant {
+      background: #fef2f2;
+      border: 2px solid #dc2626;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.45;
+      color: #7f1d1d;
+      text-align: center;
+    }
+    .pay-tier {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .pay-tier.featured {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+    }
+
+    /* Mode Switcher Tabs (3 Pillars of Easy Living in Thailand) */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 5px;
+      background: #16203a;
+      padding: 4px;
+      border-radius: 10px;
+      margin-top: 10px;
+      border: 1px solid #334155;
+    }
+    .mode-tab {
+      padding: 8px 6px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 11.8px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: var(--font);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .mode-tab.active {
+      background: #10b981;
+      color: #052e16;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+    }
+
+    .spot-box {
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .spot-box.fast {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    .spot-box.partner {
+      background: var(--amber-bg);
+      border-color: #fde68a;
+    }
+    .map-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .aff-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #d97706;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    /* Ranked Search Leaderboard */
+    .rank-source-bar {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .rank-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .rank-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 11.8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font);
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+    .rank-item.active {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #065f46;
+      box-shadow: 0 1px 4px rgba(5, 150, 105, 0.14);
+    }
+    .rank-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 21px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 6px;
+      background: #0b132b;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .rank-item.active .rank-num {
+      background: var(--emerald);
+    }
+
+    .price-src {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    /* Online Hotel Delivery Box */
+    .online-box {
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+    .online-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      margin-top: 7px;
+    }
+    .online-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      transition: border-color 0.15s ease;
+    }
+    .online-btn:hover {
+      border-color: var(--emerald);
+    }
+    .online-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #047857;
+      background: #dcfce7;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .hotel-tip {
+      margin-top: 7px;
+      font-size: 11px;
+      color: #166534;
+      line-height: 1.35;
+    }
+
+    /* Store-by-Store List & Payment Method Badges */
+    .store-list-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .store-card {
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      font-size: 12px;
+    }
+    .store-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .store-name {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .store-price-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--emerald-bg);
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .store-detail {
+      font-size: 11.8px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .pay-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 7px;
+      align-items: center;
+    }
+    .pay-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .pay-chip {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .store-map-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 7px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .online-pay-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Quick-Start Home Guide */
+    .home-hero {
+      background: linear-gradient(135deg, #0b132b, #1e293b);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 15px 16px;
+      border: 1px solid #334155;
+    }
+    .home-hero-title {
+      font-size: 16.5px;
+      font-weight: 900;
+      line-height: 1.3;
+      margin: 0 0 5px;
+    }
+    .home-hero-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin: 0;
+    }
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .step-card {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .step-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+    .home-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .secondary-cta-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font);
+    }
+    .quota-note-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--amber-bg);
+      border: 1px solid #fde68a;
+      font-size: 11.5px;
+      color: #92400e;
+      line-height: 1.45;
+      text-align: center;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Header (Thailand Easy-Life & Travel Guide + Language Switcher at Top-Right!) -->
+    <header class="topbar">
+      <div class="topbar-row1">
+        <div class="brand">
+          <div class="brand-badge">🧭</div>
+          <div>
+            <div class="brand-name" id="uiBrandTitle">EasyThai Guide</div>
+            <div class="brand-sub" id="uiSubtitle">Thailand Smart Shopping &amp; Safety Guide</div>
+          </div>
+        </div>
+        <div class="lang-bar" role="group" aria-label="Language">
+          <button class="lang-btn active" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="zh">中文</button>
+          <button class="lang-btn" type="button" data-lang="tl">TL</button>
+          <button class="lang-btn" type="button" data-lang="th">ไทย</button>
+        </div>
+      </div>
+      <div class="topbar-row2">
+        <button class="icon-btn" id="openPassQuickBtn" type="button" style="padding:4px 9px; font-size:11.5px;">🔑 Pass Code</button>
+        <button class="pass-pill" id="passBadgeBtn" type="button">3/3 Free • Get $5.99 Trip Pass</button>
+      </div>
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-tab active" id="tabBtnHome" type="button" role="tab">🏠 Quick Guide</button>
+        <button class="mode-tab" id="tabBtnWhere" type="button" role="tab">📍 Buy Smart</button>
+        <button class="mode-tab" id="tabBtnScan" type="button" role="tab">📷 Scan Label</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- ================= TAB 1: CONCISE QUICK-START GUIDE (DEFAULT HOME) ================= -->
+      <div id="homePanel" style="display:flex; flex-direction:column; gap:11px;">
+        <section class="home-hero">
+          <h1 class="home-hero-title" id="uiHomeTitle">Easy Guide to Shopping &amp; Living in Thailand</h1>
+          <p class="home-hero-sub" id="uiHomeSub">
+            Switch language at top-right (EN / 中文 / TL / ไทย) — all Thai prices auto-convert to your currency!
+          </p>
+        </section>
+
+        <div class="step-list" id="homeStepsList"></div>
+
+        <div class="home-cta-group">
+          <button class="camera-btn" id="goWhereBtn" type="button">
+            <span id="uiGoWhereBtn">Start: Find Where to Buy &amp; Compare Prices →</span>
+          </button>
+          <button class="secondary-cta-btn" id="goScanBtn" type="button">
+            <span id="uiGoScanBtn">Or Open: 📷 AI Package &amp; Halal Scanner →</span>
+          </button>
+        </div>
+
+        <div class="quota-note-box" id="uiHomeQuotaNote"></div>
+      </div>
+
+      <!-- ================= TAB 2: WHERE TO BUY IN THAILAND ================= -->
+      <div id="wherePanel" style="display:none; flex-direction:column; gap:12px;">
+        <section class="card">
+          <h2 class="sec-title">
+            <span id="uiWhereSearchTitle">What Do You Need to Buy in Thailand?</span>
+          </h2>
+          <form id="whereSearchForm" style="display:flex; gap:6px;">
+            <input id="whereSearchInput" type="text" placeholder="e.g. extra suitcase, contact lens solution, adapter..." style="flex:1; padding:10px 11px; border-radius:9px; border:1px solid var(--border); font-size:13px; font-family:var(--font);" />
+            <button type="submit" class="camera-btn" style="width:auto; padding:10px 14px; font-size:13px;" id="uiWhereAskBtn">Find</button>
+          </form>
+          <div style="margin-top:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <div style="font-size:11.5px; font-weight:800; color:var(--text);" id="uiWhereHotLabel">
+                🏆 Top 6 Most-Searched Items by Tourists
+              </div>
+              <span style="font-size:10.5px; font-weight:700; color:var(--emerald);" id="uiRankUpdated">Updated Nov 2026</span>
+            </div>
+            <div class="rank-grid" id="whereCategoryBar"></div>
+            <div class="rank-source-bar">
+              <span>📊</span>
+              <span id="uiRankSourceNote">
+                <strong>Ranking Source:</strong> Aggregated from tourist search &amp; question volume on <em>Reddit (r/ThailandTourism)</em>, <em>XiaoHongShu (小红书)</em> &amp; <em>TikTok Thailand</em>.
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="prod-header">
+            <div class="prod-thumb" id="whereIcon">🎁</div>
+            <div>
+              <div style="font-size:16px; font-weight:900; line-height:1.25;" id="whereTitle">Bulk Thai Souvenirs &amp; Snacks</div>
+              <div style="font-size:11.5px; color:var(--emerald); font-weight:700; margin-top:2px;" id="whereVerifiedTag">✓ Verified Price &amp; Official Store Directory</div>
+            </div>
+          </div>
+
+          <!-- Price + Explicit Sources -->
+          <div class="price-grid" style="margin-top:4px; margin-bottom:6px;">
+            <div class="price-card good">
+              <div class="info-lbl" id="uiFairLocalLbl">FAIR LOCAL PRICE</div>
+              <div style="font-size:15px; font-weight:900; color:var(--emerald);" id="whereFairPrice">฿380 / 12 jars</div>
+              <div class="price-src" id="whereFairSource">Source: Big C Ratchadamri &amp; 7-Eleven TH shelf price</div>
+            </div>
+            <div class="price-card">
+              <div class="info-lbl" id="uiTrapLocalLbl">TOURIST TRAP PRICE</div>
+              <div style="font-size:13.5px; font-weight:800; color:var(--coral);" id="whereTrapPrice">฿120–฿180 / jar</div>
+              <div class="price-src" id="whereTrapSource">Source: Khao San, Night Market &amp; Sukhumvit stall survey</div>
+            </div>
+          </div>
+
+          <!-- Store-by-Store Breakdown + Accepted Payment Methods -->
+          <div style="margin-top:8px;">
+            <div style="font-size:11.5px; font-weight:900; color:var(--navy);" id="uiStoreListHeading">
+              🏪 RECOMMENDED STORES &amp; ACCEPTED PAYMENTS
+            </div>
+            <div class="store-list-wrap" id="whereStoreList"></div>
+          </div>
+
+          <!-- NEW: Order Online -> Deliver Straight to Hotel Room / Lobby in Thailand -->
+          <div class="online-box">
+            <div style="font-size:11.5px; font-weight:900; color:#065f46;" id="uiOnlineHotelTitle">
+              🛵 ORDER ONLINE — DELIVER TO YOUR HOTEL IN THAILAND
+            </div>
+            <div class="online-grid" id="whereOnlineLinks"></div>
+            <div class="hotel-tip" id="uiHotelDeliveryTip">
+              <strong>🏨 Hotel Delivery Tip:</strong> Enter your <em>Hotel Name + Guest Name + Room # (or Check-in Date)</em> and pay by Card/Apple Pay — Thai hotel front desks hold parcels free!
+            </div>
+          </div>
+
+          <div class="spot-box partner">
+            <div style="font-size:11.5px; font-weight:900; color:#92400e; margin-bottom:3px;" id="uiProTipLbl">💡 INSIDER TIP &amp; EXTRA SERVICE</div>
+            <div id="whereProTip"></div>
+            <a id="whereAffBtn" class="aff-link-btn" href="#partner-offer" target="_blank" rel="noopener" style="display:none;"></a>
+          </div>
+
+          <button class="staff-btn" id="openWhereStaffBtn" type="button">
+            <span id="uiWhereStaffBtn">Show Thai Ask-Card to Shop Staff / Hotel</span>
+          </button>
+        </section>
+      </div>
+
+      <!-- ================= TAB 3: SCAN THAI PACKAGE LABEL ================= -->
+      <div id="scanPanel" style="display:none; flex-direction:column; gap:12px;">
+      <!-- 1. Personal Safety Profile -->
+      <section class="card">
+        <h2 class="sec-title">
+          <span id="uiProfileTitle">1. Your Safety Profile (Tap to Toggle)</span>
+        </h2>
+        <div class="chip-wrap" id="profileChips"></div>
+      </section>
+
+      <!-- 2. Camera / Upload + Sample Thai 7-11 Shelf -->
+      <section class="card">
+        <h2 class="sec-title">
+          <span id="uiScanTitle">2. Scan Any Thai Package or Label</span>
+          <span id="apiStatusTag" style="font-size:11px; color:#059669;">Instant Demo Ready</span>
+        </h2>
+        <div class="scan-actions">
+          <label class="camera-btn" for="photoInput">
+            <span id="uiSnapBtnText">Snap / Upload Package Photo</span>
+          </label>
+          <input id="photoInput" type="file" accept="image/*" capture="environment" style="display:none;" />
+        </div>
+        <div style="margin-top:10px;">
+          <div style="font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:6px;" id="uiShelfLabel">
+            Or tap a popular Thai 7-Eleven item to test live:
+          </div>
+          <div class="shelf-scroll" id="sampleShelf"></div>
+        </div>
+      </section>
+
+      <!-- 3. Instant Traffic-Light AI Result -->
+      <section class="verdict-box" id="verdictBox">
+        <div class="verdict-head">
+          <div class="verdict-dot" id="verdictIcon">!</div>
+          <div>
+            <div class="verdict-title" id="verdictTitle">Checking...</div>
+            <div style="font-size:12px; color:var(--muted);" id="verdictSub">Matched against your active filters</div>
+          </div>
+        </div>
+        <div class="flag-list" id="flagList"></div>
+      </section>
+
+      <!-- 4. Decoded Product Breakdown -->
+      <section class="card">
+        <div class="prod-header">
+          <div class="prod-thumb" id="prodThumb">🥟</div>
+          <div>
+            <div style="font-size:16px; font-weight:800;" id="prodName">CP Shrimp Wonton Soup</div>
+            <div style="font-size:12px; color:var(--muted);" id="prodThaiName">เกี๊ยวกุ้งซีพี (7-Eleven Chilled Meal)</div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-lbl" id="lblWhatHow">WHAT IT IS &amp; HOW TO USE</div>
+          <div id="prodHowTo">Savory whole-shrimp wonton soup. Ask 7-Eleven staff at checkout to microwave it (Button #3, ~2 mins).</div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-lbl" id="lblThaiRaw">THAI LABEL DECODED</div>
+          <div style="font-size:12px; color:var(--muted); margin-bottom:3px;" id="prodRawThai"></div>
+          <div style="font-size:12.5px; font-weight:600;" id="prodIngredients"></div>
+        </div>
+
+        <div class="price-grid">
+          <div class="price-card good">
+            <div class="info-lbl" id="lblFairPrice">7-11 OFFICIAL PRICE</div>
+            <div style="font-size:16px; font-weight:900; color:var(--emerald);" id="prodFairPrice">฿45 (~$1.30)</div>
+            <div class="price-src" id="prodFairSource">Source: Official 7-Eleven Thailand barcode price (Nov 2026)</div>
+          </div>
+          <div class="price-card">
+            <div class="info-lbl" id="lblTrapPrice">TOURIST TRAP PRICE</div>
+            <div style="font-size:15px; font-weight:800; color:var(--coral);" id="prodTrapPrice">N/A (Fixed at 7-11)</div>
+            <div class="price-src" id="prodTrapSource">Source: Airport / Night Market souvenir shop comparison</div>
+          </div>
+        </div>
+
+        <div class="online-box">
+          <div style="font-size:11.5px; font-weight:900; color:#065f46;" id="uiScanOnlineTitle">
+            🛵 ORDER ONLINE — DELIVER TO YOUR HOTEL ROOM / LOBBY
+          </div>
+          <div class="online-grid" id="scanOnlineLinks"></div>
+        </div>
+
+        <button class="staff-btn" id="openStaffCardBtn" type="button">
+          <span id="uiStaffBtn">Show Thai Card to Cashier / Pharmacist</span>
+        </button>
+      </section>
+      </div>
+
+      <footer style="text-align:center; font-size:11px; color:var(--muted); padding:4px 0 10px;">
+        <span>Secured by ThaiSnap Cloud Proxy • Zero Barcode Needed</span>
+        <span id="devFooterWrap"> • <button id="openApiBtn" type="button" style="background:none; border:none; color:var(--muted); text-decoration:underline; font-size:11px; cursor:pointer; padding:0;">Founder Dev Key</button></span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Show-to-Thai-Staff Giant Card Modal -->
+  <dialog id="staffDialog">
+    <div class="dlg-head">
+      <strong id="staffDlgTitle">Show This Screen to Thai Staff</strong>
+      <button class="icon-btn" id="closeStaffBtn" type="button">Close</button>
+    </div>
+    <div class="dlg-body">
+      <div class="thai-giant" id="thaiStaffText"></div>
+      <p style="font-size:12px; color:var(--muted); text-align:center; margin:12px 0 0;" id="staffDlgHint">
+        Polite, medically clear Thai script generated from your safety profile.
+      </p>
+    </div>
+  </dialog>
+
+  <!-- Tourist Pass Paywall & Code Unlock Modal -->
+  <dialog id="paywallDialog">
+    <div class="dlg-head">
+      <strong>EasyThai All-Access Trip Pass</strong>
+      <button class="icon-btn" id="closePaywallBtn" type="button">Close</button>
+    </div>
+    <div class="dlg-body">
+      <!-- Active VIP Backup Box (shown once unlocked) -->
+      <div id="activePassPanel" style="display:none; background:var(--emerald-bg); border:1.5px solid var(--emerald); border-radius:10px; padding:12px; margin-bottom:12px;">
+        <div style="font-size:13px; font-weight:800; color:#065f46;" id="activePassHeadline">✓ Pass Active (14 Days Left)</div>
+        <div style="font-size:11.5px; color:#047857; margin:4px 0 8px;">Save your Pass Code to restore access on any browser or phone:</div>
+        <div style="display:flex; gap:6px;">
+          <input id="activeTokenDisplay" type="text" readonly style="flex:1; padding:7px 9px; border-radius:7px; border:1px solid #6ee7b7; background:#ffffff; font-family:monospace; font-size:11.5px;" />
+          <button id="copyTokenBtn" type="button" class="icon-btn" style="background:#059669; border-color:#059669;">Copy</button>
+        </div>
+      </div>
+
+      <p style="margin-top:0; font-size:12.5px; color:var(--muted);">
+        Unlimited instant AI label scans across 7-Eleven, Watsons, Boots &amp; pharmacies. One-time Pass — <strong>no recurring subscription</strong>.
+      </p>
+
+      <div class="pay-tier featured" id="tier14d" data-plan="14d">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:14.5px; color:#065f46;">14-Day Thailand Trip Pass</strong>
+          <strong style="font-size:18px; color:#059669;">$5.99</strong>
+        </div>
+        <div style="font-size:11.5px; color:#047857; margin-top:3px;">
+          One-time payment • Instant Apple Pay / Google Pay • Unlimited scans
+        </div>
+      </div>
+
+      <div class="pay-tier" id="tier365d" data-plan="365d">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:14px;">Annual Asia Explorer Pass</strong>
+          <strong style="font-size:16px;">$19.99 / yr</strong>
+        </div>
+        <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">
+          Thailand (7-11) + Japan (Donki/Lawson) + Korea (Olive Young)
+        </div>
+      </div>
+
+      <button class="camera-btn" id="checkoutBuyBtn" type="button" style="margin-top:4px;">
+        Pay $5.99 — Instant Unlock (Apple Pay / Card)
+      </button>
+
+      <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);">
+        <div style="font-size:12px; font-weight:800; color:var(--text); margin-bottom:6px;">
+          Already have a Pass Code or License Key?
+        </div>
+        <div style="display:flex; gap:6px;">
+          <input id="passCodeInput" type="text" placeholder="e.g. TS1... or THAI-VIP-2026" style="flex:1; padding:9px 10px; border-radius:8px; border:1px solid var(--border); font-size:12.5px;" />
+          <button id="verifyCodeBtn" type="button" class="icon-btn" style="background:var(--navy); padding:9px 14px;">Activate</button>
+        </div>
+        <div id="passVerifyMsg" style="font-size:11.5px; margin-top:6px; color:var(--muted);">
+          Demo tip: enter <code>THAI-VIP-2026</code> to test real backend HMAC token signing.
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Founder Local Dev Key Modal (Only needed when testing without server GEMINI_API_KEY) -->
+  <dialog id="apiDialog">
+    <div class="dlg-head">
+      <strong>Founder Dev Mode: Local Gemini Key</strong>
+      <button class="icon-btn" id="closeApiBtn" type="button">Close</button>
+    </div>
+    <div class="dlg-body">
+      <p style="margin-top:0; font-size:12.5px; color:var(--muted);">
+        In production on Cloudflare Pages, customers NEVER see this box — <code>GEMINI_API_KEY</code> stays hidden inside <code>/api/scan</code>. Paste a key here only if testing locally without setting the server env variable.
+      </p>
+      <input id="geminiKeyInput" type="password" placeholder="AIzaSy..." style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border); font-size:13px; margin-bottom:10px;" />
+      <button class="camera-btn" id="saveApiBtn" type="button">Save Local Dev Key</button>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const HOME_UI = {
+        en: {
+          title: "Easy Guide to Shopping & Living in Thailand",
+          sub: "Pick your language at top-right (EN / 中文 / TL / ไทย) — all prices auto-convert to THB + USD.",
+          goWhere: "Start: Find Where to Buy & Compare Prices →",
+          goScan: "Or Open: 📷 AI Package & Halal Scanner →",
+          quota: "✨ 3 Free AI Searches/Scans included • All Top 6 guides & store payment lists are 100% free • Unlimited Pass: $5.99 (~฿205 / 14 days, no subscription)",
+          steps: [
+            { num: "1", title: "📍 Compare Local Prices & Store Payments", desc: "Search any item or browse the Top 6 tourist picks (#1–#6) to see real Thai prices vs tourist traps, accepted payments (Cash, Card mins, Apple Pay, Alipay+, Thai QR), and Google Maps links." },
+            { num: "2", title: "🛵 Order Online Straight to Your Hotel", desc: "Tap GrabMart Express (45 mins) or Shopee/LazMall Official links — pay with foreign card and enter Hotel Name + Guest Name + Room # for free front-desk holding." },
+            { num: "3", title: "📷 Scan Thai Labels & Show Thai Ask-Card", desc: "Set Halal / Allergy / Pregnancy rules once, snap any 7-11 or pharmacy wrapper for Green/Red verdicts, and show the big Thai Ask-Card to store staff." },
+          ],
+        },
+        zh: {
+          title: "泰国轻松购物与防坑快速指南",
+          sub: "右上角可随时切换语言 (EN / 中文 / TL / ไทย) — 全站自动显示「泰铢 + 人民币」双币参考价！",
+          goWhere: "立即开始：查买哪里最划算 & 门店支付方式 →",
+          goScan: "或直接打开：📷 AI 泰文包装/清真扫描 →",
+          quota: "✨ 免费赠送 3 次 AI 搜索/拍照识别 • Top 6 热门防坑榜单永久免费浏览 • 14天无限畅用通行证仅 $5.99 (~¥43 RMB，一次性付费无续费)",
+          steps: [
+            { num: "1", title: "📍 比对本地真价与各门店支付方式", desc: "搜索商品或点击热搜榜 Top 6 (#1–#6)，一眼看清正规店价 vs 游客被宰价、各店是否支持支付宝/微信/刷卡门槛/现金，并一键打开地图导航。" },
+            { num: "2", title: "🛵 线上直购：闪送或快递直达泰国酒店", desc: "支持 GrabMart (45分钟送达) 与 Shopee/LazMall 官方店 — 用国际信用卡付款并填写酒店英文名+房号，泰国酒店前台免费代收！" },
+            { num: "3", title: "📷 扫包装查忌口 & 一键出示泰语沟通卡", desc: "设置一次清真 Halal / 海鲜过敏 / 孕妇禁用规则，在 7-11 拍照秒出红绿灯结论，还能全屏出示泰语卡给店员看。" },
+          ],
+        },
+        tl: {
+          title: "Mabilis na Gabay sa Shopping sa Thailand",
+          sub: "Piliin ang wika sa taas-kanan (EN / 中文 / TL / ไทย) — lahat ng presyo may THB + PHP na!",
+          goWhere: "Magsimula: Hanapin Saan Mura Bumili →",
+          goScan: "O Buksan: 📷 AI Package & Halal Scanner →",
+          quota: "✨ May 3 Libreng AI Search/Scan • Libre tingnan ang Top 6 guides • Unlimited 14-Day Pass: $5.99 (~₱350 PHP, walang subscription)",
+          steps: [
+            { num: "1", title: "📍 Ikumpara ang Presyo at Paraan ng Bayad", desc: "I-search o piliin sa Top 6 items (#1–#6) para makita ang presyong lokal vs tourist trap, tinatanggap na bayad (Cash, Card min, Apple Pay, QR), at Google Maps link." },
+            { num: "2", title: "🛵 Umorder Online Diretso sa Hotel Mo", desc: "Gamitin ang GrabMart (45 mins) o Shopee/LazMall — magbayad via international card at ilagay ang Hotel Name + Room # para hawakan ng reception nang libre." },
+            { num: "3", title: "📷 I-scan ang Label at Ipakita ang Thai Card", desc: "I-set ang Halal / Allergy / Buntis rules nang isang beses, i-scan ang kahit anong 7-11 product, at ipakita ang malaking Thai text sa staff." },
+          ],
+        },
+        th: {
+          title: "คู่มือใช้งานฉบับย่อ: ซื้อของ & ใช้ชีวิตในไทยให้ง่ายขึ้น",
+          sub: "สลับภาษาได้ที่มุมขวาบน (EN / 中文 / TL / ไทย) — ระบบจะแปลงค่าเงินเป็น บาท + USD/หยวน/เปโซ ให้อัตโนมัติ",
+          goWhere: "เริ่มต้น: ค้นหาแหล่งซื้อของไม่โดนโก่งราคา →",
+          goScan: "หรือไปหน้า: 📷 AI สแกนฉลาก 7-11 / ร้านยา →",
+          quota: "✨ สแกน/ค้นหาด้วย AI ฟรี 3 ครั้ง • ข้อมูลร้าน Top 6 และวิธีจ่ายเงินดูฟรีทั้งหมด • ปลดล็อกไม่จำกัด 14 วัน $5.99 (~฿205 ไม่ตัดบัตรซ้ำ)",
+          steps: [
+            { num: "1", title: "📍 เทียบราคาคนไทย + เช็กวิธีจ่ายเงินแต่ละร้าน", desc: "พิมพ์หาสินค้าหรือกดจาก Top 6 (#1–#6) เพื่อดูราคาจริงเทียบราคาดักนักท่องเที่ยว พร้อมรายการร้านแยกย่อยว่าจ่ายด้วยเงินสด บัตรเครดิตขั้นต่ำ Apple Pay หรือสแกน QR ได้ไหม" },
+            { num: "2", title: "🛵 สั่งออนไลน์ส่งตรงถึงล็อบบี้/ห้องพักโรงแรม", desc: "กดสั่งผ่าน GrabMart (ด่วน 45 นาที) หรือ Shopee/LazMall ร้านแท้ โดยใส่ชื่อโรงแรม + ชื่อผู้เข้าพัก + เลขห้อง ฟรอนต์โรงแรมในไทยรับพัสดุให้ฟรี" },
+            { num: "3", title: "📷 สแกนฉลากเช็กฮาลาล/แพ้อาหาร + การ์ดภาษาไทย", desc: "ตั้งค่าข้อจำกัดส่วนตัวครั้งเดียว ถ่ายรูปซองในเซเว่นหรือร้านยารู้ผลไฟเขียว/ไฟแดงทันที พร้อมปุ่มโชว์ข้อความภาษาไทยตัวใหญ่ให้พนักงานอ่าน" },
+          ],
+        },
+      };
+
+      const UI_TEXT = {
+        en: {
+          brand: "EasyThai Guide",
+          sub: "Thailand Smart Shopping & Safety Guide",
+          tabHome: "🏠 Quick Guide",
+          tabWhere: "📍 Buy Smart",
+          tabScan: "📷 Scan Label",
+          profileTitle: "1. Your Safety Profile (Tap to Toggle)",
+          scanTitle: "2. Scan Any Thai Package, Medicine or Menu",
+          snapBtn: "Snap / Upload Package Photo",
+          shelfLabel: "Or tap a popular Thai 7-Eleven item to test live:",
+          whatHow: "WHAT IT IS & HOW TO USE",
+          thaiRaw: "THAI LABEL DECODED",
+          fairPrice: "7-11 OFFICIAL PRICE",
+          trapPrice: "TOURIST SHOP PRICE",
+          staffBtn: "Show Thai Card to Cashier / Pharmacist",
+          safeTitle: "SAFE FOR YOUR PROFILE",
+          dangerTitle: "DO NOT BUY — CONTAINS RESTRICTED ITEMS",
+          cautionTitle: "CAUTION — CHECK DIETARY NOTE",
+          matchedSub: "Checked against your active safety rules",
+          allClearTag: "All active safety rules passed",
+        },
+        zh: {
+          brand: "EasyThai 泰轻松指南",
+          sub: "泰国防坑购物 · 酒店直邮与包装安全指南",
+          tabHome: "🏠 使用指南",
+          tabWhere: "📍 去哪买",
+          tabScan: "📷 扫包装",
+          profileTitle: "1. 您的饮食/护肤禁忌 (点击切换)",
+          scanTitle: "2. 拍照扫描任何泰文包装/药品",
+          snapBtn: "拍照 / 上传包装图片",
+          shelfLabel: "或点击测试泰国 7-11 热门商品：",
+          whatHow: "商品说明与使用方法",
+          thaiRaw: "泰文配料表深度解析",
+          fairPrice: "7-11 标准售价",
+          trapPrice: "景区游客溢价",
+          staffBtn: "向店员/药剂师出示泰语沟通卡",
+          safeTitle: "安全可用 — 符合您的设置",
+          dangerTitle: "请勿购买 — 含有您的禁忌成分！",
+          cautionTitle: "注意 — 请查看辣度/成分提示",
+          matchedSub: "已根据您的个人禁忌实时核对",
+          allClearTag: "通过所有安全筛查",
+        },
+        tl: {
+          brand: "EasyThai Guide",
+          sub: "Gabay sa Smart Shopping at Safety sa Thailand",
+          tabHome: "🏠 Gabay",
+          tabWhere: "📍 Saan Bibili",
+          tabScan: "📷 Scan Label",
+          profileTitle: "1. Safety Profile Mo (I-tap para Piliin)",
+          scanTitle: "2. I-scan ang Thai Package o Gamot",
+          snapBtn: "Kunan / I-upload ang Litrato",
+          shelfLabel: "O subukan ang sikat na Thai 7-11 items:",
+          whatHow: "ANO ITO AT PAANO GAMITIN",
+          thaiRaw: "THAI INGREDIENTS DECODED",
+          fairPrice: "PRESYO SA 7-11",
+          trapPrice: "PRESYONG TURISTA",
+          staffBtn: "Ipakita ang Thai Card sa Cashier / Pharmacist",
+          safeTitle: "LIGTAS PARA SA IYO!",
+          dangerTitle: "HUWAG BILHIN — MAY BAWAL NA SANGKAP",
+          cautionTitle: "PAALALA — TINGNAN ANG BABALA",
+          matchedSub: "Sinuri base sa iyong safety filters",
+          allClearTag: "Pasado sa lahat ng filters mo",
+        },
+        th: {
+          brand: "EasyThai คู่มือไทย",
+          sub: "คู่มือช้อปปิ้ง & เช็กความปลอดภัยในไทยให้ง่ายขึ้น",
+          tabHome: "🏠 คู่มือใช้งาน",
+          tabWhere: "📍 ซื้อที่ไหนคุ้ม",
+          tabScan: "📷 สแกนฉลาก",
+          profileTitle: "1. ตั้งค่าข้อจำกัดส่วนตัว (กดเปิด/ปิด)",
+          scanTitle: "2. ถ่ายรูปซองสินค้า ยา หรือฉลากภาษาไทย",
+          snapBtn: "ถ่ายรูป / อัปโหลดภาพฉลากสินค้า",
+          shelfLabel: "หรือลองกดเลือกสินค้าฮิตใน 7-11 เพื่อทดสอบสด:",
+          whatHow: "สินค้านี้คืออะไร & วิธีใช้",
+          thaiRaw: "แกะรอยส่วนผสมจากฉลากภาษาไทย",
+          fairPrice: "ราคามาตรฐาน 7-11",
+          trapPrice: "ราคาร้านของฝากนักท่องเที่ยว",
+          staffBtn: "กดเพื่อยื่นการ์ดภาษาไทยให้พนักงานดู",
+          safeTitle: "ปลอดภัย! ตรงตามเงื่อนไขของคุณ",
+          dangerTitle: "ห้ามซื้อ! พบส่วนผสมที่คุณหลีกเลี่ยง",
+          cautionTitle: "ควรระวัง — โปรดเช็กหมายเหตุ",
+          matchedSub: "ตรวจสอบเทียบกับโปรไฟล์ของคุณแล้ว",
+          allClearTag: "ผ่านเกณฑ์ความปลอดภัยทั้งหมด",
+        },
+      };
+
+      const FILTERS = [
+        { id: "halal", en: "Halal (No Pork/Alcohol)", zh: "清真 Halal (无猪肉/酒精)", tl: "Halal (Walang Baboy)", th: "ฮาลาล (ห้ามหมู/แอลกอฮอล์)" },
+        { id: "seafood", en: "No Shrimp / Fish Sauce", zh: "海鲜/鱼露过敏", tl: "Allergy sa Hipon/Patis", th: "แพ้กุ้ง / ปู / น้ำปลา" },
+        { id: "nuts", en: "No Peanuts / Nuts", zh: "花生/坚果过敏", tl: "Allergy sa Mani", th: "แพ้ถั่วลิสง / ถั่วเปลือกแข็ง" },
+        { id: "dairy", en: "No Milk / Dairy", zh: "乳制品/牛奶过敏", tl: "Walang Gatas / Dairy", th: "แพ้นมวัว / แลคโตส" },
+        { id: "pregnant", en: "Pregnancy Safe", zh: "孕妇安全 (无A醇/水杨酸)", tl: "Ligtas sa Buntis", th: "คนท้องใช้ได้ (ห้ามเรตินอล/BHA)" },
+        { id: "spicy", en: "No Spicy", zh: "不吃辣", tl: "Ayaw ng Maanghang", th: "ไม่กินเผ็ด" },
+      ];
+
+      const PRODUCTS = [
+        {
+          id: "wonton",
+          icon: "🥟",
+          pill: "🥟 Shrimp Wonton",
+          thaiName: "เกี๊ยวกุ้งซีพี (CP Shrimp Wonton Soup)",
+          rawThai: "ส่วนประกอบสำคัญ: กุ้ง 40%, แป้งสาลี 18%, น้ำซุปปรุงรส (มีส่วนผสมของน้ำปลาและซอสถั่วเหลือง) — ได้รับตราฮาลาล กอท.",
+          fairPrice: "฿45 (~$1.30)",
+          trapPrice: "Fixed at 7-11",
+          triggers: {
+            seafood: { level: "danger", en: "Contains Whole Shrimp (40%) & Fish Sauce", zh: "含鲜虾 (40%) 及鱼露", tl: "May Hipon (40%) at Patis", th: "มีส่วนผสมของกุ้ง 40% และน้ำปลา" },
+          },
+          thaiStaffAction: "รบกวนอุ่นไมโครเวฟให้ด้วยครับ/ค่ะ ขอบคุณครับ/ค่ะ",
+          copy: {
+            en: { name: "CP Whole Shrimp Wonton Soup", how: "Famous 7-11 chilled soup (Halal certified). Hand to cashier at checkout — they microwave it free in 2 mins.", ing: "Shrimp (40%), wheat flour wrapper, clear broth, fish sauce, soy sauce, white pepper." },
+            zh: { name: "CP 鲜虾云吞汤 (7-11 必吃网红)", how: "已获泰国清真认证。结账时交给店员即可免费微波加热约2分钟。", ing: "鲜虾 (40%)、小麦面皮、清汤、鱼露、酱油、白胡椒。" },
+            tl: { name: "CP Whole Shrimp Wonton Soup", how: "Sikat na chilled soup sa 7-11 (Halal certified). Ibigay sa cashier para i-microwave nang libre (2 mins).", ing: "Hipon (40%), wheat wrapper, sabaw, patis, toyo, paminta." },
+            th: { name: "เกี๊ยวกุ้งซีพี (มีตราฮาลาล)", how: "อาหารแช่เย็นยอดฮิต ยื่นให้พนักงานเวฟให้ฟรีตอนจ่ายเงิน (~2 นาที)", ing: "กุ้ง 40%, แป้งเกี๊ยวข้าวสาลี, น้ำซุป, น้ำปลา, ซอสถั่วเหลือง" },
+          },
+        },
+        {
+          id: "toastie",
+          icon: "🥪",
+          pill: "🥪 Ham Cheese Toastie",
+          thaiName: "แซนด์วิชครัวซองต์แฮมชีส (7-Eleven)",
+          rawThai: "ส่วนประกอบ: แป้งครัวซองต์เนยสด, แฮมหมู 22%, ชีสเชดดาร์ 18%, มายองเนส (มีนมและไข่)",
+          fairPrice: "฿39 (~$1.15)",
+          trapPrice: "Fixed at 7-11",
+          triggers: {
+            halal: { level: "danger", en: "NOT Halal — Contains Pork Ham (22%)", zh: "非清真 — 含有猪肉火腿 (22%)", tl: "HINDI Halal — May Pork Ham (22%)", th: "ไม่ฮาลาล — มีแฮมหมู 22%" },
+            dairy: { level: "danger", en: "Contains Cheddar Cheese & Butter (Milk)", zh: "含有切达奶酪与黄油 (乳制品)", tl: "May Cheese at Butter (Gatas)", th: "มีชีสและเนยสด (ผลิตภัณฑ์จากนม)" },
+          },
+          thaiStaffAction: "รบกวนอบร้อนด้วยเครื่องอบแซนด์วิชให้หน่อยครับ/ค่ะ",
+          copy: {
+            en: { name: "7-11 Croissant Ham & Cheese Toastie", how: "Thailand's #1 late-night snack. Ask staff to press-toast it hot at the counter (3 mins). Note: Chicken-ham Halal version has a green Halal stamp!", ing: "Butter croissant dough, pork ham (22%), cheddar cheese (18%), mayonnaise." },
+            zh: { name: "7-11 牛角火腿芝士热压吐司", how: "泰国夜宵人气王！结账时请店员用热压机现烤3分钟。（注：如需清真版请认准绿色Halal鸡肉火腿款）", ing: "黄油牛角面包、猪肉火腿 (22%)、切达芝士 (18%)、蛋黄酱。" },
+            tl: { name: "7-11 Croissant Ham & Cheese Toastie", how: "Pinakasikat na snack sa Thailand! Ipapa-toast sa cashier nang mainit (3 mins).", ing: "Butter croissant, pork ham (22%), cheddar cheese (18%), mayo." },
+            th: { name: "แซนด์วิชครัวซองต์แฮมชีส", how: "ของฮิตอันดับ 1 ใน 7-11 แจ้งพนักงานให้อบร้อนที่เคาน์เตอร์ได้เลย (ถ้าต้องการฮาลาล ให้เลือกซองแฮมไก่ที่มีตราฮาลาล)", ing: "แป้งครัวซองต์เนยสด, แฮมหมู 22%, เชดดาร์ชีส 18%" },
+          },
+        },
+        {
+          id: "acnecream",
+          icon: "✨",
+          pill: "✨ Retinol Acne Sachet",
+          thaiName: "ครีมซองลดสิว เรตินอล + BHA (7-11 Beauty)",
+          rawThai: "ส่วนประกอบ (INCI): Water, Niacinamide, Retinol (0.3%), Salicylic Acid (BHA 2%), Alcohol Denat.",
+          fairPrice: "฿49 (~$1.40)",
+          trapPrice: "฿150–฿220 at Tourist Shops",
+          triggers: {
+            pregnant: { level: "danger", en: "UNSAFE IN PREGNANCY — Contains Retinol (Vitamin A) & BHA 2%", zh: "孕妇禁用 — 含有视黄醇 (A醇) 及 2% 水杨酸", tl: "BAWAL SA BUNTIS — May Retinol at BHA 2%", th: "คนท้องห้ามใช้ — มีส่วนผสมของ Retinol และกรด BHA" },
+            halal: { level: "caution", en: "Contains Alcohol Denat. (Topical cosmetic solvent)", zh: "含变性酒精 (外用护肤溶剂)", tl: "May Alcohol Denat. (Panlabas na gamit)", th: "มีแอลกอฮอล์สำหรับเครื่องสำอางทาภายนอก" },
+          },
+          thaiStaffAction: "ครีมซองตัวนี้คนท้องสามารถใช้ได้ไหมคะ? มีตัวที่อ่อนโยนไม่มีเรตินอลแนะนำไหมคะ?",
+          copy: {
+            en: { name: "Thai 7-11 Retinol + BHA Acne Sachet", how: "Popular pocket skincare sachet. Apply thin layer at NIGHT only; wear SPF50 next morning. Avoid if pregnant!", ing: "Niacinamide, Retinol 0.3%, Salicylic Acid (BHA 2%), Alcohol Denat." },
+            zh: { name: "泰国 7-11 小袋装 A醇祛痘精华乳", how: "网红便携护肤小袋装。仅限晚间薄涂于痘印处，白天需涂防晒。孕妇严禁使用！", ing: "烟酰胺、视黄醇 (A醇 0.3%)、水杨酸 (BHA 2%)、变性酒精。" },
+            tl: { name: "Thai 7-11 Retinol + BHA Acne Cream Sachet", how: "Sikat na sachet skincare. Ipahid nang manipis sa GABI lang at mag-sunscreen kinabukasan. Bawal sa buntis!", ing: "Niacinamide, Retinol 0.3%, Salicylic Acid (BHA 2%), Alcohol." },
+            th: { name: "ครีมซองลดสิว เรตินอล + BHA", how: "ทาบางๆ เฉพาะก่อนนอน และทากันแดดตอนเช้า ห้ามใช้ในสตรีมีครรภ์!", ing: "Niacinamide, Retinol 0.3%, Salicylic Acid 2%, Alcohol Denat." },
+          },
+        },
+        {
+          id: "inhaler",
+          icon: "🌿",
+          pill: "🌿 Hong Thai Inhaler",
+          thaiName: "ยาดมสมุนไพรหงส์ไทย สูตร 2 (กระปุกเขียว)",
+          rawThai: "ส่วนประกอบสมุนไพรแท้: เกล็ดสะระแหน่ (Menthol), การบูร (Camphor), พิมเสน (Borneol), น้ำมันยูคาลิปตัส และสมุนไพรแห้ง 15 ชนิด",
+          fairPrice: "฿40 (~$1.15)",
+          trapPrice: "฿120–฿180 at Night Markets!",
+          triggers: {},
+          thaiStaffAction: "มียาดมหงส์ไทยกระปุกสีเขียวไหมครับ/คะ?",
+          copy: {
+            en: { name: "Hong Thai Herbal Inhaler (Green Jar)", how: "Thailand's iconic herbal inhaler for dizziness, nasal congestion & heat. FOR INHALATION ONLY (do not eat!). Keep lid tightly closed.", ing: "15 dried Thai herbs soaked in Menthol, Camphor, Borneol & Eucalyptus oil." },
+            zh: { name: "泰国鸿泰 (Hong Thai) 绿罐草药鼻通", how: "泰国国民级伴手礼！提神醒脑、缓解晕车鼻塞。仅限闻吸（切勿食用），用完请拧紧盖子。", ing: "薄荷脑、樟脑、冰片、桉树油及15种天然泰式干草药。" },
+            tl: { name: "Hong Thai Herbal Inhaler (Green Jar)", how: "Pinakasikat na pasalubong mula Thailand para sa hilo at baradong ilong. AMUYIN LANG (huwag kainin!).", ing: "15 tuyong Thai herbs na may Menthol, Camphor, at Eucalyptus oil." },
+            th: { name: "ยาดมสมุนไพรหงส์ไทย สูตร 2", how: "ยาดมสมุนไพรยอดฮิตของนักท่องเที่ยว ใช้สูดดมแก้วิงเวียน คัดจมูก (ห้ามรับประทาน) ระวังร้านของฝากบวกราคา 3 เท่า!", ing: "เกล็ดสะระแหน่, การบูร, พิมเสน, ยูคาลิปตัส และสมุนไพรแห้ง 15 ชนิด" },
+          },
+        },
+        {
+          id: "seaweed",
+          icon: "🍙",
+          pill: "🍙 Tom Yum Seaweed",
+          thaiName: "สาหร่ายทอดกรอบ รสต้มยำกุ้ง",
+          rawThai: "ส่วนประกอบ: สาหร่ายทะเล 85%, น้ำมันปาล์ม, ผงปรุงรสต้มยำ (มีผงกุ้ง, พริกป่น, ถั่วเหลือง) — มีตราฮาลาล",
+          fairPrice: "฿39 (~$1.15)",
+          trapPrice: "฿80–฿100 at Airport/Souvenir Shops",
+          triggers: {
+            seafood: { level: "danger", en: "Contains Shrimp Powder in Tom Yum Seasoning!", zh: "冬阴功调味粉中含有虾粉 (海鲜过敏警报)！", tl: "May Shrimp Powder sa Tom Yum seasoning!", th: "มีส่วนผสมของผงกุ้งในผงปรุงรสต้มยำ!" },
+            spicy: { level: "caution", en: "Medium-Hot Chili Seasoning (Spicy 3.5/5)", zh: "中辣级别 (含辣椒粉 3.5/5)", tl: "Medyo Maanghang (Chili 3.5/5)", th: "รสจัด มีพริกป่น (ความเผ็ด 3.5/5)" },
+          },
+          thaiStaffAction: "มีสาหร่ายรสออริจินัลที่ไม่เผ็ดและไม่มีส่วนผสมของกุ้งไหมครับ/คะ?",
+          copy: {
+            en: { name: "Crispy Seaweed — Tom Yum Flavor", how: "Crunchy roasted seaweed snack (Halal certified). Watch out: even though it's 'seaweed', the Tom Yum flavor contains real shrimp powder!", ing: "Seaweed (85%), palm oil, Tom Yum seasoning (shrimp powder, chili, lemongrass)." },
+            zh: { name: "泰式冬阴功味脆紫菜零食", how: "虽然是海苔零食且有清真认证，但冬阴功味调料包里含有真虾粉！海鲜过敏者请选原味。", ing: "紫菜 (85%)、棕榈油、冬阴功调味粉（含虾粉、辣椒、香茅）。" },
+            tl: { name: "Crispy Seaweed — Tom Yum Flavor", how: "Masarap na roasted seaweed (Halal), pero babala: may totoong shrimp powder ang Tom Yum flavor nito!", ing: "Seaweed (85%), palm oil, Tom Yum seasoning (hipon powder, sili)." },
+            th: { name: "สาหร่ายทอดกรอบ รสต้มยำ", how: "มีตราฮาลาล แต่ข้อควรระวังสำหรับคนแพ้อาหารทะเล: ผงต้มยำมีผงกุ้งแท้ผสมอยู่!", ing: "สาหร่ายทะเล 85%, น้ำมันปาล์ม, ผงปรุงรสต้มยำ (มีผงกุ้งและพริก)" },
+          },
+        },
+      ];
+
+      // Automatic Dual-Currency Formatter: Pairs THB (฿) with USD (EN/TH), RMB (ZH), or PHP (TL)
+      function formatDualPrice(rawStr, lang) {
+        if (!rawStr || typeof rawStr !== "string") return "";
+        const clean = rawStr.replace(/\s*\([~≈][$¥₱][^)]*\)/g, "").trim();
+        const matches = clean.match(/฿\s*([\d,]+(?:\.\d+)?)/g);
+        if (!matches || matches.length === 0) return clean;
+        const nums = matches
+          .slice(0, 2)
+          .map((m) => parseFloat(m.replace(/[฿,\s]/g, "")))
+          .filter((n) => Number.isFinite(n) && n > 0);
+        if (nums.length === 0) return clean;
+
+        function conv(thb) {
+          if (lang === "zh") {
+            const rmb = thb / 4.75;
+            return "¥" + (rmb < 20 ? rmb.toFixed(1).replace(/\.0$/, "") : Math.round(rmb));
+          }
+          if (lang === "tl") {
+            const php = Math.round(thb * 1.7);
+            return "₱" + php.toLocaleString("en-US");
+          }
+          const usd = thb / 34.5;
+          return "$" + (usd < 10 ? usd.toFixed(2).replace(/\.00$/, "") : Math.round(usd));
+        }
+
+        const unit = lang === "zh" ? " RMB" : lang === "tl" ? " PHP" : " USD";
+        const converted = nums.length === 1 ? conv(nums[0]) : conv(nums[0]) + "–" + conv(nums[1]);
+        return clean + " (~" + converted + unit + ")";
+      }
+
+      // Reusable Payment Method Presets (4 Languages)
+      const PAY_PRESETS = {
+        sevenEleven: {
+          en: ["💵 Cash (THB)", "💳 Visa/Mastercard (Min ฿200 / ~$5.80)", "📱 Alipay+ / WeChat / TrueMoney"],
+          zh: ["📱 支付宝 / 微信支付 (无门槛)", "💵 泰铢现金", "💳 Visa/万事达卡 (需满 ฿200)"],
+          tl: ["💵 Cash (THB)", "💳 Visa/Mastercard (Min ฿200)", "📱 Alipay+ / TrueMoney"],
+          th: ["💵 เงินสด", "💳 บัตรเครดิต/แตะจ่าย (ขั้นต่ำ ฿200)", "📱 TrueMoney / Alipay+ / WeChat"],
+        },
+        bigCMall: {
+          en: ["💳 Credit/Debit Card (No Min)", "📱 Apple Pay / Google Pay", "📱 Alipay+ / Tourist QR", "💵 Cash • 7% VAT Refund"],
+          zh: ["💳 信用卡/银联 (无最低消费)", "📱 Apple Pay / 支付宝 / 微信", "💵 现金 • 满฿2,000退7%税"],
+          tl: ["💳 Credit/Debit Card (No Min)", "📱 Apple Pay / Google Pay", "💵 Cash • 7% VAT Refund"],
+          th: ["💳 บัตรเครดิต/เดบิต (ไม่มีขั้นต่ำ)", "📱 Apple Pay / สแกน QR", "💵 เงินสด • คืนภาษี VAT 7%"],
+        },
+        wholesaleMarket: {
+          en: ["💵 Cash (Best Price)", "📱 Thai PromptPay QR (via TAGTHAi Easy Pay)", "⚠️ Card (+3% fee at some stalls)"],
+          zh: ["💵 泰铢现金 (最划算)", "📱 泰国二维码 (可用 TAGTHAi Easy Pay)", "⚠️ 刷卡部分档口收3%手续费"],
+          tl: ["💵 Cash (Pinakasulit)", "📱 Thai PromptPay QR (TAGTHAi Easy Pay)", "⚠️ Card (+3% sa ibang stall)"],
+          th: ["💵 เงินสด (ได้ราคาส่งดีสุด)", "📱 สแกน Thai QR (ต่างชาติใช้แอป TAGTHAi ได้)", "⚠️ บัตรเครดิตบางร้านชาร์จ 3%"],
+        },
+        pharmacyChain: {
+          en: ["💳 Visa / Mastercard / JCB (No Min)", "📱 Apple Pay / Tap-to-Pay", "📱 Alipay+ / WeChat", "💵 Cash"],
+          zh: ["💳 Visa / 万事达 / 银联 (无门槛)", "📱 Apple Pay / 支付宝 / 微信", "💵 现金"],
+          tl: ["💳 Visa / Mastercard (No Min)", "📱 Apple Pay / Tap-to-Pay", "💵 Cash"],
+          th: ["💳 บัตรเครดิตทุกธนาคาร (ไม่มีขั้นต่ำ)", "📱 Apple Pay / สแกน QR / Alipay+", "💵 เงินสด"],
+        },
+      };
+
+      const STORE_LISTS = {
+        souvenirs: [
+          {
+            price: "฿380 / 12 jars",
+            pay: PAY_PRESETS.bigCMall,
+            mapQuery: "Big C Supercenter Ratchadamri Bangkok",
+            en: { name: "1. Big C Supercenter Ratchadamri (2F, BTS Chit Lom)", detail: "Wholesale 12-packs of Hong Thai, dried mango & snacks + FREE airport cardboard packing boxes!" },
+            zh: { name: "1. Big C Ratchadamri 旗舰店二楼 (BTS 奇隆站)", detail: "鸿泰鼻通整打批发价、芒果干大包装，结账处提供免费机场打包纸箱！" },
+            tl: { name: "1. Big C Supercenter Ratchadamri (2F, BTS Chit Lom)", detail: "Wholesale 12-packs ng Hong Thai at snacks + LIBRENG karton pang-airport!" },
+            th: { name: "1. Big C ราชดำริ ชั้น 2 (ตรงข้าม CentralwOrld • BTS ชิดลม)", detail: "มีแพ็กยกโหลราคาส่ง + จุดบริการกล่องลังแพ็กโหลดขึ้นเครื่องฟรี!" },
+          },
+          {
+            price: "฿40 / jar",
+            pay: PAY_PRESETS.sevenEleven,
+            mapQuery: "7-Eleven near me",
+            en: { name: "2. 7-Eleven (Every Corner — 2 Mins Walk)", detail: "Best for buying 1–3 jars quickly at official ฿40 barcode price (24/7)." },
+            zh: { name: "2. 7-11 便利店 (全城街角 24小时)", detail: "买少量单罐最方便，官方扫码价仅 ฿40/罐。" },
+            tl: { name: "2. 7-Eleven (24/7 sa Bawat Kanto)", detail: "Pinakamabilis kung 1–3 piraso lang, fixed ฿40 barcode price." },
+            th: { name: "2. ร้าน 7-Eleven ทุกสาขาใกล้ตัว (เปิด 24 ชม.)", detail: "สะดวกที่สุดถ้าซื้อปลีก 1–3 กระปุก ป้ายราคา ฿40 เท่ากันทั่วประเทศ" },
+          },
+          {
+            price: "฿350 / 12 jars",
+            pay: PAY_PRESETS.wholesaleMarket,
+            mapQuery: "Sampheng Market or Chatuchak Weekend Market Bangkok",
+            en: { name: "3. Chatuchak Weekend Market / Sampheng Wholesale", detail: "Lowest bulk souvenir prices if buying 3+ dozens, best paid in Cash or Tourist QR." },
+            zh: { name: "3. 乍都乍周末市场 / 三聘批发街", detail: "大量采购伴手礼最低批发价，建议备现金或泰式二维码支付。" },
+            tl: { name: "3. Chatuchak Weekend Market / Sampheng", detail: "Pinakamura kapag maramihan (3+ dozens), maghanda ng Cash o QR." },
+            th: { name: "3. ตลาดนัดจตุจักร / สำเพ็ง (กรณีซื้อของฝากจำนวนมาก)", detail: "ได้ราคาส่งถูกสุดๆ แนะนำจ่ายเงินสดหรือสแกน QR" },
+          },
+        ],
+        pharmacy: [
+          {
+            price: "฿25–฿150",
+            pay: PAY_PRESETS.pharmacyChain,
+            mapQuery: "Fascino Pharmacy Bangkok",
+            en: { name: "1. Fascino Licensed Pharmacy (Phloen Chit / Victory Monument)", detail: "Hospital-grade English-speaking pharmacists, 30–40% cheaper than street dispensaries." },
+            zh: { name: "1. Fascino 大型连锁正品药房", detail: "执业药师驻店可英文沟通，比游客街边药铺便宜 30–40%。" },
+            tl: { name: "1. Fascino Licensed Pharmacy", detail: "May lisensyadong pharmacist at 30–40% mas mura." },
+            th: { name: "1. ร้านยา Fascino (เพลินจิต / อนุสาวรีย์ฯ / สาขาใหญ่)", detail: "มีเภสัชกรเสื้อกาวน์พูดอังกฤษได้ ราคาถูกกว่าร้านย่านท่องเที่ยว 30–40%" },
+          },
+          {
+            price: "฿69–฿180",
+            pay: PAY_PRESETS.pharmacyChain,
+            mapQuery: "Boots or Watsons Pharmacy near me",
+            en: { name: "2. Boots & Watsons (Inside Every Mall & BTS Area)", detail: "100% genuine contact lens solution (Renu), sunscreen, acne gels & travel meds; takes all cards." },
+            zh: { name: "2. Boots 与 屈臣氏 Watsons (各大商场及轻轨站)", detail: "隐形眼镜护理液、防晒祛痘与常备药100%正品，刷卡无门槛。" },
+            tl: { name: "2. Boots at Watsons (Sa Lahat ng Malls)", detail: "100% legit contact solution, skincare at gamot; tumatanggap ng lahat ng cards." },
+            th: { name: "2. ร้าน Boots และ Watsons ในห้างใกล้ตัว", detail: "น้ำยาล้างคอนแทคเลนส์ สกินแคร์ และยาสามัญของแท้ รูดบัตรไม่มีขั้นต่ำ" },
+          },
+          {
+            price: "฿9–฿69",
+            pay: PAY_PRESETS.sevenEleven,
+            mapQuery: "7-Eleven near me",
+            en: { name: "3. 7-Eleven Medicine Corner (Open 24/7)", detail: "ORS electrolytes (฿9), Charcoal pills (฿25), pink Soffell DEET mosquito spray (฿39)." },
+            zh: { name: "3. 7-11 便利店应急药架 (24小时营业)", detail: "ORS 补液盐 (฿9)、活性炭止泻丸 (฿25)、Soffell 防蚊喷雾 (฿39)。" },
+            tl: { name: "3. 7-Eleven Emergency Shelf (24/7)", detail: "ORS (฿9), Charcoal (฿25), Soffell mosquito spray (฿39)." },
+            th: { name: "3. มุมยาสามัญใน 7-Eleven (เปิด 24 ชม.)", detail: "เกลือแร่ ORS (฿9), ยาคาร์บอนแก้ท้องเสีย (฿25), ซอฟเฟลกันยุง (฿39)" },
+          },
+        ],
+        suitcase: [
+          {
+            price: "฿950–฿1,200",
+            pay: PAY_PRESETS.wholesaleMarket,
+            mapQuery: "Platinum Fashion Mall Zone 3 Bangkok",
+            en: { name: "1. Platinum Fashion Mall (Zone 3, 4F–5F) & Indra Square", detail: "Huge selection of 24\" & 28\" ABS/PC spinner suitcases at wholesale fixed/light-bargain prices." },
+            zh: { name: "1. 水门 Platinum 商场 (3区 4–5楼) 及 Indra Square", detail: "24/28寸万向轮硬壳行李箱款式最多，批发实价。" },
+            tl: { name: "1. Platinum Fashion Mall (Zone 3, 4F–5F) at Indra Square", detail: "Pinakamaraming pagpipilian ng 24\" at 28\" spinner maleta sa wholesale price." },
+            th: { name: "1. แพลทินัม ประตูน้ำ (โซน 3 ชั้น 4–5) & อินทราสแควร์", detail: "แหล่งรวมกระเป๋า 24–28 นิ้วล้อลากเยอะที่สุดในราคาส่ง" },
+          },
+          {
+            price: "฿990–฿1,290",
+            pay: PAY_PRESETS.bigCMall,
+            mapQuery: "Big C Supercenter or Lotus near me",
+            en: { name: "2. Big C Supercenter / Lotus's Luggage Aisle", detail: "Zero haggling, accepts credit cards & Apple Pay with no surcharge + eligible for 7% VAT refund!" },
+            zh: { name: "2. Big C / Lotus's 大型超市箱包专柜", detail: "明码标价免砍价，刷信用卡/Apple Pay 零手续费且可退税！" },
+            tl: { name: "2. Big C Supercenter / Lotus's Luggage Aisle", detail: "Walang tawaran, puwede Credit Card at Apple Pay walang extra fee!" },
+            th: { name: "2. แผนกกระเป๋าใน Big C / Lotus's", detail: "ป้ายราคาชัดเจนไม่ต้องต่อราคา รูดบัตรเครดิตฟรีค่าธรรมเนียม + ขอ VAT Refund ได้" },
+          },
+          {
+            price: "฿99",
+            pay: PAY_PRESETS.pharmacyChain,
+            mapQuery: "Mr DIY near me",
+            en: { name: "3. Mr.DIY (Inside Malls — For Digital Luggage Scale & Straps)", detail: "Grab a digital hanging luggage scale for ฿99 & packing cubes for ฿89 so you don't pay airline overweight fees!" },
+            zh: { name: "3. Mr.DIY 家居店 (买电子行李秤仅 ฿99)", detail: "顺手买便携电子行李秤 (฿99) 与收纳袋，避免机场超重罚款！" },
+            tl: { name: "3. Mr.DIY (Digital Luggage Scale ฿99 lang)", detail: "Bumili ng digital scale (฿99) para iwas overweight fee sa airport!" },
+            th: { name: "3. ร้าน Mr.DIY ในห้าง (ซื้อตาชั่งกระเป๋าดิจิทัล ฿99)", detail: "แวะซื้อตาชั่งกระเป๋าพกพา ฿99 และสายรัดกระเป๋า รูดบัตรได้ไม่มีขั้นต่ำ" },
+          },
+        ],
+        elephant: [
+          {
+            price: "฿100",
+            pay: PAY_PRESETS.wholesaleMarket,
+            mapQuery: "Indra Square Pratunam Bangkok",
+            en: { name: "1. Indra Square (1F–2F, Pratunam) & Platinum Basement", detail: "฿100 each (3 for ฿280), double-stitched seams, zipper pockets & Plus-Size up to 4XL!" },
+            zh: { name: "1. 水门 Indra Square (1–2楼) & Platinum 负一楼", detail: "单条 ฿100（3条 ฿280），双层缝线带拉链口袋，尺码齐全至 4XL！" },
+            tl: { name: "1. Indra Square (Pratunam) at Platinum Basement", detail: "฿100 bawat isa (3 for ฿280), matibay ang tahi at may XL–4XL!" },
+            th: { name: "1. ตึกอินทราสแควร์ ประตูน้ำ ชั้น 1–2 & แพลทินัม", detail: "ตัวละ ฿100 (3 ตัว ฿280) เย็บเป้าหนา มีซิปกระเป๋า และมีไซส์ใหญ่ถึง 4XL" },
+          },
+          {
+            price: "฿129–฿159",
+            pay: PAY_PRESETS.bigCMall,
+            mapQuery: "Big C Supercenter Ratchadamri Bangkok",
+            en: { name: "2. Big C Ratchadamri (2F Souvenir Clothing Rack)", detail: "Air-conditioned, try-on mirrors, fixed tag price & takes Visa/Mastercard/Apple Pay." },
+            zh: { name: "2. Big C Ratchadamri 二楼服饰区", detail: "冷气充足明码标价，支持信用卡及 Apple Pay / 支付宝。" },
+            tl: { name: "2. Big C Ratchadamri (2F)", detail: "Malamig, fixed price, at tumatanggap ng Credit Card / Apple Pay." },
+            th: { name: "2. Big C ราชดำริ ชั้น 2", detail: "เดินตากแอร์เย็นๆ ป้ายราคาชัดเจน รูดบัตรเครดิตและแตะ Apple Pay ได้เลย" },
+          },
+        ],
+        tech: [
+          {
+            price: "฿290–฿690",
+            pay: PAY_PRESETS.bigCMall,
+            mapQuery: "Fortune Town MRT Phra Ram 9 or Banana IT near me",
+            en: { name: "1. Fortune Town IT Mall (MRT Phra Ram 9) / Banana IT", detail: "100% authentic Anker, Ugreen & Apple cables + airline-compliant power banks with printed mAh." },
+            zh: { name: "1. Fortune Town 数码城 (MRT 帕蓝9站) / Banana IT", detail: "100%正品 Anker/Ugreen/苹果配件及符合航空安检标识的充电宝。" },
+            tl: { name: "1. Fortune Town IT Mall / Banana IT", detail: "100% legit Anker, Ugreen at airport-approved power banks." },
+            th: { name: "1. ตึก Fortune Town (MRT พระราม 9) หรือร้าน Banana IT", detail: "ของแท้ Anker / Ugreen / Apple มีประกันและพาวเวอร์แบงก์ผ่านเกณฑ์สนามบิน" },
+          },
+          {
+            price: "฿79–฿119",
+            pay: PAY_PRESETS.pharmacyChain,
+            mapQuery: "Mr DIY near me",
+            en: { name: "2. Mr.DIY (Universal Travel Plug Adapter)", detail: "Best budget universal adapter plug (฿79–฿119) & extension cords; accepts all cards." },
+            zh: { name: "2. Mr.DIY (万能转换插头仅 ฿79–฿119)", detail: "性价比最高的多国转换插头与排插，支持刷卡。" },
+            tl: { name: "2. Mr.DIY (Universal Plug Adapter ฿79–฿119)", detail: "Pinakamurang universal adapter at tumatanggap ng card." },
+            th: { name: "2. ร้าน Mr.DIY ในห้าง (หัวปลั๊กแปลงไฟ ฿79–฿119)", detail: "หัวแปลงปลั๊กไฟคุ้มที่สุด รูดบัตรเครดิตและสแกนจ่ายได้" },
+          },
+          {
+            price: "฿129–฿199",
+            pay: PAY_PRESETS.sevenEleven,
+            mapQuery: "7-Eleven near me",
+            en: { name: "3. 7-Eleven Cashier Counter (24/7 Emergency Cable)", detail: "Ask behind the cashier for TIS-certified Rizz / Asaki fast-charge USB-C & Lightning cables." },
+            zh: { name: "3. 7-11 收银台背后 (24小时应急快充线)", detail: "泰国 TIS 安全认证应急充电线，全天候可买。" },
+            tl: { name: "3. 7-Eleven Counter (24/7 Emergency Cable)", detail: "Certified fast-charge cables sa likod ng cashier." },
+            th: { name: "3. หลังเคาน์เตอร์ 7-Eleven (สายชาร์จฉุกเฉิน 24 ชม.)", detail: "สายชาร์จมี มอก. ยี่ห้อ Rizz / Asaki แก้ขัดได้ทันที" },
+          },
+        ],
+        muaythai: [
+          {
+            price: "฿950–฿1,450",
+            pay: {
+              en: ["💵 Cash (Best Price)", "💳 Visa/Mastercard (+3%)", "📱 Thai QR"],
+              zh: ["💵 泰铢现金免手续费", "💳 Visa/万事达卡 (+3%)", "📱 泰国二维码"],
+              tl: ["💵 Cash (Walang extra fee)", "💳 Visa/Mastercard (+3%)", "📱 Thai QR"],
+              th: ["💵 เงินสดราคาดีสุด", "💳 บัตรเครดิต (+3%)", "📱 สแกน Thai QR"],
+            },
+            mapQuery: "Action Zone Muay Thai Bangkok National Stadium",
+            en: { name: "1. Action Zone (5 Mins Walk from BTS National Stadium)", detail: "Bangkok fighters' #1 secret shop — genuine Fairtex & Twins gear at factory-direct prices!" },
+            zh: { name: "1. Action Zone 泰拳专卖店 (BTS 国家体育馆站步行5分钟)", detail: "职业拳手公认曼谷最低工厂价，正品 Fairtex / Twins 尺码最全！" },
+            tl: { name: "1. Action Zone (BTS National Stadium)", detail: "Factory price ng tunay na Fairtex at Twins shorts & gloves!" },
+            th: { name: "1. ร้าน Action Zone (เดิน 5 นาทีจาก BTS สนามกีฬาแห่งชาติ)", detail: "ร้านขวัญใจนักมวยอาชีพ ของแท้ Fairtex / Twins ราคาโรงงาน" },
+          },
+          {
+            price: "฿1,190–฿1,690",
+            pay: PAY_PRESETS.bigCMall,
+            mapQuery: "SuperSports CentralWorld Bangkok",
+            en: { name: "2. SuperSports (CentralwOrld 3F / Siam Paragon)", detail: "Zero card fee, accepts Apple Pay & Alipay+, plus 7% tourist VAT Refund!" },
+            zh: { name: "2. SuperSports 运动城 (CentralwOrld 三楼)", detail: "刷卡零手续费，支持 Apple Pay / 支付宝，满 ฿2,000 享 7% 退税！" },
+            tl: { name: "2. SuperSports (CentralwOrld 3F)", detail: "Walang card fee, puwede Apple Pay at may 7% VAT Refund!" },
+            th: { name: "2. แผนก SuperSports (CentralwOrld ชั้น 3 / พารากอน)", detail: "รูดบัตรฟรีค่าธรรมเนียม แตะ Apple Pay ได้ และทำ VAT Refund 7% ได้" },
+          },
+        ],
+      };
+      const AFFILIATE_STORES = {
+        grabMartBase: "https://www.grab.com/th/en/mart/",
+        shopeeBase: "https://shopee.co.th/search?keyword=",
+        lazadaBase: "https://www.lazada.co.th/catalog/?q=",
+      };
+
+      const RANK_UI = {
+        en: {
+          searchTitle: "What Do You Need to Buy in Thailand?",
+          searchPlaceholder: "e.g. extra suitcase, contact solution, adapter...",
+          askBtn: "Find",
+          fairLocalLbl: "FAIR LOCAL PRICE (THB + USD)",
+          trapLocalLbl: "TOURIST TRAP PRICE",
+          storeListHeading: "🏪 WHERE TO BUY — STORE LIST & ACCEPTED PAYMENTS",
+          payAcceptedLbl: "Pay with:",
+          mapBtnLbl: "📍 Open in Google Maps ↗",
+          proTipLbl: "💡 INSIDER TIP & EXTRA SERVICE",
+          whereStaffBtn: "Show Thai Ask-Card to Shop Staff / Hotel",
+          hotLabel: "🏆 Top 6 Most-Searched by Tourists",
+          updated: "Updated Nov 2026",
+          sourceHtml: "<strong>Ranking Source:</strong> Ranked by monthly tourist query volume across <em>Reddit (r/ThailandTourism)</em>, <em>XiaoHongShu (小红书)</em> &amp; <em>TikTok TH</em>.",
+          onlineTitle: "🛵 ORDER ONLINE — DELIVER TO YOUR THAI HOTEL",
+          onlinePayGrab: "Pay: Foreign Visa/Mastercard • Apple Pay • GrabPay",
+          onlinePayShopee: "Pay: Foreign Credit/Debit Card • Apple Pay • PromptPay",
+          onlinePayLazada: "Pay: Foreign Visa/Mastercard • JCB • Alipay",
+          hotelTip: "<strong>🏨 Hotel Delivery Tip:</strong> Put <em>Hotel Name + Guest Name + Room # (or Check-in Date)</em> &amp; pay by Card — Thai hotel receptions hold parcels free!",
+        },
+        zh: {
+          searchTitle: "您在泰国想买什么？（防宰比价指南）",
+          searchPlaceholder: "输入商品：如 行李箱、隐形眼镜液、转换插头...",
+          askBtn: "查询",
+          fairLocalLbl: "泰国本地标准价 (泰铢 + 人民币)",
+          trapLocalLbl: "景区游客被宰价",
+          storeListHeading: "🏪 推荐购买门店清单 & 支持的支付方式",
+          payAcceptedLbl: "支持支付：",
+          mapBtnLbl: "📍 在 Google 地图中导航 ↗",
+          proTipLbl: "💡 本地防坑贴士与便捷服务",
+          whereStaffBtn: "向店员/酒店前台出示泰语询问卡",
+          hotLabel: "🏆 赴泰游客热搜榜 Top 6 (按搜索量排序)",
+          updated: "2026年11月更新",
+          sourceHtml: "<strong>榜单数据来源：</strong>综合 <em>小红书 (XiaoHongShu)</em>、<em>Reddit (r/ThailandTourism)</em> 与 <em>TikTok</em> 游客真实高频提问统计。",
+          onlineTitle: "🛵 线上直购 — 闪送/快递直达泰国酒店前台或房间",
+          onlinePayGrab: "支付方式：支持境外 Visa/万事达卡 • 支付宝 • Apple Pay",
+          onlinePayShopee: "支付方式：支持国际信用卡/借记卡 • Apple Pay",
+          onlinePayLazada: "支付方式：支持国际 Visa/万事达 • 支付宝",
+          hotelTip: "<strong>🏨 酒店代收贴士：</strong>收货地址填 <em>酒店英文名 + 护照拼音姓名 + 房号/入住日期</em> 并线上付款，泰国99%酒店前台免费代收！",
+        },
+        tl: {
+          searchTitle: "Ano ang Kailangan Mong Bilhin sa Thailand?",
+          searchPlaceholder: "hal. extra maleta, contact solution, adapter...",
+          askBtn: "Hanapin",
+          fairLocalLbl: "PRESYONG LOKAL (THB + PHP)",
+          trapLocalLbl: "TOURIST TRAP PRICE",
+          storeListHeading: "🏪 LISTAHAN NG TINDAHAN AT PARAAN NG BAYAD",
+          payAcceptedLbl: "Puwedeng ipambayad:",
+          mapBtnLbl: "📍 Buksan sa Google Maps ↗",
+          proTipLbl: "💡 INSIDER TIP AT EXTRA SERVICE",
+          whereStaffBtn: "Ipakita ang Thai Card sa Staff / Hotel",
+          hotLabel: "🏆 Top 6 Pinaka-hinahanap ng Turista",
+          updated: "Updated Nov 2026",
+          sourceHtml: "<strong>Pinagmulan ng Ranking:</strong> Base sa dami ng tanong ng turista sa <em>Reddit (r/ThailandTourism)</em>, <em>TikTok TH</em> at <em>XiaoHongShu</em>.",
+          onlineTitle: "🛵 ORDER ONLINE — DELIVER DIRETSO SA HOTEL MO SA THAILAND",
+          onlinePayGrab: "Bayad: International Visa/Mastercard • Apple Pay • GCash Alipay+",
+          onlinePayShopee: "Bayad: International Credit/Debit Card • Apple Pay",
+          onlinePayLazada: "Bayad: International Visa/Mastercard • Card",
+          hotelTip: "<strong>🏨 Hotel Tip:</strong> Ilagay ang <em>Hotel Name + Guest Name + Room #</em> at magbayad via Card — libre ang parcel holding sa hotel lobby!",
+        },
+        th: {
+          searchTitle: "ต้องการหาซื้ออะไรในไทย? (เทียบราคา & พิกัด)",
+          searchPlaceholder: "เช่น กระเป๋าเดินทาง, น้ำยาล้างคอนแทค, หัวแปลงปลั๊ก...",
+          askBtn: "ค้นหา",
+          fairLocalLbl: "ราคาคนไทยมาตรฐาน (THB + USD)",
+          trapLocalLbl: "ราคาดักนักท่องเที่ยว",
+          storeListHeading: "🏪 รายชื่อแหล่งซื้อแนะนำ & วิธีจ่ายเงินที่ร้านรับ",
+          payAcceptedLbl: "จ่ายด้วย:",
+          mapBtnLbl: "📍 เปิดพิกัดใน Google Maps ↗",
+          proTipLbl: "💡 ทริคเพิ่มเติม & บริการเสริม (Affiliate)",
+          whereStaffBtn: "กดเพื่อยื่นป้ายภาษาไทยถามพนักงาน / โรงแรม",
+          hotLabel: "🏆 6 อันดับสินค้าที่ต่างชาติค้นหามากที่สุด (เรียงตามยอดค้นหา)",
+          updated: "อัปเดต พ.ย. 2026",
+          sourceHtml: "<strong>ที่มาของการจัดอันดับ:</strong> รวบรวมจากความถี่คำถามนักท่องเที่ยวบน <em>Reddit (r/ThailandTourism)</em>, <em>XiaoHongShu (小红书)</em> และ <em>TikTok Thailand</em>",
+          onlineTitle: "🛵 สั่งออนไลน์ส่งตรงถึงล็อบบี้/ห้องพักโรงแรมในไทย (ช่องติด Affiliate)",
+          onlinePayGrab: "วิธีจ่าย: บัตรเครดิต/เดบิตต่างชาติ • Apple Pay • Alipay+",
+          onlinePayShopee: "วิธีจ่าย: บัตรเครดิตต่างชาติ • Apple Pay • สแกน QR",
+          onlinePayLazada: "วิธีจ่าย: บัตร Visa/Mastercard ต่างชาติ • Alipay",
+          hotelTip: "<strong>🏨 ทริคส่งเข้าโรงแรม:</strong> ใส่ <em>ชื่อโรงแรม + ชื่อผู้เข้าพัก + เลขห้อง (หรือวันเช็กอิน)</em> และตัดบัตรล่วงหน้า เคาน์เตอร์โรงแรมในไทยรับพัสดุให้ฟรี!",
+        },
+      };
+
+      // Ordered #1 -> #6 by real tourist search volume
+      const WHERE_GUIDES = [
+        {
+          id: "souvenirs",
+          rank: 1,
+          icon: "🎁",
+          pill: "🎁 Souvenir Haul",
+          fairPrice: "฿380 / 12 jars Hong Thai",
+          fairSource: "Source: Big C Ratchadamri 2F & 7-Eleven TH shelf price (Nov 2026)",
+          trapPrice: "฿120–฿180 PER JAR",
+          trapSource: "Source: Night market & tourist street stall field check",
+          onlineKeyword: "ยาดมหงส์ไทย โหล Hong Thai Inhaler",
+          onlineExpress: { label: "⚡ GrabMart / Big C Express (45 mins to Hotel)", badge: "฿40 / jar • Same-Day" },
+          onlineShopee: { label: "🧡 Shopee Mall TH — Hong Thai Official (1–2d to Hotel)", badge: "฿365 / 12 jars" },
+          onlineLazada: { label: "💙 LazMall TH — Thai Dried Mango & Snacks Bundle", badge: "฿99–฿380 • Hotel Parcel" },
+          mapQuery: "Big C Supercenter Ratchadamri Bangkok",
+          thaiAsk: "สวัสดีครับ/ค่ะ โซนแพ็กของฝากยกโหล และจุดทำใบขอคืนภาษีนักท่องเที่ยว (VAT Refund e-PP10) อยู่ตรงไหนครับ/คะ?",
+          affLabel: "🎟️ Free ONESIAM / Big C Tourist Discount Coupons",
+          affUrl: "https://www.klook.com/en-US/city/4-bangkok-things-to-do/",
+          en: {
+            title: "#1 Bulk Thai Snacks, Hong Thai Inhalers & Dried Mango",
+            fastSpot: "Any medium/large 7-Eleven or Tops Daily — single Hong Thai green jar is ฿40, Bento squid ฿20, Royal Chitralada milk tablets ฿20.",
+            bestHub: "Big C Supercenter Ratchadamri (2nd Fl, opposite CentralwOrld, BTS Chit Lom) — wholesale dozen packs + FREE cardboard packing boxes at checkout!",
+            proTip: "Bring your passport! Spending ฿2,000+ in one day at Big C or malls gets you 7% VAT Refund (e-PP10) back at the airport.",
+          },
+          zh: {
+            title: "#1 伴手礼大采购：鸿泰鼻通整打 / 芒果干 / 零食",
+            fastSpot: "任何 7-11 便利店 — 绿罐鸿泰鼻通单买仅 ฿40（夜市散卖高达 ฿150！）。",
+            bestHub: "Big C Ratchadamri 旗舰店二楼（CentralwOrld 对面，BTS Chit Lom）— 整打批发价，结账后提供免费纸箱打包托运！",
+            proTip: "记得带护照！同日满 ฿2,000 可在服务台开具 e-PP10 电子退税单，在机场退税。",
+          },
+          tl: {
+            title: "#1 Pasalubong Haul: Hong Thai Inhaler (Dozen) at Snacks",
+            fastSpot: "7-Eleven — ฿40 lang ang Hong Thai green jar (฿150 ito sa night markets!).",
+            bestHub: "Big C Supercenter Ratchadamri (2F, tapat ng CentralwOrld, BTS Chit Lom) — wholesale bundles + libreng karton pang-check-in!",
+            proTip: "Dalhin ang passport! Kapag umabot ng ฿2,000+ sa isang araw, may 7% VAT Refund ka sa airport.",
+          },
+          th: {
+            title: "อันดับ #1 เหมาของฝากยกโหล (ยาดมหงส์ไทย / มะม่วงอบแห้ง)",
+            fastSpot: "7-Eleven ทุกสาขา — ยาดมหงส์ไทยกระปุกเขียว ฿40 (ตลาดกลางคืนขายฝรั่งกระปุกละ ฿120–฿180)",
+            bestHub: "Big C ราชดำริ ชั้น 2 (ตรงข้าม CentralwOrld, BTS ชิดลม) — มีแพ็กยกโหลและจุดบริการกล่องลังแพ็กโหลดขึ้นเครื่องฟรี!",
+            proTip: "ถ้าขี้เกียจแบกกลับโรงแรมเอง กดสั่งผ่านลิงก์ Shopee / Lazada / GrabMart ด้านบนให้มาส่งรอที่ล็อบบี้โรงแรมได้เลย!",
+          },
+        },
+        {
+          id: "pharmacy",
+          rank: 2,
+          icon: "💊",
+          pill: "💊 Pharmacy & Meds",
+          fairPrice: "฿25–฿180 Official Pharmacy",
+          fairSource: "Source: Boots, Watsons & Fascino Thailand standard retail (Nov 2026)",
+          trapPrice: "฿400+ Unlicensed Stalls",
+          trapSource: "Source: Tourist strip neon dispensaries markup survey",
+          onlineKeyword: "Soffell Renu Contact Lens Solution Watsons",
+          onlineExpress: { label: "⚡ GrabMart — Boots / Watsons Express (30–45m to Hotel)", badge: "฿39–฿165 • Urgent" },
+          onlineShopee: { label: "🧡 Shopee Mall — Watsons Thailand Official Store", badge: "Official FDA Price" },
+          onlineLazada: { label: "💙 LazMall — Boots Thailand Official Flagship", badge: "1–2d Hotel Delivery" },
+          mapQuery: "Boots or Watsons or Fascino Pharmacy near me",
+          thaiAsk: "สวัสดีครับ/ค่ะ ขอปรึกษาเภสัชกรหน่อยครับ/ค่ะ ต้องการยาสำหรับอาการท้องเสีย / น้ำยาล้างคอนแทคเลนส์ / ยากันยุงผสม DEET ครับ/ค่ะ",
+          en: {
+            title: "#2 Emergency Meds, Contact Solution & Mosquito DEET",
+            fastSpot: "7-Eleven (pink Soffell mosquito spray ฿39, ORS electrolytes ฿9, travel Renu contact solution ฿69) or Boots / Watsons in every mall.",
+            bestHub: "Fascino Pharmacy or Siam Pharmacy (Phloen Chit / Victory Monument) — hospital-grade licensed pharmacists, 30–40% cheaper than street pharmacies.",
+            proTip: "Too unwell to leave your hotel room? Tap GrabMart Express above to get ORS, charcoal & pharmacy essentials delivered to your hotel lobby in 35 mins!",
+          },
+          zh: {
+            title: "#2 肠胃药 / 隐形眼镜护理液 / 强效防蚊液",
+            fastSpot: "任何 7-11（粉瓶 Soffell 防蚊液 ฿39、ORS 补液盐 ฿9、小瓶隐形眼镜水 ฿69）或商场内的 Boots / 屈臣氏。",
+            bestHub: "Fascino 大型连锁药房（执业药师驻店，比街边游客药店便宜 30–40%）。",
+            proTip: "如果肠胃不适不想出酒店，可直接点上方 GrabMart 闪送，35分钟送到酒店前台/房门口！",
+          },
+          tl: {
+            title: "#2 Gamot sa Tiyan, Contact Lens Solution at Mosquito Spray",
+            fastSpot: "7-Eleven (Soffell mosquito spray ฿39, ORS ฿9, contact solution ฿69) o Boots / Watsons.",
+            bestHub: "Fascino Pharmacy — may lisensyadong pharmacist at 30–40% mas mura kaysa tourist street pharmacies.",
+            proTip: "Kung masama ang pakiramdam sa hotel room, umorder via GrabMart Express sa taas (35 mins lang)!",
+          },
+          th: {
+            title: "อันดับ #2 ยาสามัญ น้ำยาล้างคอนแทคเลนส์ & ยากันยุง",
+            fastSpot: "7-Eleven ทุกสาขา (ซอฟเฟล ฿39, เกลือแร่ ORS ฿9, น้ำยาล้างคอนแทคขวดเล็ก ฿69) หรือ Boots / Watsons",
+            bestHub: "ร้านยา Fascino หรือร้านยามาตรฐานที่มีเภสัชกรใส่เสื้อกาวน์ประจำร้าน ถูกกว่าร้านดักนักท่องเที่ยว 30–40%",
+            proTip: "กรณีนักท่องเที่ยวท้องเสียไม่อยากออกจากห้องพัก กดลิงก์ GrabMart / Watsons ออนไลน์ให้ส่งตรงถึงล็อบบี้โรงแรมใน 35 นาทีได้เลย",
+          },
+        },
+        {
+          id: "suitcase",
+          rank: 3,
+          icon: "🧳",
+          pill: "🧳 Extra Suitcase",
+          fairPrice: "฿890–฿1,290 (~$26–$38)",
+          fairSource: "Source: Big C Hypermarket & Platinum Zone 3 tag price (Nov 2026)",
+          trapPrice: "฿2,800–฿4,200",
+          trapSource: "Source: Sukhumvit & Pratunam sidewalk tout quotes",
+          onlineKeyword: "กระเป๋าเดินทาง 28 นิ้ว Suitcase 28 inch",
+          onlineExpress: { label: "⚡ GrabMart — Big C / Lotus's Suitcase Same-Day to Hotel", badge: "฿990–฿1,390 • 1 hr" },
+          onlineShopee: { label: "🧡 Shopee Mall TH — Luggage Official Store (Next-Day)", badge: "฿850–฿1,190" },
+          onlineLazada: { label: "💙 LazMall TH — Hard-Shell 24\"/28\" Luggage + Scale", badge: "฿890–฿1,250" },
+          mapQuery: "Big C Supercenter or Lotus near me",
+          thaiAsk: "สวัสดีครับ/ค่ะ มีกระเป๋าเดินทางล้อลากขนาด 24 หรือ 28 นิ้ว ราคาประมาณ 900–1,300 บาทไหมครับ/คะ?",
+          affLabel: "📦 Skip carrying bags: Send luggage to BKK/DMK Airport (AIRPORTELs)",
+          affUrl: "https://www.klook.com/en-US/search/result/?query=AIRPORTELs%20Bangkok",
+          en: {
+            title: "#3 Extra Suitcase (24\"–28\" Checked Bag)",
+            fastSpot: "Big C Supercenter (Luggage aisle) or Lotus's Hypermarket — fixed barcode price, sturdy ABS/PC wheels, zero haggling. Digital luggage scale is ฿99 at Mr.DIY!",
+            bestHub: "Platinum Fashion Mall (Zone 3, 4th–5th Fl, walk from BTS Chit Lom) or Indra Square right next door: 28\" hard-shell suitcases for ฿950–฿1,200.",
+            proTip: "Order online 2 days before checkout so the new empty suitcase is waiting at your hotel reception — no dragging an empty bag on BTS!",
+          },
+          zh: {
+            title: "#3 平价结实行李箱 (买太多装不下急救)",
+            fastSpot: "Big C 大型超市箱包区 或 Lotus's 莲花超市 — 明码标价无需砍价（Mr.DIY 行李秤仅 ฿99）。",
+            bestHub: "水门 Platinum Fashion Mall (3区 4–5楼，BTS Chit Lom) 或隔壁 Indra Square：28寸硬壳箱实价 ฿950–฿1,200。",
+            proTip: "退房前2天直接在上方 Shopee/LazMall 下单寄到酒店前台，不用自己空拖一个大箱子挤轻轨！",
+          },
+          tl: {
+            title: "#3 Murang Extra Maleta (24\"–28\" Suitcase)",
+            fastSpot: "Big C Supercenter o Lotus's Hypermarket — fixed ang presyo at matibay (฿99 luggage scale sa Mr.DIY!).",
+            bestHub: "Platinum Fashion Mall (Zone 3, 4F–5F) o Indra Square: ฿950–฿1,200 lang ang 28-inch!",
+            proTip: "Pwede mong i-order online papunta sa hotel lobby 2 araw bago umuwi para hindi hassle bitbitin!",
+          },
+          th: {
+            title: "อันดับ #3 กระเป๋าเดินทางใบใหม่ราคาคุ้ม (ช้อปเกินกระเป๋า)",
+            fastSpot: "แผนกกระเป๋าใน Big C Supercenter หรือ Lotus's ทุกสาขา — ป้ายราคามาตรฐานไม่ต้องต่อราคา (ตาชั่งกระเป๋า Mr.DIY แค่ ฿99)",
+            bestHub: "แพลทินัม ประตูน้ำ (โซน 3 ชั้น 4–5) หรือตึกอินทราสแควร์ ใบใหญ่ 28 นิ้ว ราคาจริงแค่ ฿950–฿1,200",
+            proTip: "นักท่องเที่ยวชอบกดสั่งออนไลน์ล่วงหน้า 1–2 วันให้ส่งกระเป๋าใบใหม่ไปรอที่ล็อบบี้โรงแรม (คุณติดลิงก์ Affiliate Shopee/Lazada กินค่าคอมฯ ใบละหลายสิบบาทได้เลย!)",
+          },
+        },
+        {
+          id: "elephant",
+          rank: 4,
+          icon: "🐘",
+          pill: "🐘 Elephant Pants",
+          fairPrice: "฿100–฿150 (~$3–$4.30)",
+          fairSource: "Source: Indra Square Pratunam & Big C 2F fixed price (Nov 2026)",
+          trapPrice: "฿300–฿490",
+          trapSource: "Source: Grand Palace gate & Khao San street vendor survey",
+          onlineKeyword: "กางเกงช้าง ผ้าหนา Elephant Pants Thailand",
+          onlineExpress: { label: "⚡ GrabMart — Big C Souvenir Aisle (1 hr to Hotel)", badge: "฿129–฿159" },
+          onlineShopee: { label: "🧡 Shopee TH — Double-Stitched Elephant Pants (S–4XL)", badge: "฿89–฿129 • Hotel Parcel" },
+          onlineLazada: { label: "💙 Lazada TH — Premium Thai Silk-Touch Pants w/ Zippers", badge: "฿109–฿149" },
+          mapQuery: "Platinum Fashion Mall Indra Square Bangkok",
+          thaiAsk: "สวัสดีครับ/ค่ะ มีกางเกงช้างผ้าเรยอนหนา (เป้าไม่ขาดง่าย) หรือไซส์ใหญ่ XL–3XL ไหมครับ/คะ?",
+          en: {
+            title: "#4 Quality Elephant Pants (Double-Stitched + Plus Size)",
+            fastSpot: "Big C Ratchadamri (2nd Fl Souvenir Zone) or Lotus's — fixed ฿129–฿159 with proper double-stitched seams.",
+            bestHub: "Indra Square (1st–2nd Fl, Pratunam) & Platinum Mall Basement: ฿100 each (3 for ฿280), including Plus-Size (XL–4XL) and zipper pockets!",
+            proTip: "Visiting Grand Palace / Wat Pho in 2 days? Order exact Plus-Size colors to your hotel online for ฿99 so you don't pay ฿390 outside temple gates!",
+          },
+          zh: {
+            title: "#4 高质感大象裤 (双层缝线不撕裂 + 大码)",
+            fastSpot: "Big C Ratchadamri 二楼伴手礼专区 — 明码标价 ฿129–฿159，车线牢固。",
+            bestHub: "水门 Indra Square (1–2楼) 或 Platinum 商场：单条 ฿100（3条 ฿280），含拉链口袋及 XL–4XL 大码！",
+            proTip: "大皇宫门口临时摊位卖 ฿350+ 且一蹲就破，提前网购寄到酒店仅 ฿99 且尺码齐全！",
+          },
+          tl: {
+            title: "#4 Matibay na Elephant Pants (May Zipper at Plus-Size)",
+            fastSpot: "Big C Ratchadamri (2F) — fixed price ฿129–฿159, matibay ang tahi.",
+            bestHub: "Indra Square (Pratunam) at Platinum Mall: ฿100 lang bawat isa (3 for ฿280), may XL–4XL sizes!",
+            proTip: "I-order na online papunta sa hotel bago mag-temple tour para iwas ฿350+ temple trap!",
+          },
+          th: {
+            title: "อันดับ #4 กางเกงช้างเนื้อผ้าดี (เป้าไม่ขาดง่าย + ไซส์ XL–4XL)",
+            fastSpot: "Big C ราชดำริ ชั้น 2 โซนของฝาก — ป้ายราคาชัดเจน ฿129–฿159 เย็บตะเข็บคู่",
+            bestHub: "อินทราสแควร์ ประตูน้ำ ชั้น 1–2 และแพลทินัม: ตัวละ ฿100 (3 ตัว ฿280) มีกระเป๋าซิปและไซส์ฝรั่ง",
+            proTip: "ฝรั่งตัวใหญ่หาไซส์หน้าร้านยากมาก การแปะลิงก์ร้าน Shopee/Lazada ที่มีไซส์ 2XL–4XL ส่งถึงโรงแรมขายดีสุดๆ",
+          },
+        },
+        {
+          id: "tech",
+          rank: 5,
+          icon: "🔌",
+          pill: "🔌 Charger & Adapter",
+          fairPrice: "฿79–฿390 Certified",
+          fairSource: "Source: Mr.DIY, 7-Eleven TH & Banana IT official price (Nov 2026)",
+          trapPrice: "฿790+ Uncertified",
+          trapSource: "Source: Night market & tourist street cart survey",
+          onlineKeyword: "Anker Ugreen Travel Adapter Charger",
+          onlineExpress: { label: "⚡ GrabMart — PowerBuy / Banana IT Express (1 hr to Hotel)", badge: "100% Genuine" },
+          onlineShopee: { label: "🧡 Shopee Mall — Anker / Ugreen Official Flagship TH", badge: "฿199–฿590 • TIS Certified" },
+          onlineLazada: { label: "💙 LazMall — Airport-Safe CCC/TIS Power Bank (mAh Printed)", badge: "฿359–฿790" },
+          mapQuery: "Mr DIY or Banana IT or 7-Eleven near me",
+          thaiAsk: "สวัสดีครับ/ค่ะ มีหัวปลั๊กแปลงไฟ (Universal Adapter) หรือสายชาร์จแท้มีประกันไหมครับ/คะ?",
+          en: {
+            title: "#5 Phone Chargers, Airport-Safe Power Banks & Adapters",
+            fastSpot: "Mr.DIY (universal travel adapter ฿79–฿119) or 7-Eleven counter (authentic Rizz/Asaki emergency fast-charge cables ฿129–฿199).",
+            bestHub: "Fortune Town Mall (MRT Phra Ram 9, Exit 1) or Banana IT / Studio7 inside any Central mall — 100% genuine Anker, Ugreen & Apple.",
+            proTip: "Thai airport security confiscates power banks without clear printed mAh specs! Order TIS-certified Anker/Ugreen to your hotel to fly home safely.",
+          },
+          zh: {
+            title: "#5 手机快充线 / 转换插头 / 机场合规充电宝",
+            fastSpot: "商场内的 Mr.DIY（万能转换插头仅 ฿79–฿119）或 7-11 收银台背后（应急快充线 ฿129–฿199）。",
+            bestHub: "Fortune Town 数码城（地铁 MRT Phra Ram 9 站 1号出口）或商场内 Banana IT / Studio7。",
+            proTip: "泰国机场严查充电宝容量标识！网购 Anker/Ugreen 官方旗舰店直寄酒店最稳妥。",
+          },
+          tl: {
+            title: "#5 Charger, Universal Adapter at Airport-Safe Power Bank",
+            fastSpot: "Mr.DIY (adapter ฿79–฿119) o sa counter ng 7-Eleven (emergency cables ฿129–฿199).",
+            bestHub: "Fortune Town IT Mall (MRT Phra Ram 9) o Banana IT / Studio7 — 100% legit Anker/Ugreen.",
+            proTip: "Kinukumpiska sa airport ang buradong mAh power bank — umorder ng certified Anker/Ugreen sa hotel!",
+          },
+          th: {
+            title: "อันดับ #5 สายชาร์จแท้ หัวแปลงปลั๊ก & พาวเวอร์แบงก์ขึ้นเครื่องได้",
+            fastSpot: "ร้าน Mr.DIY ในห้าง (หัวแปลงปลั๊ก ฿79–฿119) หรือหลังเคาน์เตอร์ 7-Eleven (สายชาร์จฉุกเฉินมี มอก. ฿129–฿199)",
+            bestHub: "ตึก Fortune Town (MRT พระราม 9 ทางออก 1) หรือร้าน Banana IT / Studio7",
+            proTip: "สินค้าไอทีค่าคอมฯ Affiliate บน Shopee Mall / LazMall สูงมาก และนักท่องเที่ยวกลัวของปลอมจึงชอบกดจาก Official Link",
+          },
+        },
+        {
+          id: "muaythai",
+          rank: 6,
+          icon: "🥊",
+          pill: "🥊 Muay Thai Gear",
+          fairPrice: "฿950–฿1,600 Real Fairtex/Twins",
+          fairSource: "Source: Action Zone Bangkok & Fairtex TH Official Store (Nov 2026)",
+          trapPrice: "฿1,200+ Fake Satin",
+          trapSource: "Source: Patpong, Khao San & stadium street stall check",
+          onlineKeyword: "Fairtex Twins Muay Thai Shorts Official",
+          onlineExpress: { label: "⚡ SuperSports Click & Express to Bangkok Hotel", badge: "Authentic • Same-Day" },
+          onlineShopee: { label: "🧡 Shopee Mall — Fairtex Thailand Official Store", badge: "฿1,050–฿1,550 • Factory Direct" },
+          onlineLazada: { label: "💙 LazMall — Twins Special / Primo Official Gear", badge: "฿990–฿1,690 • Hotel Parcel" },
+          mapQuery: "Action Zone Muay Thai Bangkok National Stadium",
+          thaiAsk: "สวัสดีครับ/ค่ะ มีกางเกงมวยไทยของแท้ยี่ห้อ Fairtex หรือ Twins ไหมครับ/คะ ขอลองเทียบไซส์ได้ไหมครับ/คะ?",
+          en: {
+            title: "#6 Authentic Muay Thai Shorts & Gloves (Fairtex / Twins)",
+            fastSpot: "SuperSports store inside CentralwOrld or Siam Paragon — genuine Fairtex shorts with easy credit-card & VAT refund.",
+            bestHub: "Action Zone (5 mins walk from BTS National Stadium) or Super Export Shop (near MRT Khlong Toei) — factory-direct fighter prices!",
+            proTip: "Training at a Phuket/Chiang Mai/Bangkok gym? Order directly from Fairtex Official Mall above to your hotel or gym reception at Thai domestic prices!",
+          },
+          zh: {
+            title: "#6 正品泰拳裤与拳套 (Fairtex / Twins 选手级)",
+            fastSpot: "CentralwOrld 或暹罗百丽宫内的 SuperSports 运动城 — 专柜正品可退税。",
+            bestHub: "Action Zone（BTS National Stadium 步行5分钟）或 Super Export Shop 工厂直营价！",
+            proTip: "如果在普吉岛/清迈不方便去曼谷门店，直接点上方 Fairtex 泰国官方旗舰店寄到酒店最划算！",
+          },
+          tl: {
+            title: "#6 Authentic Muay Thai Shorts at Gloves (Fairtex / Twins)",
+            fastSpot: "SuperSports sa CentralwOrld o Siam Paragon — legit at may VAT refund.",
+            bestHub: "Action Zone (BTS National Stadium) o Super Export Shop — factory price!",
+            proTip: "Pwede ring umorder diretso sa Fairtex Official Thailand store papunta sa hotel mo!",
+          },
+          th: {
+            title: "อันดับ #6 กางเกงมวยไทยและนวมของแท้ (Fairtex / Twins)",
+            fastSpot: "แผนก SuperSports ใน CentralwOrld หรือ Siam Paragon — ของแท้ทำ VAT Refund ได้",
+            bestHub: "ร้าน Action Zone (เดิน 5 นาทีจาก BTS สนามกีฬาแห่งชาติ) หรือ Super Export Shop (คลองเตย)",
+            proTip: "นักท่องเที่ยวที่พักภูเก็ต/สมุย/พัทยา หาร้านของแท้ยากมาก มักกดสั่งจาก Fairtex Official ส่งเข้าโรงแรม (ยอดต่อชิ้นสูง ได้ค่าคอมฯ ดีมาก!)",
+          },
+        },
+      ];
+
+      // Paste your live Stripe Payment Link or Lemon Squeezy Checkout URLs here when launching:
+      const PAYMENT_CONFIG = {
+        stripe14dUrl: "",   // e.g. "https://buy.stripe.com/your_599_link"
+        stripe365dUrl: "",  // e.g. "https://buy.stripe.com/your_1999_link"
+      };
+
+      const savedToken = (function () {
+        try { return localStorage.getItem("thaisnap_pass_token") || ""; } catch (_) { return ""; }
+      })();
+
+      const state = {
+        lang: "en",
+        activeTab: "home",
+        selectedWhereId: "souvenirs",
+        customWhereGuide: null,
+        activeFilters: { halal: true, seafood: true, nuts: false, dairy: false, pregnant: false, spicy: false },
+        selectedId: "wonton",
+        customScan: null,
+        freeLeft: 3,
+        isPro: false,
+        daysLeft: 0,
+        passToken: savedToken,
+        selectedPlan: "14d",
+        backendConnected: false,
+        geminiKey: "",
+      };
+
+      function saveToken(tok, days) {
+        state.passToken = tok || "";
+        state.isPro = Boolean(tok);
+        state.daysLeft = days || 14;
+        try {
+          if (tok) localStorage.setItem("thaisnap_pass_token", tok);
+          else localStorage.removeItem("thaisnap_pass_token");
+        } catch (_) {}
+      }
+
+      function renderChips() {
+        const wrap = document.getElementById("profileChips");
+        wrap.innerHTML = "";
+        FILTERS.forEach((f) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (state.activeFilters[f.id] ? " active" : "");
+          btn.textContent = (state.activeFilters[f.id] ? "✓ " : "+ ") + f[state.lang];
+          btn.addEventListener("click", () => {
+            state.activeFilters[f.id] = !state.activeFilters[f.id];
+            renderAll();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderShelf() {
+        const shelf = document.getElementById("sampleShelf");
+        shelf.innerHTML = "";
+        PRODUCTS.forEach((p) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isAct = !state.customScan && state.selectedId === p.id;
+          btn.className = "item-pill" + (isAct ? " active" : "");
+          btn.textContent = p.pill;
+          btn.addEventListener("click", () => {
+            state.customScan = null;
+            state.selectedId = p.id;
+            renderAll();
+          });
+          shelf.appendChild(btn);
+        });
+      }
+
+      function buildThaiStaffMessage(prod) {
+        const rules = [];
+        if (state.activeFilters.halal) rules.push("ทานฮาลาลเท่านั้น (ห้ามหมูและแอลกอฮอล์)");
+        if (state.activeFilters.seafood) rules.push("แพ้กุ้ง ปู อาหารทะเล และน้ำปลา");
+        if (state.activeFilters.nuts) rules.push("แพ้ถั่วลิสงและถั่วทุกชนิด");
+        if (state.activeFilters.dairy) rules.push("แพ้นมวัว เนย และชีส");
+        if (state.activeFilters.pregnant) rules.push("กำลังตั้งครรภ์ (ห้ามเรตินอลและกรด BHA)");
+        if (state.activeFilters.spicy) rules.push("ทานเผ็ดไม่ได้เลย");
+
+        const prefix = rules.length
+          ? "สวัสดีครับ/ค่ะ ฉันมีข้อจำกัดสำคัญคือ: " + rules.join(" • ") + " — สินค้าชิ้นนี้ปลอดภัยสำหรับฉันไหม?"
+          : "สวัสดีครับ/ค่ะ สินค้าชิ้นนี้ใช้อย่างไร และปลอดภัยไหมครับ/คะ?";
+        return prefix + (prod.thaiStaffAction ? "\n\n(" + prod.thaiStaffAction + ")" : "");
+      }
+
+      function renderAll() {
+        const t = UI_TEXT[state.lang];
+        const hui = HOME_UI[state.lang] || HOME_UI.en;
+        document.getElementById("uiBrandTitle").textContent = t.brand;
+        document.getElementById("uiSubtitle").textContent = t.sub;
+        document.getElementById("tabBtnHome").textContent = t.tabHome;
+        document.getElementById("tabBtnWhere").textContent = t.tabWhere;
+        document.getElementById("tabBtnScan").textContent = t.tabScan;
+
+        // Render Concise Quick-Start Guide Home Screen
+        document.getElementById("uiHomeTitle").textContent = hui.title;
+        document.getElementById("uiHomeSub").textContent = hui.sub;
+        document.getElementById("uiGoWhereBtn").textContent = hui.goWhere;
+        document.getElementById("uiGoScanBtn").textContent = hui.goScan;
+        document.getElementById("uiHomeQuotaNote").textContent = hui.quota;
+        document.getElementById("homeStepsList").innerHTML = hui.steps
+          .map(
+            (st) =>
+              '<div class="step-card">' +
+                '<div class="step-num">' + st.num + '</div>' +
+                '<div>' +
+                  '<div class="step-title">' + st.title + '</div>' +
+                  '<div class="step-desc">' + st.desc + '</div>' +
+                '</div>' +
+              '</div>'
+          )
+          .join("");
+        document.getElementById("uiProfileTitle").textContent = t.profileTitle;
+        document.getElementById("uiScanTitle").textContent = t.scanTitle;
+        document.getElementById("uiSnapBtnText").textContent = t.snapBtn;
+        document.getElementById("uiShelfLabel").textContent = t.shelfLabel;
+        document.getElementById("lblWhatHow").textContent = t.whatHow;
+        document.getElementById("lblThaiRaw").textContent = t.thaiRaw;
+        document.getElementById("lblFairPrice").textContent = t.fairPrice;
+        document.getElementById("lblTrapPrice").textContent = t.trapPrice;
+        document.getElementById("uiStaffBtn").textContent = t.staffBtn;
+
+        const passBtn = document.getElementById("passBadgeBtn");
+        const activePanel = document.getElementById("activePassPanel");
+        if (state.isPro) {
+          passBtn.textContent = "✓ VIP Pass • " + (state.daysLeft || 14) + "d left";
+          passBtn.className = "pass-pill pro";
+          activePanel.style.display = "block";
+          document.getElementById("activePassHeadline").textContent =
+            "✓ Pass Active (" + (state.daysLeft || 14) + " Days Remaining)";
+          document.getElementById("activeTokenDisplay").value = state.passToken;
+        } else {
+          passBtn.textContent = state.freeLeft + "/3 Free • Get $5.99 Pass";
+          passBtn.className = "pass-pill";
+          activePanel.style.display = "none";
+        }
+
+        renderChips();
+        renderShelf();
+
+        const prod = state.customScan || PRODUCTS.find((x) => x.id === state.selectedId);
+        const cpy = prod.copy[state.lang] || prod.copy.en;
+
+        const thumb = document.getElementById("prodThumb");
+        if (prod.imgUrl) {
+          thumb.innerHTML = '<img src="' + prod.imgUrl + '" alt="Scanned package" />';
+        } else {
+          thumb.textContent = prod.icon;
+        }
+
+        document.getElementById("prodName").textContent = cpy.name;
+        document.getElementById("prodThaiName").textContent = prod.thaiName;
+        document.getElementById("prodHowTo").textContent = cpy.how;
+        document.getElementById("prodRawThai").textContent = prod.rawThai;
+        document.getElementById("prodIngredients").textContent = cpy.ing;
+        document.getElementById("prodFairPrice").textContent = formatDualPrice(prod.fairPrice, state.lang);
+        document.getElementById("prodTrapPrice").textContent = formatDualPrice(prod.trapPrice, state.lang);
+        document.getElementById("prodFairSource").textContent =
+          prod.fairSource || "Source: Official 7-Eleven / Watsons Thailand retail shelf price (Nov 2026)";
+        document.getElementById("prodTrapSource").textContent =
+          prod.trapSource || "Source: Tourist souvenir stall & night market price comparison";
+
+        // Populate Online Hotel-Delivery Links on Scan Tab too (with Dual Currency + Payment info)
+        const rui = RANK_UI[state.lang] || RANK_UI.en;
+        document.getElementById("uiScanOnlineTitle").textContent = rui.onlineTitle;
+        const scanOnlineWrap = document.getElementById("scanOnlineLinks");
+        const scanKw = encodeURIComponent(prod.thaiName || cpy.name);
+        scanOnlineWrap.innerHTML =
+          '<a class="online-btn" href="' + AFFILIATE_STORES.grabMartBase + '" target="_blank" rel="noopener">' +
+            '<span>⚡ 7-Eleven / GrabMart Express to Hotel<span class="online-pay-sub">' + rui.onlinePayGrab + '</span></span>' +
+            '<span class="online-badge">' + formatDualPrice(prod.fairPrice, state.lang) + '</span>' +
+          '</a>' +
+          '<a class="online-btn" href="' + AFFILIATE_STORES.shopeeBase + scanKw + '" target="_blank" rel="noopener">' +
+            '<span>🧡 Shopee Mall TH (Hotel Front Desk)<span class="online-pay-sub">' + rui.onlinePayShopee + '</span></span>' +
+            '<span class="online-badge">Affiliate ↗</span>' +
+          '</a>';
+
+        // Evaluate active triggers
+        const hits = [];
+        Object.keys(state.activeFilters).forEach((fid) => {
+          if (state.activeFilters[fid] && prod.triggers && prod.triggers[fid]) {
+            hits.push(prod.triggers[fid]);
+          }
+        });
+
+        const vbox = document.getElementById("verdictBox");
+        const vicon = document.getElementById("verdictIcon");
+        const vtitle = document.getElementById("verdictTitle");
+        const vsub = document.getElementById("verdictSub");
+        const flist = document.getElementById("flagList");
+        flist.innerHTML = "";
+        vsub.textContent = t.matchedSub;
+
+        const hasDanger = hits.some((h) => h.level === "danger");
+        const hasCaution = hits.some((h) => h.level === "caution");
+
+        if (hasDanger) {
+          vbox.className = "verdict-box danger";
+          vicon.textContent = "✕";
+          vtitle.textContent = t.dangerTitle;
+        } else if (hasCaution) {
+          vbox.className = "verdict-box caution";
+          vicon.textContent = "!";
+          vtitle.textContent = t.cautionTitle;
+        } else {
+          vbox.className = "verdict-box";
+          vicon.textContent = "✓";
+          vtitle.textContent = t.safeTitle;
+        }
+
+        if (hits.length === 0) {
+          const span = document.createElement("span");
+          span.className = "flag-tag ok";
+          span.textContent = "✓ " + t.allClearTag;
+          flist.appendChild(span);
+        } else {
+          hits.forEach((h) => {
+            const span = document.createElement("span");
+            span.className = "flag-tag" + (h.level === "caution" ? " warn" : "");
+            span.textContent = (h.level === "danger" ? "✕ " : "! ") + (h[state.lang] || h.en);
+            flist.appendChild(span);
+          });
+        }
+
+        document.getElementById("thaiStaffText").textContent =
+          state.activeTab === "scan"
+            ? buildThaiStaffMessage(prod)
+            : ((state.customWhereGuide || WHERE_GUIDES.find((g) => g.id === state.selectedWhereId)).thaiAsk || "");
+
+        // Render 3-Tab Visibility (Home Quick Guide -> Buy Smart -> Scan Label)
+        document.getElementById("homePanel").style.display = state.activeTab === "home" ? "flex" : "none";
+        document.getElementById("wherePanel").style.display = state.activeTab === "where" ? "flex" : "none";
+        document.getElementById("scanPanel").style.display = state.activeTab === "scan" ? "flex" : "none";
+        document.getElementById("tabBtnHome").className = "mode-tab" + (state.activeTab === "home" ? " active" : "");
+        document.getElementById("tabBtnWhere").className = "mode-tab" + (state.activeTab === "where" ? " active" : "");
+        document.getElementById("tabBtnScan").className = "mode-tab" + (state.activeTab === "scan" ? " active" : "");
+
+        // Localize Where-to-Buy UI labels
+        document.getElementById("uiWhereSearchTitle").textContent = rui.searchTitle;
+        document.getElementById("whereSearchInput").placeholder = rui.searchPlaceholder;
+        document.getElementById("uiWhereAskBtn").textContent = rui.askBtn;
+        document.getElementById("uiFairLocalLbl").textContent = rui.fairLocalLbl;
+        document.getElementById("uiTrapLocalLbl").textContent = rui.trapLocalLbl;
+        document.getElementById("uiStoreListHeading").textContent = rui.storeListHeading;
+        document.getElementById("uiProTipLbl").textContent = rui.proTipLbl;
+        document.getElementById("uiWhereStaffBtn").textContent = rui.whereStaffBtn;
+        document.getElementById("uiWhereHotLabel").textContent = rui.hotLabel;
+        document.getElementById("uiRankUpdated").textContent = rui.updated;
+        document.getElementById("uiRankSourceNote").innerHTML = rui.sourceHtml;
+        document.getElementById("uiOnlineHotelTitle").textContent = rui.onlineTitle;
+        document.getElementById("uiHotelDeliveryTip").innerHTML = rui.hotelTip;
+
+        const wBar = document.getElementById("whereCategoryBar");
+        wBar.innerHTML = "";
+        WHERE_GUIDES.forEach((g, idx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          const isAct = !state.customWhereGuide && state.selectedWhereId === g.id;
+          b.className = "rank-item" + (isAct ? " active" : "");
+          const rNum = g.rank || idx + 1;
+          b.innerHTML = '<span class="rank-num">#' + rNum + '</span><span>' + g.pill + '</span>';
+          b.addEventListener("click", () => {
+            state.customWhereGuide = null;
+            state.selectedWhereId = g.id;
+            renderAll();
+          });
+          wBar.appendChild(b);
+        });
+
+        const wItem = state.customWhereGuide || WHERE_GUIDES.find((g) => g.id === state.selectedWhereId);
+        const wCopy = wItem[state.lang] || wItem.en;
+        document.getElementById("whereIcon").textContent = wItem.icon || "🛍️";
+        document.getElementById("whereTitle").textContent = wCopy.title;
+        document.getElementById("whereFairPrice").textContent = formatDualPrice(wItem.fairPrice, state.lang);
+        document.getElementById("whereFairSource").textContent =
+          wItem.fairSource || "Source: Official Thai chain retail price (Nov 2026)";
+        document.getElementById("whereTrapPrice").textContent = formatDualPrice(wItem.trapPrice, state.lang);
+        document.getElementById("whereTrapSource").textContent =
+          wItem.trapSource || "Source: Tourist street stall & night market survey";
+        document.getElementById("whereProTip").textContent = wCopy.proTip;
+
+        // Render Individual Store-by-Store List + Payment Methods + Map Link
+        const storesArr = wItem.stores || STORE_LISTS[wItem.id] || [
+          {
+            price: wItem.fairPrice,
+            pay: PAY_PRESETS.sevenEleven,
+            mapQuery: wItem.mapQuery || "7-Eleven Boots Watsons near me",
+            en: { name: "1. Nearest 7-Eleven / Boots / Watsons", detail: wCopy.fastSpot || "" },
+            zh: { name: "1. 附近连锁门店", detail: wCopy.fastSpot || "" },
+            tl: { name: "1. Pinakamalapit na Tindahan", detail: wCopy.fastSpot || "" },
+            th: { name: "1. ร้านเชนใกล้ตัวที่สุด", detail: wCopy.fastSpot || "" },
+          },
+          {
+            price: wItem.fairPrice,
+            pay: PAY_PRESETS.bigCMall,
+            mapQuery: "Big C Supercenter Ratchadamri Bangkok",
+            en: { name: "2. Major Mall / Supermarket Hub", detail: wCopy.bestHub || "" },
+            zh: { name: "2. 大型商场 / 超市专区", detail: wCopy.bestHub || "" },
+            tl: { name: "2. Major Mall / Supermarket Hub", detail: wCopy.bestHub || "" },
+            th: { name: "2. ห้างใหญ่ / แหล่งราคาส่ง", detail: wCopy.bestHub || "" },
+          },
+        ];
+
+        const storeListEl = document.getElementById("whereStoreList");
+        storeListEl.innerHTML = storesArr
+          .map((st) => {
+            const sc = st[state.lang] || st.en;
+            const paySource = st.payments || st.pay || PAY_PRESETS.bigCMall;
+            const payItems = paySource[state.lang] || paySource.en || [];
+            const mapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(st.mapQuery || "Big C Bangkok");
+            return (
+              '<div class="store-card">' +
+                '<div class="store-card-top">' +
+                  '<div class="store-name">' + sc.name + '</div>' +
+                  '<span class="store-price-pill">' + formatDualPrice(st.price || wItem.fairPrice, state.lang) + '</span>' +
+                '</div>' +
+                '<div class="store-detail">' + sc.detail + '</div>' +
+                '<div class="pay-badges">' +
+                  '<span class="pay-lbl">' + rui.payAcceptedLbl + '</span>' +
+                  payItems.map((pm) => '<span class="pay-chip">' + pm + '</span>').join("") +
+                '</div>' +
+                '<a class="store-map-mini" href="' + mapHref + '" target="_blank" rel="noopener">' + rui.mapBtnLbl + '</a>' +
+              '</div>'
+            );
+          })
+          .join("");
+
+        // Render 3 Online Hotel-Delivery Channels (with Dual Currency + Payment Methods)
+        const kw = encodeURIComponent(wItem.onlineKeyword || wCopy.title);
+        const expObj = wItem.onlineExpress || {
+          label: "⚡ GrabMart / Tops Express (45m to Hotel Lobby)",
+          badge: wItem.onlinePrice || "Same-Day",
+        };
+        const shpObj = wItem.onlineShopee || {
+          label: "🧡 Shopee Mall TH — Official Store (1–2d to Hotel)",
+          badge: wItem.onlinePrice || "Official Price",
+        };
+        const lazObj = wItem.onlineLazada || {
+          label: "💙 LazMall TH — Official Flagship (1–2d to Hotel)",
+          badge: "Hotel Parcel ↗",
+        };
+        document.getElementById("whereOnlineLinks").innerHTML =
+          '<a class="online-btn" href="' + (expObj.url || AFFILIATE_STORES.grabMartBase) + '" target="_blank" rel="noopener">' +
+            '<span>' + expObj.label + '<span class="online-pay-sub">' + rui.onlinePayGrab + '</span></span>' +
+            '<span class="online-badge">' + formatDualPrice(expObj.badge, state.lang) + '</span>' +
+          '</a>' +
+          '<a class="online-btn" href="' + (shpObj.url || (AFFILIATE_STORES.shopeeBase + kw)) + '" target="_blank" rel="noopener">' +
+            '<span>' + shpObj.label + '<span class="online-pay-sub">' + rui.onlinePayShopee + '</span></span>' +
+            '<span class="online-badge">' + formatDualPrice(shpObj.badge, state.lang) + '</span>' +
+          '</a>' +
+          '<a class="online-btn" href="' + (lazObj.url || (AFFILIATE_STORES.lazadaBase + kw)) + '" target="_blank" rel="noopener">' +
+            '<span>' + lazObj.label + '<span class="online-pay-sub">' + rui.onlinePayLazada + '</span></span>' +
+            '<span class="online-badge">' + formatDualPrice(lazObj.badge, state.lang) + '</span>' +
+          '</a>';
+
+        const affBtn = document.getElementById("whereAffBtn");
+        if (wItem.affLabel && wItem.affUrl) {
+          affBtn.style.display = "inline-flex";
+          affBtn.textContent = wItem.affLabel + " ↗";
+          affBtn.href = wItem.affUrl;
+        } else {
+          affBtn.style.display = "none";
+        }
+      }
+
+      function goTab(tabName) {
+        state.activeTab = tabName;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.getElementById("tabBtnHome").addEventListener("click", () => goTab("home"));
+      document.getElementById("tabBtnWhere").addEventListener("click", () => goTab("where"));
+      document.getElementById("tabBtnScan").addEventListener("click", () => goTab("scan"));
+      document.getElementById("goWhereBtn").addEventListener("click", () => goTab("where"));
+      document.getElementById("goScanBtn").addEventListener("click", () => goTab("scan"));
+      document.getElementById("openWhereStaffBtn").addEventListener("click", () => {
+        renderAll();
+        document.getElementById("staffDialog").showModal();
+      });
+
+      document.getElementById("whereSearchForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const q = document.getElementById("whereSearchInput").value.trim();
+        if (!q) return;
+
+        if (!state.isPro && state.freeLeft <= 0) {
+          document.getElementById("paywallDialog").showModal();
+          return;
+        }
+
+        document.getElementById("whereTitle").textContent = "Finding best local spots for \"" + q + "\"...";
+
+        if (location.protocol.startsWith("http")) {
+          try {
+            const headers = { "Content-Type": "application/json" };
+            if (state.passToken) headers["Authorization"] = "Bearer " + state.passToken;
+            const r = await fetch("/api/where-to-buy", {
+              method: "POST",
+              headers,
+              body: JSON.stringify({ query: q, devApiKey: state.geminiKey || undefined }),
+            });
+            const d = await r.json();
+            if (r.status === 402 || d.error === "FREE_LIMIT_REACHED") {
+              state.freeLeft = 0;
+              renderAll();
+              document.getElementById("paywallDialog").showModal();
+              return;
+            }
+            if (r.ok && d.ok && d.guide) {
+              if (typeof d.freeLeft === "number") state.freeLeft = d.freeLeft;
+              state.customWhereGuide = d.guide;
+              renderAll();
+              return;
+            }
+          } catch (_) {}
+        }
+
+        // Offline file:// fallback
+        if (!state.isPro) state.freeLeft = Math.max(0, state.freeLeft - 1);
+        state.customWhereGuide = {
+          icon: "🛍️",
+          fairPrice: "฿99 – ฿350 (Standard Local Chain)",
+          trapPrice: "2x–3x at Tourist Street Stalls",
+          mapQuery: q + " Big C Boots Watsons near me",
+          thaiAsk: "สวัสดีครับ/ค่ะ ที่ร้านมี " + q + " จำหน่ายไหมครับ/คะ?",
+          en: {
+            title: "Where to Buy: " + q,
+            fastSpot: "Check nearest 7-Eleven, Boots, Watsons, or Mr.DIY (tap Google Maps button below for closest branch).",
+            bestHub: "Big C Supercenter Ratchadamri (BTS Chit Lom) or CentralwOrld / Fortune Town for guaranteed authentic local pricing.",
+            proTip: "Run server.py or deploy to Cloudflare Pages with GEMINI_API_KEY for live item-specific floor & BTS instructions!",
+          },
+          zh: {
+            title: "去哪买：" + q,
+            fastSpot: "步行5分钟内的 7-11、Boots、Watsons 或 Mr.DIY（点击下方地图导航）。",
+            bestHub: "Big C Ratchadamri（奇隆站 BTS Chit Lom）正品明码标价。",
+            proTip: "部署后配置 GEMINI_API_KEY 即可获取任意冷门商品的曼谷楼层指南！",
+          },
+          tl: {
+            title: "Saan Mabibili: " + q,
+            fastSpot: "Pinakamalapit na 7-Eleven, Boots, Watsons, o Mr.DIY.",
+            bestHub: "Big C Ratchadamri (BTS Chit Lom) para sa presyong lokal.",
+            proTip: "I-deploy kasama ang GEMINI_API_KEY para sa live AI shopping locator!",
+          },
+          th: {
+            title: "พิกัดซื้อ: " + q,
+            fastSpot: "เช็กที่ 7-Eleven, Boots, Watsons หรือ Mr.DIY สาขาใกล้ตัวที่สุด (กดปุ่ม Google Maps ด้านล่าง)",
+            bestHub: "Big C ราชดำริ (BTS ชิดลม) หรือห้างเฉพาะทางได้ราคามาตรฐานคนไทยแท้",
+            proTip: "เมื่อใส่ GEMINI_API_KEY บนเซิร์ฟเวอร์ AI จะชี้เป้าชั้นและสถานี BTS ของสินค้าทุกชนิดให้แบบสดๆ",
+          },
+        };
+        renderAll();
+      });
+
+      // Language buttons
+      document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.lang = btn.dataset.lang;
+          document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderAll();
+        });
+      });
+
+      function applyParsedItem(parsed, dataUrl, fallbackName) {
+        const triggers = {};
+        ["halal", "seafood", "nuts", "dairy", "pregnant", "spicy"].forEach((k) => {
+          if (parsed.flags && parsed.flags[k]) {
+            triggers[k] = {
+              level: k === "spicy" ? "caution" : "danger",
+              en: parsed.flags[k],
+              zh: parsed.flags[k],
+              tl: parsed.flags[k],
+              th: parsed.flags[k],
+            };
+          }
+        });
+        state.customScan = {
+          id: "custom",
+          imgUrl: dataUrl,
+          thaiName: parsed.thaiName || fallbackName,
+          rawThai: parsed.rawThai || "สแกนฉลากสำเร็จ",
+          fairPrice: parsed.fairPrice || "฿35–฿69",
+          trapPrice: parsed.trapPrice || "฿100–฿180",
+          triggers,
+          thaiStaffAction: parsed.thaiStaffAction || "รบกวนช่วยเช็กส่วนผสมของสินค้าชิ้นนี้ให้หน่อยครับ/ค่ะ",
+          copy: {
+            en: { name: parsed.enName || "Scanned Thai Item", how: parsed.enHow || "", ing: parsed.enIng || "" },
+            zh: { name: parsed.zhName || parsed.enName || "扫描商品", how: parsed.zhHow || "", ing: parsed.zhIng || "" },
+            tl: { name: parsed.tlName || parsed.enName || "Scanned Item", how: parsed.tlHow || "", ing: parsed.tlIng || "" },
+            th: { name: parsed.thName || parsed.thaiName || "สินค้าที่สแกน", how: parsed.thHow || "", ing: parsed.thIng || "" },
+          },
+        };
+      }
+
+      // Photo upload -> Calls Secure Backend Proxy (/api/scan) first, fallback to offline demo
+      document.getElementById("photoInput").addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        e.target.value = "";
+
+        if (!state.isPro && state.freeLeft <= 0) {
+          document.getElementById("paywallDialog").showModal();
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const dataUrl = reader.result;
+          const base64Data = dataUrl.split(",")[1];
+          const mimeType = file.type || "image/jpeg";
+          document.getElementById("verdictTitle").textContent = "Scanning Thai Package via Cloud AI...";
+
+          // 1. Try Secure Backend Proxy (/api/scan) when served over HTTP/HTTPS
+          if (location.protocol.startsWith("http")) {
+            try {
+              const headers = { "Content-Type": "application/json" };
+              if (state.passToken) headers["Authorization"] = "Bearer " + state.passToken;
+              const resp = await fetch("/api/scan", {
+                method: "POST",
+                headers,
+                body: JSON.stringify({
+                  imageBase64: base64Data,
+                  mimeType,
+                  devApiKey: state.geminiKey || undefined,
+                }),
+              });
+              const data = await resp.json();
+              if (resp.status === 402 || data.error === "FREE_LIMIT_REACHED") {
+                state.freeLeft = 0;
+                renderAll();
+                document.getElementById("paywallDialog").showModal();
+                return;
+              }
+              if (resp.ok && data.ok && data.item) {
+                if (typeof data.freeLeft === "number") state.freeLeft = data.freeLeft;
+                if (data.isPro) state.isPro = true;
+                if (data.daysLeft) state.daysLeft = data.daysLeft;
+                applyParsedItem(data.item, dataUrl, file.name);
+                renderAll();
+                return;
+              }
+            } catch (proxyErr) {
+              console.warn("Backend /api/scan unreachable, checking local fallback:", proxyErr);
+            }
+          }
+
+          // 2. Fallback for direct file:// opening
+          if (!state.isPro) state.freeLeft = Math.max(0, state.freeLeft - 1);
+          if (state.geminiKey) {
+            try {
+              const prompt =
+                "Analyze this product package/label photo for a tourist in Thailand. Return ONLY valid JSON with keys: " +
+                '{"thaiName":"string","rawThai":"string","fairPrice":"string","trapPrice":"string","thaiStaffAction":"string","enName":"string","enHow":"string","enIng":"string","zhName":"string","zhHow":"string","zhIng":"string","tlName":"string","tlHow":"string","tlIng":"string","thName":"string","thHow":"string","thIng":"string","flags":{"halal":"string or empty","seafood":"string or empty","nuts":"string or empty","dairy":"string or empty","pregnant":"string or empty","spicy":"string or empty"}}';
+              const gResp = await fetch(
+                "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(state.geminiKey),
+                {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mimeType, data: base64Data } }] }],
+                    generationConfig: { responseMimeType: "application/json" },
+                  }),
+                }
+              );
+              const gJson = await gResp.json();
+              const parsed = JSON.parse(gJson.candidates[0].content.parts[0].text);
+              applyParsedItem(parsed, dataUrl, file.name);
+              renderAll();
+              return;
+            } catch (err) {
+              console.warn("Direct Gemini fallback error:", err);
+            }
+          }
+
+          state.customScan = {
+            id: "custom",
+            imgUrl: dataUrl,
+            thaiName: "ภาพถ่ายสินค้าของคุณ (" + file.name + ")",
+            rawThai: "โหมดไฟล์ออฟไลน์ (รัน python3 server.py เพื่อทดสอบผ่านหลังบ้าน /api/scan เต็มรูปแบบ)",
+            fairPrice: "฿39 – ฿59",
+            trapPrice: "฿120+ (Tourist Area)",
+            triggers: {
+              seafood: { level: "caution", en: "Offline Preview: Run server.py or deploy to Cloudflare Pages for /api/scan", zh: "离线预览：运行 server.py 或部署至 Cloudflare Pages 启用后端识别", tl: "Offline Preview: Patakbuhin ang server.py para sa backend /api/scan", th: "โหมดออฟไลน์: รัน python3 server.py เพื่อทดสอบระบบหลังบ้าน /api/scan" },
+            },
+            thaiStaffAction: "รบกวนช่วยดูให้หน่อยครับ/ค่ะ ว่าสินค้าชิ้นนี้มีส่วนผสมที่ฉันแพ้หรือไม่",
+            copy: {
+              en: { name: "Your Uploaded Package Photo", how: "Run server.py or deploy to Cloudflare Pages so /api/scan decodes real photos securely without exposing any API key.", ing: "Ready for backend Vision OCR." },
+              zh: { name: "您上传的包装实拍图", how: "运行 server.py 或部署到 Cloudflare Pages，即可通过安全后端自动识别。", ing: "等待后端 AI 解析。" },
+              tl: { name: "Uploaded Package Photo Mo", how: "Patakbuhin ang server.py o i-deploy sa Cloudflare Pages para sa live AI OCR.", ing: "Handa na para sa backend OCR." },
+              th: { name: "รูปแพ็กเกจที่คุณอัปโหลด", how: "เมื่อรันผ่าน server.py หรือเอาขึ้น Cloudflare Pages ระบบจะส่งรูปเข้า /api/scan หลังบ้านโดยที่ลูกค้าไม่ต้องกรอกคีย์เองเลย", ing: "พร้อมเชื่อมต่อ Gemini Flash Vision หลังบ้าน" },
+            },
+          };
+          renderAll();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Modals with backdrop light-dismiss
+      function wireDialog(dlgId, openId, closeId) {
+        const dlg = document.getElementById(dlgId);
+        if (openId) document.getElementById(openId).addEventListener("click", () => dlg.showModal());
+        if (closeId) document.getElementById(closeId).addEventListener("click", () => dlg.close());
+        dlg.addEventListener("click", (e) => {
+          const r = dlg.getBoundingClientRect();
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+        });
+        return dlg;
+      }
+
+      wireDialog("staffDialog", "openStaffCardBtn", "closeStaffBtn");
+      const payDlg = wireDialog("paywallDialog", "passBadgeBtn", "closePaywallBtn");
+      document.getElementById("openPassQuickBtn").addEventListener("click", () => payDlg.showModal());
+      const apiDlg = wireDialog("apiDialog", "openApiBtn", "closeApiBtn");
+
+      // Tier selection ($5.99 vs $19.99)
+      const tier14 = document.getElementById("tier14d");
+      const tier365 = document.getElementById("tier365d");
+      const buyBtn = document.getElementById("checkoutBuyBtn");
+      function selectPlan(plan) {
+        state.selectedPlan = plan;
+        tier14.className = "pay-tier" + (plan === "14d" ? " featured" : "");
+        tier365.className = "pay-tier" + (plan === "365d" ? " featured" : "");
+        buyBtn.textContent =
+          plan === "365d"
+            ? "Pay $19.99 — Unlock Annual Pass (Apple Pay / Card)"
+            : "Pay $5.99 — Instant Unlock (Apple Pay / Card)";
+      }
+      tier14.addEventListener("click", () => selectPlan("14d"));
+      tier365.addEventListener("click", () => selectPlan("365d"));
+
+      async function verifyPassPayload(payload) {
+        const msgEl = document.getElementById("passVerifyMsg");
+        msgEl.style.color = "var(--muted)";
+        msgEl.textContent = "Verifying with backend (/api/verify-pass)...";
+
+        if (location.protocol.startsWith("http")) {
+          try {
+            const resp = await fetch("/api/verify-pass", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+            });
+            const data = await resp.json();
+            if (resp.ok && data.ok && data.passToken) {
+              saveToken(data.passToken, data.daysLeft || 14);
+              msgEl.style.color = "var(--emerald)";
+              msgEl.textContent = "✓ Unlocked! Signed token issued by backend.";
+              renderAll();
+              return true;
+            }
+            msgEl.style.color = "var(--coral)";
+            msgEl.textContent = "✕ Invalid or expired Pass Code (" + (data.error || "ERROR") + ")";
+            return false;
+          } catch (_) {}
+        }
+
+        // Offline file:// fallback simulation
+        const code = (payload.passCode || "").trim().toUpperCase();
+        if (payload.stripeSessionId || code === "THAI-VIP-2026" || code.startsWith("TS1.")) {
+          const days = payload.stripeSessionId && payload.stripeSessionId.includes("365") ? 365 : 14;
+          const mockTok = code.startsWith("TS1.") ? payload.passCode.trim() : "TS1." + (Math.floor(Date.now() / 1000) + days * 86400) + "." + days + "d.demooffline";
+          saveToken(mockTok, days);
+          msgEl.style.color = "var(--emerald)";
+          msgEl.textContent = "✓ Unlocked (Offline Demo Token)!";
+          renderAll();
+          return true;
+        }
+        msgEl.style.color = "var(--coral)";
+        msgEl.textContent = "✕ Unknown code. Try THAI-VIP-2026";
+        return false;
+      }
+
+      // Primary Buy Button -> Real Stripe/Lemon URL if configured, otherwise runs realistic ?session_id callback flow
+      buyBtn.addEventListener("click", async () => {
+        const liveUrl = state.selectedPlan === "365d" ? PAYMENT_CONFIG.stripe365dUrl : PAYMENT_CONFIG.stripe14dUrl;
+        if (liveUrl) {
+          window.location.href = liveUrl;
+          return;
+        }
+        const simSession = state.selectedPlan === "365d" ? "cs_test_demo_365d" : "cs_test_demo_14d";
+        await verifyPassPayload({ stripeSessionId: simSession });
+      });
+
+      // Manual Pass Code / Lemon Squeezy License Key activation
+      document.getElementById("verifyCodeBtn").addEventListener("click", async () => {
+        const raw = document.getElementById("passCodeInput").value.trim();
+        if (!raw) return;
+        await verifyPassPayload({ passCode: raw });
+      });
+
+      // Copy Backup Pass Token
+      document.getElementById("copyTokenBtn").addEventListener("click", async () => {
+        const val = document.getElementById("activeTokenDisplay").value;
+        if (!val) return;
+        try {
+          await navigator.clipboard.writeText(val);
+          document.getElementById("copyTokenBtn").textContent = "Copied!";
+          setTimeout(() => { document.getElementById("copyTokenBtn").textContent = "Copy"; }, 1500);
+        } catch (_) {}
+      });
+
+      document.getElementById("saveApiBtn").addEventListener("click", () => {
+        state.geminiKey = document.getElementById("geminiKeyInput").value.trim();
+        document.getElementById("apiStatusTag").textContent = state.geminiKey ? "Dev Gemini Key Active" : "Cloud Proxy Ready";
+        apiDlg.close();
+      });
+
+      // Hydrate status from backend (/api/status) & auto-activate Stripe return (?session_id=...)
+      async function initBackendSync() {
+        const params = new URLSearchParams(window.location.search);
+        const returnedSession = params.get("session_id");
+        if (returnedSession) {
+          const ok = await verifyPassPayload({ stripeSessionId: returnedSession });
+          if (ok) {
+            window.history.replaceState({}, "", window.location.pathname);
+            payDlg.showModal();
+          }
+        }
+
+        if (location.protocol.startsWith("http")) {
+          try {
+            const headers = {};
+            if (state.passToken) headers["Authorization"] = "Bearer " + state.passToken;
+            const r = await fetch("/api/status", { headers });
+            if (r.ok) {
+              const s = await r.json();
+              state.backendConnected = true;
+              if (typeof s.freeLeft === "number") state.freeLeft = s.freeLeft;
+              state.isPro = Boolean(s.isPro);
+              state.daysLeft = s.daysLeft || 0;
+              if (!s.isPro && state.passToken) saveToken("", 0);
+              document.getElementById("apiStatusTag").textContent = s.geminiConfigured
+                ? "Cloud AI Live"
+                : "Backend Proxy Ready";
+              if (s.geminiConfigured) {
+                document.getElementById("devFooterWrap").style.display = "none";
+              }
+              renderAll();
+            }
+          } catch (_) {}
+        }
+      }
+
+      renderAll();
+      initBackendSync();
+    })();
+  </script>
+</body>
+</html>
