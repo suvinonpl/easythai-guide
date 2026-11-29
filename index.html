@@ -1108,6 +1108,116 @@
       white-space: pre-line;
       line-height: 1.5;
     }
+    .drop-size-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .drop-size-card {
+      position: relative;
+      text-align: left;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: var(--surface-alt);
+      cursor: pointer;
+      font-family: var(--font);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .drop-size-card.active {
+      border-color: #10b981;
+      background: #ecfdf5;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.16);
+    }
+    .drop-best-badge {
+      align-self: flex-start;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #f59e0b;
+      color: #451a03;
+      font-size: 9.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .drop-quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .drop-quick-btn {
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: var(--font);
+    }
+    .drop-quick-btn:hover {
+      border-color: #10b981;
+      color: #065f46;
+    }
+    .drop-progress-wrap {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 9px;
+      font-size: 11.5px;
+    }
+    .drop-progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .drop-progress-fill {
+      height: 100%;
+      background: #10b981;
+      transition: width 0.15s ease;
+    }
+    .drop-item-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .drop-item-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .drop-item-card.picked {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+    .drop-tag-pill {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .drop-tag-pill.warn {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -1295,28 +1405,52 @@
         </section>
       </div>
 
-      <!-- ================= TAB 3: HOTEL DROP (KUP-STYLE BANGKOK SAME-DAY BOXES) ================= -->
+      <!-- ================= TAB 3: HOTEL DROP (MIX & MATCH NEXT-DAY BKK BOX) ================= -->
       <div id="dropPanel" style="display:none; flex-direction:column; gap:12px;">
         <section class="drop-cutoff" id="dropCutoffBox">
           <div class="alcohol-top">
-            <span id="dropCutoffTitle">📦 Same-Day Bangkok Hotel Drop OPEN</span>
+            <span id="dropCutoffTitle">🟢 Next-Day BKK Drop OPEN</span>
             <span class="alcohol-time-pill" id="dropBkkTime">BKK --:--</span>
           </div>
           <div style="font-weight:800; margin-top:4px;" id="dropCutoffCountdown"></div>
           <div style="font-size:11px; opacity:0.9; margin-top:3px;" id="dropCutoffSub"></div>
+          <div style="font-size:10.5px; opacity:0.85; margin-top:4px; font-weight:700;" id="dropZoneHint"></div>
           <div class="drop-trust-row" id="dropTrustRow"></div>
+        </section>
+
+        <section class="card" style="display:flex; flex-direction:column; gap:9px;">
+          <h2 class="sec-title" style="margin-bottom:0;">
+            <span id="uiDropSizeHeading">1. Pick Your Box Size (Free Inner-BKK Delivery)</span>
+          </h2>
+          <div class="drop-size-grid" id="dropSizeSelector"></div>
         </section>
 
         <section class="card">
           <h2 class="sec-title">
-            <span id="uiDropBoxesHeading">1. Pick Curated Bangkok Souvenir Boxes</span>
+            <span id="uiDropBoxesHeading">2. Mix &amp; Match Any Items (Carry-On &amp; FDA Safe)</span>
           </h2>
-          <div style="display:flex; flex-direction:column; gap:9px;" id="dropBoxesList"></div>
+          <div class="drop-quick-row">
+            <button type="button" class="drop-quick-btn" id="dropQuickBestBtn">✨ Best Sellers</button>
+            <button type="button" class="drop-quick-btn" id="dropQuickHalalBtn">☪️ Halal / No-Seafood</button>
+            <button type="button" class="drop-quick-btn" id="dropQuickClearBtn">↺ Clear</button>
+          </div>
+          <div class="drop-progress-wrap">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <strong id="dropPickStatus" style="color:#065f46;">6 / 6 items picked ✓ Box Ready!</strong>
+              <button type="button" id="dropUpsellBtn" class="drop-quick-btn" style="background:#fffbeb; border-color:#f59e0b; color:#92400e; display:none;">
+                Need more? Upgrade Jumbo (฿1,890) →
+              </button>
+            </div>
+            <div class="drop-progress-track">
+              <div class="drop-progress-fill" id="dropProgressFill" style="width:100%;"></div>
+            </div>
+          </div>
+          <div class="drop-item-grid" id="dropBoxesList"></div>
         </section>
 
         <section class="card" style="display:flex; flex-direction:column; gap:10px;">
           <h2 class="sec-title" style="margin-bottom:0;">
-            <span id="uiDropFormHeading">2. Hotel Lobby Drop Details (No Thai Phone Needed)</span>
+            <span id="uiDropFormHeading">3. Pick Delivery Date (1–7 Days) &amp; Hotel Details</span>
           </h2>
 
           <div class="drop-cart-box" id="dropCartSummary">
@@ -1324,42 +1458,43 @@
               <input id="dropWrapAddon" type="checkbox" />
               <span id="uiDropWrapLbl">+ ฿90 Airport Bubble-Wrap &amp; Luggage-Ready Sealed Box</span>
             </label>
-            <div style="font-size:11px; font-weight:800; color:#047857;" id="dropFreeShipHint"></div>
             <div style="display:flex; justify-content:space-between; font-weight:700;">
-              <span id="uiDropMetaLbl">Cart Summary:</span>
-              <span id="dropMetaValue">1 box (~1.4 kg)</span>
+              <span id="uiDropMetaLbl">Selected Box:</span>
+              <span id="dropMetaValue">Standard 6/6 • ~1.2 kg</span>
             </div>
             <div style="display:flex; justify-content:space-between;">
-              <span id="uiDropSubLbl">Subtotal:</span>
-              <span id="dropSubtotalValue">฿990</span>
-            </div>
-            <div style="display:flex; justify-content:space-between;">
-              <span id="uiDropFeeLbl">BKK Runner Fee:</span>
-              <span id="dropFeeValue">฿120</span>
+              <span id="uiDropFeeLbl">Inner-BKK Delivery:</span>
+              <span id="dropFeeValue" style="font-weight:800; color:#059669;">FREE (Included)</span>
             </div>
             <div style="display:flex; justify-content:space-between; border-top:1px dashed #34d399; padding-top:6px; font-size:14px; font-weight:900; color:#065f46;">
               <span id="uiDropTotalLbl">Total:</span>
-              <span id="dropTotalValue">฿1,110</span>
+              <span id="dropTotalValue">฿1,190</span>
             </div>
           </div>
 
           <form id="dropCheckoutForm" class="drop-form-grid">
-            <input id="dropHotelName" class="drop-input" type="text" required placeholder="Hotel Name in Bangkok (e.g. Centara Grand / Asok Hotel)" />
+            <input id="dropHotelName" class="drop-input" type="text" required placeholder="Inner-BKK Hotel (Siam / Asok / Pratunam / Silom)" />
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
               <input id="dropGuestName" class="drop-input" type="text" required placeholder="Passport Guest Name" />
-              <input id="dropRoomOrDate" class="drop-input" type="text" placeholder="Room # or Check-in Date" />
+              <input id="dropRoomOrDate" class="drop-input" type="text" placeholder="Room # or Check-in Ref" />
             </div>
-            <select id="dropSlot" class="drop-input"></select>
-            <input id="dropContact" class="drop-input" type="text" placeholder="WhatsApp / LINE / WeChat / Email (for photo proof)" />
-            <input id="dropNote" class="drop-input" type="text" placeholder="Optional note (e.g. XL Elephant pants size, No Pork)" />
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; align-items:end;">
+              <label style="font-size:11px; font-weight:800; color:var(--navy); display:flex; flex-direction:column; gap:3px;">
+                <span id="uiDropDateLbl">Delivery Date (1–7 Days Ahead)</span>
+                <input id="dropDateInput" class="drop-input" type="date" required />
+              </label>
+              <select id="dropSlot" class="drop-input"></select>
+            </div>
+            <input id="dropContact" class="drop-input" type="text" placeholder="WhatsApp / WeChat / Email (for photo proof)" />
+            <input id="dropNote" class="drop-input" type="text" placeholder="Optional note (e.g. Elephant pants XL, Check-out time)" />
             <button id="dropSubmitBtn" class="camera-btn" type="submit">
-              Place Hotel Drop Order (Demo) — ฿1,110
+              Reserve Custom Box (Demo) — ฿1,190
             </button>
           </form>
 
           <div id="dropOrderResult" class="drop-receipt">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong id="uiDropConfirmedTitle" style="color:#065f46;">✓ Concierge Order Slips Ready</strong>
+              <strong id="uiDropConfirmedTitle" style="color:#065f46;">✓ Custom Hotel Drop Slip Ready</strong>
               <span id="dropOrderCode" style="font-weight:900; font-family:monospace; color:#047857;"></span>
             </div>
             <div id="dropOrderSummaryText" style="font-size:11.5px; color:#064e3b;"></div>
@@ -2550,249 +2685,262 @@
         try { return localStorage.getItem("thaisnap_pass_token") || ""; } catch (_) { return ""; }
       })();
 
-      const DROP_BOXES = [
+      const DROP_SIZES = [
+        { id: "standard", capacity: 6, price: 1190, weightKg: 1.2 },
+        { id: "jumbo", capacity: 12, price: 1890, weightKg: 2.3, bestValue: true },
+      ];
+
+      const DROP_ITEMS = [
         {
-          id: "bkk-classic",
-          icon: "🇹🇭",
-          price: 990,
-          touristRef: 1850,
-          weightKg: 1.4,
-          en: {
-            title: "Bangkok Best-Seller Souvenir Box",
-            desc: "6× Hong Thai Herbal Inhaler, 4× Tao Kae Noi Seaweed, 3× ChaTraMue Thai Tea, 2× Bento Squid, 2× Kunna Dried Mango.",
-          },
-          zh: {
-            title: "曼谷爆款手信礼盒（省去跑4家店）",
-            desc: "6× 泰国青草八仙鼻通、4× 小老板海苔、3× 手标泰奶包、2× Bento 辣鱿鱼、2× Kunna 芒果干。",
-          },
-          tl: {
-            title: "Bangkok Best-Seller Souvenir Box",
-            desc: "6× Hong Thai Inhaler, 4× Tao Kae Noi, 3× ChaTraMue Thai Tea, 2× Bento Squid, 2× Dried Mango.",
-          },
-          th: {
-            title: "Bangkok Best-Seller Box (รวมของฝากฮิต)",
-            desc: "ยาดมหงส์ไทย 6 กระปุก • สาหร่ายเถ้าแก่น้อย 4 • ชาตรามือ 3 • ปลาหมึกเบนโตะ 2 • มะม่วงอบแห้ง Kunna 2",
-          },
+          id: "hongthai", icon: "🌿", halal: true, warn: false,
+          tags: { en: "Halal ✓ • FDA Herbal", zh: "清真 ✓ • 泰药监认证", tl: "Halal ✓ • FDA Herbal", th: "ฮาลาล ✓ • อย.สมุนไพร" },
+          en: "Hong Thai Inhaler (2-Jar)", zh: "八仙青草鼻通 (2罐装)", tl: "Hong Thai Inhaler (2-Jar)", th: "ยาดมหงส์ไทย (แพ็ก 2 กระปุก)",
         },
         {
-          id: "seven-viral",
-          icon: "✨",
-          price: 790,
-          touristRef: 1390,
-          weightKg: 0.9,
-          en: {
-            title: "7-Eleven Viral Beauty & Snack Haul",
-            desc: "5× viral 7-11 skincare sachets (Srichand, Smooto Aloe, Rojukiss), 3× exclusive Thai Lay's, 2× Mango/Banana Pocky, 2× Royal-D ORS.",
-          },
-          zh: {
-            title: "7-11 网红美妆+零食盲盒套餐",
-            desc: "5× 7-11爆款护肤小样 (Srichand/Smooto芦荟/Rojukiss)、3× 泰国限定乐事、2× 芒果/香蕉百奇、2× Royal-D电解质。",
-          },
-          tl: {
-            title: "7-Eleven Viral Beauty & Snack Haul",
-            desc: "5× viral 7-11 skincare sachets (Srichand, Smooto Aloe, Rojukiss), 3× Thai Lay's, 2× Mango/Banana Pocky, 2× Royal-D.",
-          },
-          th: {
-            title: "เซตสกินแคร์ซองฮิต & ขนมตัวดัง 7-Eleven",
-            desc: "ครีมซองฮิต 5 ชิ้น (ศรีจันทร์, Smooto, Rojukiss) • เลย์รสไทย 3 • ป๊อกกี้มะม่วง/กล้วย 2 • เกลือแร่ Royal-D 2",
-          },
+          id: "chatramue", icon: "🍵", halal: true, warn: false,
+          tags: { en: "Halal ✓ • Carry-on ✓", zh: "清真 ✓ • 可随身登机", tl: "Halal ✓ • Carry-on ✓", th: "ฮาลาล ✓ • ขึ้นเครื่องได้" },
+          en: "ChaTraMue Thai Tea Pack", zh: "手标泰式奶茶茶叶包", tl: "ChaTraMue Thai Tea Pack", th: "ชาตรามือ ต้นตำรับ",
         },
         {
-          id: "pharmacy-kit",
-          icon: "💊",
-          price: 850,
-          touristRef: 1550,
-          weightKg: 0.8,
-          en: {
-            title: "Thai Pharmacy & Recovery Kit",
-            desc: "Counterpain Cool & Warm, 2× Siang Pure Oil, Soffell DEET spray, Snake Brand Cooling Powder, Tiger Balm Rub, 5× ORS packs.",
-          },
-          zh: {
-            title: "泰国药房常备顺手带礼盒",
-            desc: "Counterpain 红蓝酸痛膏、2× 上标油、Soffell 防蚊喷雾、蛇牌爽身粉、虎标万金油、5包补液盐。",
-          },
-          tl: {
-            title: "Thai Pharmacy & Recovery Kit",
-            desc: "Counterpain Cool & Warm, 2× Siang Pure Oil, Soffell DEET, Snake Brand Powder, Tiger Balm, 5× ORS.",
-          },
-          th: {
-            title: "เซตยาสามัญ & ของฮิตร้านขายยาไทย",
-            desc: "เคาน์เตอร์เพน สูตรเย็น+ร้อน • เซียงเพียวอิ๊ว 2 • ซอฟเฟล • แป้งตรางู • ยาหม่องตราเสือ • เกลือแร่ 5 ซอง",
-          },
+          id: "mango", icon: "🥭", halal: true, warn: false,
+          tags: { en: "Halal ✓ • Carry-on ✓", zh: "清真 ✓ • 可随身登机", tl: "Halal ✓ • Carry-on ✓", th: "ฮาลาล ✓ • ขึ้นเครื่องได้" },
+          en: "Kunna Dried Mango (Big)", zh: "Kunna 金枕芒果干大包", tl: "Kunna Dried Mango (Big)", th: "มะม่วงอบแห้ง Kunna ถุงใหญ่",
         },
         {
-          id: "elephant-pack",
-          icon: "🐘",
-          price: 690,
-          touristRef: 1450,
-          weightKg: 0.7,
-          en: {
-            title: "Family Elephant Pants & Gifts Pack",
-            desc: "3× Zipper-Pocket Elephant Pants (M–4XL in notes), 2× Thai Silk Mini Pouches, 2× Coconut Lip Balms, 1× Herbal Compress.",
-          },
-          zh: {
-            title: "高腰拉链大象裤家庭伴手礼",
-            desc: "3条带拉链口袋大象裤 (M–4XL 备注)、2个泰丝小零钱包、2支椰子润唇膏、1个泰式草药热敷球。",
-          },
-          tl: {
-            title: "Family Elephant Pants & Gifts Pack",
-            desc: "3× Zipper-Pocket Elephant Pants (M–4XL sa notes), 2× Thai Silk Pouches, 2× Coconut Lip Balms, 1× Herbal Compress.",
-          },
-          th: {
-            title: "เซตกางเกงช้างมีซิป & ของขวัญครอบครัว",
-            desc: "กางเกงช้างกระเป๋ามีซิป 3 ตัว (ระบุไซส์ M–4XL ได้) • กระเป๋าผ้าไหมจิ๋ว 2 • ลิปบาล์มมะพร้าว 2 • ลูกประคบสมุนไพร 1",
-          },
+          id: "seaweed", icon: "🌊", halal: true, warn: false,
+          tags: { en: "Halal ✓ • Carry-on ✓", zh: "清真 ✓ • 可随身登机", tl: "Halal ✓ • Carry-on ✓", th: "ฮาลาล ✓ • ขึ้นเครื่องได้" },
+          en: "Tao Kae Noi Seaweed (6x)", zh: "小老板烤海苔 (6片装)", tl: "Tao Kae Noi Seaweed (6x)", th: "สาหร่ายเถ้าแก่น้อย (6 ซอง)",
+        },
+        {
+          id: "bento", icon: "🌶️", halal: false, warn: true,
+          tags: { en: "⚠️ Seafood • Spicy", zh: "⚠️ 含海鲜 • 辣味", tl: "⚠️ Seafood • Spicy", th: "⚠️ อาหารทะเล • เผ็ด" },
+          en: "Bento Squid Snack (4-Pack)", zh: "Bento 超辣鱿鱼片 (4包)", tl: "Bento Squid Snack (4x)", th: "ปลาหมึกเบนโตะ (4 ซอง)",
+        },
+        {
+          id: "pocky", icon: "🍪", halal: true, warn: false,
+          tags: { en: "Halal ✓ • TH Exclusive", zh: "清真 ✓ • 泰国限定", tl: "Halal ✓ • TH Exclusive", th: "ฮาลาล ✓ • รสเฉพาะไทย" },
+          en: "Pocky Mango/Banana (3x)", zh: "泰国限定芒果香蕉百奇(3盒)", tl: "Pocky Mango/Banana (3x)", th: "ป๊อกกี้มะม่วง/กล้วย (3 กล่อง)",
+        },
+        {
+          id: "kohkae", icon: "🥜", halal: true, warn: true,
+          tags: { en: "Halal ✓ • ⚠️ Peanuts", zh: "清真 ✓ • ⚠️ 含花生", tl: "Halal ✓ • ⚠️ Peanuts", th: "ฮาลาล ✓ • ⚠️ ถั่วลิสง" },
+          en: "Koh-Kae Peanuts (2-Tin)", zh: "大哥花生豆椰奶/冬阴功(2罐)", tl: "Koh-Kae Peanuts (2-Tin)", th: "ถั่วโก๋แก่ (แพ็ก 2 กระป๋อง)",
+        },
+        {
+          id: "candy", icon: "🍬", halal: true, warn: false,
+          tags: { en: "Halal ✓ • Carry-on ✓", zh: "清真 ✓ • 可随身登机", tl: "Halal ✓ • Carry-on ✓", th: "ฮาลาล ✓ • ขึ้นเครื่องได้" },
+          en: "Milk Tea & Durian Candies", zh: "泰奶糖+金枕榴莲糖礼袋", tl: "Milk Tea & Durian Candies", th: "ลูกอมชานมไทย & ทุเรียน",
+        },
+        {
+          id: "srichand", icon: "✨", halal: false, warn: false,
+          tags: { en: "FDA Cosmetics ✓ • Dry", zh: "药监备案 ✓ • 粉状登机", tl: "FDA Cosmetics ✓ • Dry", th: "อย.เครื่องสำอาง ✓ • แห้ง" },
+          en: "Srichand Translucent Mini", zh: "Srichand 紫罐控油散粉", tl: "Srichand Powder Mini", th: "แป้งศรีจันทร์ ตลับพกพา",
+        },
+        {
+          id: "smooto", icon: "🧴", halal: false, warn: false,
+          tags: { en: "FDA Cosmetics ✓ • <100ml", zh: "药监备案 ✓ • 登机小样", tl: "FDA Cosmetics ✓ • <100ml", th: "อย.เครื่องสำอาง ✓ • ซอง<100ml" },
+          en: "Smooto Aloe Gel (3-Sachet)", zh: "7-11 芦荟蜗牛精华 (3袋)", tl: "Smooto Aloe Gel (3x)", th: "เจลว่านหางจระเข้ Smooto (3ซอง)",
+        },
+        {
+          id: "elephant", icon: "🐘", halal: true, warn: false,
+          tags: { en: "Gift ✓ • Sizes M–4XL", zh: "伴手礼 ✓ • M–4XL大码", tl: "Gift ✓ • Sizes M–4XL", th: "ของขวัญ ✓ • ไซส์ M–4XL" },
+          en: "Zipper Elephant Pants (1x)", zh: "拉链口袋大象裤 (1条)", tl: "Zipper Elephant Pants (1x)", th: "กางเกงช้างกระเป๋าซิป (1 ตัว)",
+        },
+        {
+          id: "lipbalm", icon: "🥥", halal: true, warn: false,
+          tags: { en: "Carry-on ✓ • Gift Set", zh: "随身登机 ✓ • 伴手礼", tl: "Carry-on ✓ • Gift Set", th: "ขึ้นเครื่องได้ ✓ • ชุดของขวัญ" },
+          en: "Coconut Balm + Silk Pouch", zh: "椰子润唇膏+泰丝小袋", tl: "Coconut Balm + Silk Pouch", th: "ลิปบาล์มมะพร้าว + กระเป๋าไหม",
         },
       ];
 
       const DROP_UI = {
         en: {
-          cutoffOpenTitle: "📦 Bangkok Same-Day Hotel Drop OPEN",
-          cutoffAfterTitle: "📦 Next-Day Bangkok Hotel Drop Open",
-          cutoffOpenMsg: "Order in next {dur} (before 18:00 BKK) → Drops tonight by 22:00!",
-          cutoffAfterMsg: "After 18:00 BKK cutoff — {dur} until midnight; arrives tomorrow by 14:00.",
-          cutoffSub: "Kup-style concierge: curated Big C / Boots / 7-11 boxes sent straight to your Bangkok hotel front desk.",
-          trust: ["✈️ Airport-Safe Box", "💳 Card / Apple Pay / Alipay+", "📱 No Thai Phone Needed"],
-          boxesHeading: "1. Pick Curated Bangkok Souvenir Boxes",
-          saveTag: "Save ~{amt} vs tourist shops",
-          weightUnit: "kg",
-          formHeading: "2. Hotel Lobby Drop Details (No Thai Phone Needed)",
+          cutoffOpenTitle: "🟢 Next-Day BKK Hotel Drop OPEN",
+          cutoffAfterTitle: "🌙 Next Available: Day After Tomorrow",
+          cutoffOpenMsg: "Order in next {dur} (before 22:00 BKK) for tomorrow's morning hotel drop!",
+          cutoffAfterMsg: "Past 22:00 BKK cutoff — pick any date 2–7 days ahead on the calendar below!",
+          cutoffSub: "100% Carry-On & Thai-FDA Safe Custom Boxes • Free Inner-BKK Hotel Delivery Included.",
+          zoneHint: "Service Zone: Siam • Pratunam • Asok • Sukhumvit • Silom • Khao San",
+          trust: ["🚚 Free Inner-BKK Delivery", "✈️ 100% Carry-On Safe", "💳 Card / Apple Pay (THB)", "📱 No Thai Phone Needed"],
+          sizeHeading: "1. Pick Box Size (Free Delivery Included)",
+          stdTitle: "Standard Box",
+          stdSub: "Pick any 6 items • ~1.2 kg",
+          jmbTitle: "Jumbo / Family Box",
+          jmbSub: "Pick any 12 items • ~2.3 kg",
+          bestBadge: "BEST VALUE (-฿490 vs 2x)",
+          boxesHeading: "2. Mix & Match Any Items (Customize Your Box)",
+          quickBest: "✨ Best Sellers",
+          quickHalal: "☪️ Halal / No-Seafood",
+          quickClear: "↺ Clear",
+          statusReady: "{n} / {cap} items picked ✓ Box Ready!",
+          statusNeed: "{n} / {cap} picked — Add {left} more item(s)",
+          upsellBtn: "Upgrade to Jumbo 12-item (฿1,890) →",
+          formHeading: "3. Pick Date (1–7 Days Ahead) & Hotel Details",
           wrapLbl: "+ {amt} Airport Bubble-Wrap & Luggage-Ready Sealed Box",
-          freeHintNeed: "Add {amt} more to unlock FREE BKK Runner Delivery!",
-          freeHintDone: "✓ FREE Bangkok Same-Day Runner Delivery unlocked!",
-          freeTxt: "FREE",
-          metaLbl: "Cart Summary:",
-          boxUnit: "box(es)",
-          subLbl: "Subtotal:",
-          feeLbl: "BKK Runner Fee:",
-          totalLbl: "Total:",
-          hotelPh: "Hotel Name in Bangkok (e.g. Centara Grand / Asok Hotel)",
+          metaLbl: "Selected Box:",
+          itemUnit: "items",
+          weightUnit: "kg",
+          feeLbl: "Inner-BKK Delivery:",
+          feeFree: "FREE (Included)",
+          totalLbl: "Total (Charged in THB):",
+          hotelPh: "Inner-BKK Hotel Name (e.g. Centara Grand / Asok Hotel)",
           guestPh: "Passport Guest Name",
-          roomPh: "Room # or Check-in Date",
-          contactPh: "WhatsApp / LINE / WeChat / Email (for photo proof)",
-          notePh: "Optional note (e.g. XL Elephant pants, No Pork)",
+          roomPh: "Room # or Check-in Ref",
+          dateLbl: "Delivery Date (1–7 Days Ahead)",
+          contactPh: "WhatsApp / WeChat / Email (for lobby photo proof)",
+          notePh: "Optional note (e.g. Elephant pants XL, 12:00 check-out)",
           slots: [
-            "Tonight 19:00–22:00 (Order < 18:00 BKK)",
-            "Tomorrow 10:00–14:00 (Morning Drop)",
-            "Tomorrow 17:00–21:00 (Evening Drop)",
+            "Morning 09:00–11:30 (Before 12:00 Check-Out)",
+            "Afternoon 13:00–17:00 (Hold at Front Desk)",
           ],
-          submitBtn: "Place Hotel Drop Order (Demo) — ",
-          emptyCartAlert: "Select at least 1 Souvenir Box above first!",
-          confirmedTitle: "✓ Concierge Order Slip Ready",
+          submitBtn: "Reserve Custom Box (Demo) — ",
+          incompleteAlert: "Please pick {left} more item(s) to fill your {size} box ({n}/{cap})!",
+          limitHint: "Box full ({cap}/{cap})! Upgrade to Jumbo or tap − on an item first.",
+          confirmedTitle: "✓ Custom Hotel Drop Slip Ready",
           receptionLbl: "Show / Send This Thai Note to Hotel Front Desk:",
           copyBtn: "📋 Copy Order + Thai Note",
           copiedBtn: "✓ Copied!",
           waBtn: "💬 Open WhatsApp ↗",
         },
         zh: {
-          cutoffOpenTitle: "📦 曼谷当日直达酒店专送 营业中",
-          cutoffAfterTitle: "📦 曼谷次日直达酒店专送 预约中",
-          cutoffOpenMsg: "在 {dur} 内（曼谷 18:00 前）下单 → 今晚 22:00 前送达酒店前台！",
-          cutoffAfterMsg: "已过 18:00 截单时间（距明日还有 {dur}）→ 明日 14:00 前送达！",
-          cutoffSub: "韩国 Kup 同款服务：为您代买 Big C/药房/7-11 正品礼盒，直接送至曼谷酒店前台。",
-          trust: ["✈️ 登机箱直接装", "💳 刷卡 / 支付宝 / Apple Pay", "📱 无需泰国手机号"],
-          boxesHeading: "1. 选择曼谷精选伴手礼礼盒",
-          saveTag: "比景区店省约 {amt}",
+          cutoffOpenTitle: "🟢 曼谷酒店次日专送 预约开放中",
+          cutoffAfterTitle: "🌙 最快可选后天起送达酒店",
+          cutoffOpenMsg: "在 {dur} 内（曼谷 22:00 前）下单 → 明早退房前送达酒店前台！",
+          cutoffAfterMsg: "已过 22:00 截单时间 — 请在下方日历选择 2–7 天内的任意日期！",
+          cutoffSub: "100% 可随身登机 + 泰药监合规自由组合礼盒 • 曼谷市区含免运费专送。",
+          zoneHint: "配送范围：暹罗 Siam • 水门 • 阿索克 Asok • 素坤逸 • 是隆 • 考山路",
+          trust: ["🚚 含曼谷市区免运费", "✈️ 100% 无液体可登机", "💳 刷卡 / Apple Pay (THB)", "📱 无需泰国手机号"],
+          sizeHeading: "1. 选择礼盒规格（均已含曼谷免运费）",
+          stdTitle: "标准装 Standard",
+          stdSub: "任选 6 件单品 • ~1.2 公斤",
+          jmbTitle: "超值家庭装 Jumbo",
+          jmbSub: "任选 12 件单品 • ~2.3 公斤",
+          bestBadge: "最划算 (立省฿490)",
+          boxesHeading: "2. 自由搭配 12 款泰国热门手信",
+          quickBest: "✨ 一键热门组合",
+          quickHalal: "☪️ 清真 / 无海鲜",
+          quickClear: "↺ 清空重选",
+          statusReady: "已选 {n} / {cap} 件 ✓ 可以提交！",
+          statusNeed: "已选 {n} / {cap} 件 — 还需再加 {left} 件",
+          upsellBtn: "升级 12 件超值装 (฿1,890) →",
+          formHeading: "3. 日历自选日期（未来 1–7 天）与酒店信息",
+          wrapLbl: "+ {amt} 机场防震气泡膜 + 防水封箱打包",
+          metaLbl: "当前礼盒：",
+          itemUnit: "件",
           weightUnit: "公斤",
-          formHeading: "2. 酒店代收信息（无需泰国电话卡）",
-          wrapLbl: "+ {amt} 机场防震气泡膜+防水封箱打包",
-          freeHintNeed: "再加 {amt} 即可解锁曼谷市区免运费配送！",
-          freeHintDone: "✓ 已解锁曼谷市区免配送费！",
-          freeTxt: "免运费",
-          metaLbl: "购物车合计：",
-          boxUnit: "盒",
-          subLbl: "商品小计：",
-          feeLbl: "曼谷骑手配送费：",
-          totalLbl: "应付总额：",
-          hotelPh: "曼谷酒店英文名 (如 Centara Grand / Asok Hotel)",
+          feeLbl: "曼谷市区专送费：",
+          feeFree: "免费（已包含）",
+          totalLbl: "订单总额（泰铢结算）：",
+          hotelPh: "曼谷市区酒店英文名 (如 Centara Grand / Asok Hotel)",
           guestPh: "入住人护照拼音姓名",
-          roomPh: "房号 或 入住日期",
-          contactPh: "微信 / WhatsApp / Email (接收送达拍照凭证)",
-          notePh: "备注要求 (如大象裤要 XL 码、不要猪肉成分)",
+          roomPh: "房号 或 入住确认号",
+          dateLbl: "送达日期（可选未来 1–7 天）",
+          contactPh: "微信 / WhatsApp / Email (接收前台送达照片)",
+          notePh: "备注（如大象裤 XL 码、退房时间）",
           slots: [
-            "今晚 19:00–22:00 (需 18:00 前下单)",
-            "明日 10:00–14:00 (上午送达酒店)",
-            "明日 17:00–21:00 (晚间送达酒店)",
+            "上午 09:00–11:30 (赶在12点退房前送达)",
+            "下午 13:00–17:00 (放酒店前台代收)",
           ],
-          submitBtn: "提交酒店闪送预约 (演示版) — ",
-          emptyCartAlert: "请先在上方选择至少 1 盒伴手礼！",
-          confirmedTitle: "✓ 酒店代收预约单已生成",
+          submitBtn: "确认预约定制礼盒 (演示版) — ",
+          incompleteAlert: "请再加选 {left} 件商品填满当前 {size} 礼盒 ({n}/{cap})！",
+          limitHint: "当前礼盒已满 ({cap}/{cap})！可点击升级 Jumbo 装或先减 1 件再换。",
+          confirmedTitle: "✓ 定制手信闪送预约单已生成",
           receptionLbl: "可出示或发给酒店前台的泰文代收说明：",
           copyBtn: "📋 复制订单与泰文代收卡",
           copiedBtn: "✓ 已复制！",
           waBtn: "💬 WhatsApp 联系派送 ↗",
         },
         tl: {
-          cutoffOpenTitle: "📦 Same-Day Bangkok Hotel Drop OPEN",
-          cutoffAfterTitle: "📦 Next-Day Bangkok Hotel Drop Open",
-          cutoffOpenMsg: "Mag-order sa loob ng {dur} (bago 18:00 BKK) → Darating ngayong gabi by 22:00!",
-          cutoffAfterMsg: "Tapos na 18:00 BKK cutoff ({dur} before midnight) → Darating bukas by 14:00.",
-          cutoffSub: "Parang Kup ng Korea: curated Big C / Boots / 7-11 boxes diresto sa hotel lobby sa Bangkok.",
-          trust: ["✈️ Airport-Safe Box", "💳 Card / Apple Pay / GCash Alipay+", "📱 Walang Thai SIM Needed"],
-          boxesHeading: "1. Pumili ng Curated Bangkok Souvenir Boxes",
-          saveTag: "Tipid ng ~{amt} vs tourist shops",
-          weightUnit: "kg",
-          formHeading: "2. Detalye ng Hotel Lobby Drop (No Thai Phone Needed)",
+          cutoffOpenTitle: "🟢 Next-Day BKK Hotel Drop OPEN",
+          cutoffAfterTitle: "🌙 Next Open: Day After Tomorrow",
+          cutoffOpenMsg: "Umorder sa loob ng {dur} (bago 22:00 BKK) para sa delivery bukas ng umaga!",
+          cutoffAfterMsg: "Tapos na 22:00 cutoff — pumili ng petsa (2–7 days ahead) sa calendar sa ibaba!",
+          cutoffSub: "100% Carry-On & Thai-FDA Safe Custom Boxes • Libreng Delivery sa Inner Bangkok.",
+          zoneHint: "Area: Siam • Pratunam • Asok • Sukhumvit • Silom • Khao San",
+          trust: ["🚚 Free Inner-BKK Delivery", "✈️ 100% Carry-On Safe", "💳 Card / Apple Pay (THB)", "📱 No Thai SIM Needed"],
+          sizeHeading: "1. Pumili ng Box Size (May Free Delivery na)",
+          stdTitle: "Standard Box",
+          stdSub: "Pumili ng 6 items • ~1.2 kg",
+          jmbTitle: "Jumbo / Family Box",
+          jmbSub: "Pumili ng 12 items • ~2.3 kg",
+          bestBadge: "SULIT (-฿490 vs 2x)",
+          boxesHeading: "2. Mix & Match Any Items (Customize Box)",
+          quickBest: "✨ Best Sellers",
+          quickHalal: "☪️ Halal / No-Seafood",
+          quickClear: "↺ Clear",
+          statusReady: "{n} / {cap} napili ✓ Handa na ang Box!",
+          statusNeed: "{n} / {cap} napili — Magdagdag ng {left} pa",
+          upsellBtn: "Mag-upgrade sa Jumbo 12-item (฿1,890) →",
+          formHeading: "3. Piliin ang Petsa (1–7 Days) & Hotel Details",
           wrapLbl: "+ {amt} Airport Bubble-Wrap & Luggage-Ready Box",
-          freeHintNeed: "Magdagdag ng {amt} para sa FREE Bangkok Delivery!",
-          freeHintDone: "✓ FREE Bangkok Same-Day Delivery unlocked!",
-          freeTxt: "LIBRE",
-          metaLbl: "Laman ng Cart:",
-          boxUnit: "box(es)",
-          subLbl: "Subtotal:",
-          feeLbl: "BKK Runner Fee:",
-          totalLbl: "Kabuuan:",
-          hotelPh: "Pangalan ng Hotel sa Bangkok",
+          metaLbl: "Napiling Box:",
+          itemUnit: "items",
+          weightUnit: "kg",
+          feeLbl: "Inner-BKK Delivery:",
+          feeFree: "LIBRE (Included)",
+          totalLbl: "Kabuuan (THB Charge):",
+          hotelPh: "Hotel sa Inner Bangkok (hal. Asok / Pratunam / Siam)",
           guestPh: "Pangalan sa Passport",
           roomPh: "Room # o Check-in Date",
-          contactPh: "WhatsApp / Viber / Email (para sa photo proof)",
-          notePh: "Note (hal. XL Elephant pants, Halal/No Pork)",
+          dateLbl: "Delivery Date (1–7 Days Ahead)",
+          contactPh: "WhatsApp / Viber / Email (photo proof)",
+          notePh: "Note (hal. Elephant pants XL, 12:00 check-out)",
           slots: [
-            "Ngayong Gabi 19:00–22:00 (< 18:00 BKK)",
-            "Bukas 10:00–14:00 (Morning Drop)",
-            "Bukas 17:00–21:00 (Evening Drop)",
+            "Morning 09:00–11:30 (Bago 12:00 Check-Out)",
+            "Afternoon 13:00–17:00 (Iwan sa Front Desk)",
           ],
-          submitBtn: "I-place ang Hotel Drop Order (Demo) — ",
-          emptyCartAlert: "Pumili muna ng kahit 1 Souvenir Box!",
-          confirmedTitle: "✓ Handa na ang Hotel Drop Slip",
+          submitBtn: "I-reserve ang Custom Box (Demo) — ",
+          incompleteAlert: "Pumili pa ng {left} item(s) para mapuno ang {size} box ({n}/{cap})!",
+          limitHint: "Puno na ang box ({cap}/{cap})! Mag-upgrade sa Jumbo o bawasan muna ang isa.",
+          confirmedTitle: "✓ Handa na ang Custom Hotel Drop Slip",
           receptionLbl: "Ipakita o Ipadala sa Hotel Front Desk:",
           copyBtn: "📋 Kopyahin Order + Thai Note",
           copiedBtn: "✓ Nakopya!",
           waBtn: "💬 Buksan sa WhatsApp ↗",
         },
         th: {
-          cutoffOpenTitle: "📦 ส่งของฝากถึงโรงแรมใน กทม. วันนี้ (เปิดรับรอบเย็น)",
-          cutoffAfterTitle: "📦 จองส่งของฝากถึงโรงแรมใน กทม. รอบพรุ่งนี้",
-          cutoffOpenMsg: "สั่งภายในอีก {dur} (ก่อน 18:00 น.) → แมสเซนเจอร์ส่งถึงล็อบบี้คืนนี้ก่อน 22:00 น.!",
-          cutoffAfterMsg: "เลยรอบ 18:00 น. แล้ว (อีก {dur} เที่ยงคืน) → จัดส่งถึงโรงแรมพรุ่งนี้ก่อน 14:00 น.",
-          cutoffSub: "ไอเดียแบบแอป Kup เกาหลี: รวมเซตของฝากยอดฮิต Big C/Boots/7-11 ส่งตรงฟรอนต์โรงแรม",
-          trust: ["✈️ แพ็กกล่องพร้อมโหลดใต้เครื่อง", "💳 บัตรต่างประเทศ / Apple Pay / Alipay+", "📱 ไม่ต้องใช้เบอร์โทรไทย"],
-          boxesHeading: "1. เลือกเซตของฝากยอดนิยม (จัดรวมให้ไม่ต้องเดิน 4 ร้าน)",
-          saveTag: "ประหยัดกว่าร้านทัวร์ ~{amt}",
+          cutoffOpenTitle: "🟢 เปิดจองส่งของฝากวันถัดไป (Next-Day BKK Drop)",
+          cutoffAfterTitle: "🌙 รอบถัดไปที่ว่าง: มะรืนนี้เป็นต้นไป",
+          cutoffOpenMsg: "สั่งภายในอีก {dur} (ก่อน 22:00 น.) → ส่งถึงล็อบบี้พรุ่งนี้รอบเช้าก่อนเช็กเอาต์!",
+          cutoffAfterMsg: "เลยเวลาตัดรอบ 22:00 น. แล้ว — เลือกวันจัดส่งล่วงหน้า 2–7 วันในปฏิทินด้านล่างได้เลย!",
+          cutoffSub: "กล่องจัดเอง 12 ของฝากฮิต ถูกกฎหมาย อย. + ถือขึ้นเครื่องได้ 100% • รวมค่าส่งใน กทม. แล้ว",
+          zoneHint: "พื้นที่จัดส่ง: สยาม • ประตูน้ำ • อโศก • สุขุมวิท • สีลม • ข้าวสาร",
+          trust: ["🚚 ส่งฟรีใน กทม. ชั้นใน", "✈️ ไร้ของเหลวถือขึ้นเครื่องได้", "💳 Visa/MC & Apple Pay", "📱 ไม่ต้องใช้เบอร์โทรไทย"],
+          sizeHeading: "1. เลือกไซส์กล่อง (ราคารวมค่าส่งใน กทม. แล้ว)",
+          stdTitle: "ไซส์ Standard",
+          stdSub: "จัดเอง 6 ชิ้น • ~1.2 กก.",
+          jmbTitle: "ไซส์ Jumbo / ครอบครัว",
+          jmbSub: "จัดเอง 12 ชิ้น • ~2.3 กก.",
+          bestBadge: "คุ้มสุด (ประหยัด ฿490)",
+          boxesHeading: "2. Mix & Match เลือกของฝากเอง 12 รายการ",
+          quickBest: "✨ จัดตัวท็อปให้อัตโนมัติ",
+          quickHalal: "☪️ ฮาลาล / งดซีฟู้ด",
+          quickClear: "↺ ล้างรายการ",
+          statusReady: "เลือกครบ {n} / {cap} ชิ้น ✓ พร้อมสั่ง!",
+          statusNeed: "เลือกแล้ว {n} / {cap} ชิ้น — เลือกเพิ่มอีก {left} ชิ้น",
+          upsellBtn: "อัปไซส์เป็น Jumbo 12 ชิ้น (฿1,890) →",
+          formHeading: "3. เลือกวันส่งล่วงหน้า (1–7 วัน) & ข้อมูลโรงแรม",
+          wrapLbl: "+ {amt} ห่อบับเบิ้ลกันกระแทก + ซีลเทปพร้อมโหลดใต้เครื่อง",
+          metaLbl: "ไซส์ที่เลือก:",
+          itemUnit: "ชิ้น",
           weightUnit: "กก.",
-          formHeading: "2. กรอกข้อมูลโรงแรมสำหรับส่งหน้าฟรอนต์",
-          wrapLbl: "+ {amt} ห่อบับเบิ้ลกันกระแทก + ซีลเทปพร้อมใส่กระเป๋าเดินทาง",
-          freeHintNeed: "สั่งเพิ่มอีก {amt} เพื่อปลดล็อกส่งด่วนฟรีใน กทม.!",
-          freeHintDone: "✓ ปลดล็อกสิทธิ์ส่งด่วนฟรีในกรุงเทพฯ แล้ว!",
-          freeTxt: "ส่งฟรี",
-          metaLbl: "สรุปรายการ:",
-          boxUnit: "กล่อง",
-          subLbl: "ค่าสินค้า:",
-          feeLbl: "ค่าแมสเซนเจอร์ กทม.:",
-          totalLbl: "ยอดรวมสุทธิ:",
-          hotelPh: "ชื่อโรงแรมในกรุงเทพฯ (เช่น Centara Grand / Asok Hotel)",
+          feeLbl: "ค่าส่ง กทม. ชั้นใน:",
+          feeFree: "ส่งฟรี (รวมในราคาแล้ว)",
+          totalLbl: "ยอดรวมสุทธิ (ตัดบัตรเป็น THB):",
+          hotelPh: "ชื่อโรงแรมใน กทม. ชั้นใน (สยาม / อโศก / ประตูน้ำ / สีลม)",
           guestPh: "ชื่อผู้เข้าพักตามพาสปอร์ต",
-          roomPh: "เลขห้อง หรือ วันเช็กอิน",
-          contactPh: "WhatsApp / LINE / WeChat / Email (รับรูปถ่ายตอนส่ง)",
-          notePh: "โน้ตเพิ่มเติม (เช่น กางเกงช้าง XL, ขอสินค้าฮาลาล)",
+          roomPh: "เลขห้อง หรือ รหัสบุ๊กกิ้ง",
+          dateLbl: "วันที่ต้องการให้ส่ง (ล่วงหน้า 1–7 วัน)",
+          contactPh: "WhatsApp / WeChat / Email (รับรูปถ่ายส่งฟรอนต์)",
+          notePh: "โน้ตเพิ่มเติม (เช่น กางเกงช้างไซส์ XL, เช็กเอาต์ 12:00 น.)",
           slots: [
-            "คืนนี้ 19:00–22:00 น. (สั่งก่อน 18:00 น.)",
-            "พรุ่งนี้ 10:00–14:00 น. (รอบเช้า)",
-            "พรุ่งนี้ 17:00–21:00 น. (รอบเย็น)",
+            "รอบเช้า 09:00–11:30 น. (ทันก่อนเช็กเอาต์เที่ยง)",
+            "รอบบ่าย 13:00–17:00 น. (ฝากไว้ที่เคาน์เตอร์โรงแรม)",
           ],
-          submitBtn: "สั่งจอง Hotel Drop (เวอร์ชันทดลอง) — ",
-          emptyCartAlert: "กรุณากด + เลือกกล่องของฝากอย่างน้อย 1 กล่องก่อนครับ!",
-          confirmedTitle: "✓ ออกใบจองและข้อความฝากรับของสำเร็จ",
+          submitBtn: "ยืนยันจองกล่อง Mix & Match (ทดลอง) — ",
+          incompleteAlert: "กรุณาเลือกเพิ่มอีก {left} ชิ้นให้ครบ {cap} ชิ้นสำหรับกล่อง {size} ครับ!",
+          limitHint: "เลือกครบจำนวน {cap} ชิ้นแล้ว — กด − ลด 1 ชิ้นเพื่อสลับของ หรืออัปเป็น Jumbo ได้ครับ",
+          confirmedTitle: "✓ ออกใบจองกล่อง Mix & Match สำเร็จ",
           receptionLbl: "ข้อความภาษาไทยสำหรับยื่น/ส่งให้แผนกต้อนรับโรงแรม:",
           copyBtn: "📋 คัดลอกใบจอง + โน้ตภาษาไทย",
           copiedBtn: "✓ คัดลอกแล้ว!",
@@ -2815,7 +2963,9 @@
         vatOnly: false,
         vatAmount: 5000,
         customWhereGuide: null,
-        dropCart: { "bkk-classic": 1, "seven-viral": 0, "pharmacy-kit": 0, "elephant-pack": 0 },
+        dropSize: "standard",
+        dropPicks: { hongthai: 1, chatramue: 1, mango: 1, seaweed: 1, pocky: 1, elephant: 1 },
+        dropDate: "",
         dropWrapAddon: false,
         lastDropOrder: null,
         activeFilters: { halal: true, seafood: true, nuts: false, dairy: false, pregnant: false, spicy: false },
@@ -2957,106 +3107,167 @@
         document.getElementById("uiVatChecklist").innerHTML = ex.vatChecklist.map((li) => "<li>" + li + "</li>").join("");
       }
 
+      function getBkkClockAndCalendar() {
+        const now = new Date();
+        let bkkTime = "12:00";
+        let todayBkk = "2026-11-29";
+        try {
+          bkkTime = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Bangkok", hour: "2-digit", minute: "2-digit", hour12: false,
+          }).format(now);
+          todayBkk = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Bangkok", year: "numeric", month: "2-digit", day: "2-digit",
+          }).format(now);
+        } catch (_) {}
+        const parts = bkkTime.split(":");
+        const mins = (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0);
+        const beforeCutoff = mins < 1320; // Before 22:00 BKK cutoff
+        const [y, mo, dy] = todayBkk.split("-").map(Number);
+        const addDays = (n) => new Date(Date.UTC(y, (mo || 1) - 1, (dy || 1) + n)).toISOString().slice(0, 10);
+        return {
+          bkkTime,
+          beforeCutoff,
+          mins,
+          minDate: addDays(beforeCutoff ? 1 : 2),
+          maxDate: addDays(7),
+        };
+      }
+
       function renderDropCutoff() {
         const box = document.getElementById("dropCutoffBox");
         if (!box) return;
         const dui = DROP_UI[state.lang] || DROP_UI.en;
-        let bkkStr = "12:00";
-        try {
-          bkkStr = new Intl.DateTimeFormat("en-GB", {
-            timeZone: "Asia/Bangkok",
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: false,
-          }).format(new Date());
-        } catch (_) {}
-        const parts = bkkStr.split(":");
-        const h = parseInt(parts[0], 10) || 0;
-        const m = parseInt(parts[1], 10) || 0;
-        const mins = h * 60 + m;
-        const isSameDay = mins < 1080; // Before 18:00 BKK
-        const diff = Math.max(1, (isSameDay ? 1080 : 1440) - mins);
+        const cal = getBkkClockAndCalendar();
+        const diff = Math.max(1, (cal.beforeCutoff ? 1320 : 1440) - cal.mins);
         const dh = Math.floor(diff / 60);
         const dm = diff % 60;
         const dur = (dh > 0 ? dh + "h " : "") + dm + "m";
 
-        box.className = "drop-cutoff" + (isSameDay ? "" : " after");
-        document.getElementById("dropCutoffTitle").textContent = isSameDay ? dui.cutoffOpenTitle : dui.cutoffAfterTitle;
-        document.getElementById("dropBkkTime").textContent = "BKK " + bkkStr;
-        document.getElementById("dropCutoffCountdown").textContent = (isSameDay ? dui.cutoffOpenMsg : dui.cutoffAfterMsg).replace("{dur}", dur);
+        box.className = "drop-cutoff" + (cal.beforeCutoff ? "" : " after");
+        document.getElementById("dropCutoffTitle").textContent = cal.beforeCutoff ? dui.cutoffOpenTitle : dui.cutoffAfterTitle;
+        document.getElementById("dropBkkTime").textContent = "BKK " + cal.bkkTime;
+        document.getElementById("dropCutoffCountdown").textContent = (cal.beforeCutoff ? dui.cutoffOpenMsg : dui.cutoffAfterMsg).replace("{dur}", dur);
         document.getElementById("dropCutoffSub").textContent = dui.cutoffSub;
+        document.getElementById("dropZoneHint").textContent = dui.zoneHint;
         document.getElementById("dropTrustRow").innerHTML = dui.trust
           .map((t) => '<span class="drop-trust-pill">' + t + "</span>")
           .join("");
       }
 
       function getDropTotals() {
-        let count = 0;
-        let itemsSub = 0;
-        let weight = 0;
-        DROP_BOXES.forEach((b) => {
-          const qty = state.dropCart[b.id] || 0;
-          if (qty > 0) {
-            count += qty;
-            itemsSub += b.price * qty;
-            weight += b.weightKg * qty;
+        const sz = DROP_SIZES.find((s) => s.id === state.dropSize) || DROP_SIZES[0];
+        let picked = 0;
+        DROP_ITEMS.forEach((it) => { picked += state.dropPicks[it.id] || 0; });
+        const wrapFee = state.dropWrapAddon ? 90 : 0;
+        return {
+          sz,
+          picked,
+          cap: sz.capacity,
+          boxPrice: sz.price,
+          wrapFee,
+          total: sz.price + wrapFee,
+          weight: sz.weightKg,
+        };
+      }
+
+      function trimPicksToCap(cap) {
+        let sum = 0;
+        DROP_ITEMS.forEach((it) => { sum += state.dropPicks[it.id] || 0; });
+        if (sum <= cap) return;
+        for (let i = DROP_ITEMS.length - 1; i >= 0 && sum > cap; i--) {
+          const id = DROP_ITEMS[i].id;
+          while ((state.dropPicks[id] || 0) > 0 && sum > cap) {
+            state.dropPicks[id]--;
+            sum--;
           }
-        });
-        const wrapFee = count > 0 && state.dropWrapAddon ? 90 : 0;
-        const subtotal = itemsSub + wrapFee;
-        const fee = count === 0 ? 0 : subtotal >= 1500 ? 0 : 120;
-        return { count, subtotal, fee, total: subtotal + fee, weight: Math.round(weight * 10) / 10 };
+        }
       }
 
       function renderDropPanel() {
         const dui = DROP_UI[state.lang] || DROP_UI.en;
         renderDropCutoff();
+        const tot = getDropTotals();
+
+        document.getElementById("uiDropSizeHeading").textContent = dui.sizeHeading;
         document.getElementById("uiDropBoxesHeading").textContent = dui.boxesHeading;
         document.getElementById("uiDropFormHeading").textContent = dui.formHeading;
+        document.getElementById("dropQuickBestBtn").textContent = dui.quickBest;
+        document.getElementById("dropQuickHalalBtn").textContent = dui.quickHalal;
+        document.getElementById("dropQuickClearBtn").textContent = dui.quickClear;
 
-        document.getElementById("dropBoxesList").innerHTML = DROP_BOXES.map((b) => {
-          const qty = state.dropCart[b.id] || 0;
-          const copy = b[state.lang] || b.en;
-          const saved = Math.max(0, b.touristRef - b.price);
+        document.getElementById("dropSizeSelector").innerHTML = DROP_SIZES.map((s) => {
+          const isAct = s.id === state.dropSize;
+          const ttl = s.id === "jumbo" ? dui.jmbTitle : dui.stdTitle;
+          const sub = s.id === "jumbo" ? dui.jmbSub : dui.stdSub;
           return (
-            '<div class="drop-box-card' + (qty > 0 ? " active" : "") + '">' +
-              '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
-                '<div style="display:flex; gap:8px; align-items:flex-start;">' +
-                  '<span style="font-size:20px; line-height:1;">' + b.icon + "</span>" +
-                  "<div>" +
-                    '<div style="font-size:13px; font-weight:900; line-height:1.25;">' + copy.title + "</div>" +
-                    '<div style="font-size:11px; color:var(--emerald); font-weight:800; margin-top:2px;">~' + b.weightKg + " " + dui.weightUnit + " • " + dui.saveTag.replace("{amt}", formatDualPrice("฿" + saved.toLocaleString("en-US"), state.lang)) + "</div>" +
-                  "</div>" +
+            '<button type="button" data-drop-size="' + s.id + '" class="drop-size-card' + (isAct ? " active" : "") + '">' +
+              (s.bestValue ? '<span class="drop-best-badge">' + dui.bestBadge + "</span>" : "") +
+              '<div style="font-size:13px; font-weight:900; color:var(--navy);">' + ttl + "</div>" +
+              '<div style="font-size:11px; color:var(--muted);">' + sub + "</div>" +
+              '<div style="font-size:13.5px; font-weight:900; color:#059669; margin-top:2px;">' + formatDualPrice("฿" + s.price.toLocaleString("en-US"), state.lang) + "</div>" +
+            "</button>"
+          );
+        }).join("");
+
+        const pct = Math.min(100, Math.round((tot.picked / tot.cap) * 100));
+        const fillEl = document.getElementById("dropProgressFill");
+        fillEl.style.width = pct + "%";
+        fillEl.style.background = tot.picked === tot.cap ? "#10b981" : "#f59e0b";
+        const stEl = document.getElementById("dropPickStatus");
+        if (tot.picked === tot.cap) {
+          stEl.textContent = dui.statusReady.replace("{n}", tot.picked).replace("{cap}", tot.cap);
+          stEl.style.color = "#065f46";
+        } else {
+          stEl.textContent = dui.statusNeed.replace("{n}", tot.picked).replace("{cap}", tot.cap).replace("{left}", Math.max(0, tot.cap - tot.picked));
+          stEl.style.color = "#b45309";
+        }
+        const upsellBtn = document.getElementById("dropUpsellBtn");
+        upsellBtn.textContent = dui.upsellBtn;
+        upsellBtn.style.display = state.dropSize === "standard" && tot.picked >= 6 ? "inline-block" : "none";
+
+        document.getElementById("dropBoxesList").innerHTML = DROP_ITEMS.map((it) => {
+          const qty = state.dropPicks[it.id] || 0;
+          const label = it[state.lang] || it.en;
+          const tag = (it.tags && (it.tags[state.lang] || it.tags.en)) || "";
+          return (
+            '<div class="drop-item-card' + (qty > 0 ? " picked" : "") + '">' +
+              "<div>" +
+                '<div style="display:flex; align-items:flex-start; gap:5px;">' +
+                  '<span style="font-size:16px; line-height:1;">' + it.icon + "</span>" +
+                  '<div style="font-size:11.5px; font-weight:800; line-height:1.25;">' + label + "</div>" +
                 "</div>" +
-                '<strong style="font-size:13px; font-weight:900; color:#059669; white-space:nowrap;">' + formatDualPrice("฿" + b.price.toLocaleString("en-US"), state.lang) + "</strong>" +
+                '<span class="drop-tag-pill' + (it.warn ? " warn" : "") + '" style="margin-top:4px;">' + tag + "</span>" +
               "</div>" +
-              '<div style="font-size:11.5px; color:var(--muted); line-height:1.4;">' + copy.desc + "</div>" +
-              '<div style="display:flex; justify-content:flex-end; align-items:center;">' +
-                '<div class="drop-stepper">' +
-                  '<button class="drop-step-btn" type="button" data-drop-dec="' + b.id + '">−</button>' +
-                  '<span style="min-width:18px; text-align:center; font-weight:900; font-size:12.5px;">' + qty + "</span>" +
-                  '<button class="drop-step-btn" type="button" data-drop-inc="' + b.id + '">+</button>' +
+              '<div style="display:flex; justify-content:flex-end;">' +
+                '<div class="drop-stepper" style="padding:2px 4px;">' +
+                  '<button class="drop-step-btn" type="button" data-drop-dec="' + it.id + '" style="width:22px; height:22px; font-size:13px;">−</button>' +
+                  '<span style="min-width:16px; text-align:center; font-weight:900; font-size:12px;">' + qty + "</span>" +
+                  '<button class="drop-step-btn" type="button" data-drop-inc="' + it.id + '" style="width:22px; height:22px; font-size:13px;' + (tot.picked >= tot.cap ? " opacity:0.45;" : "") + '">+</button>' +
                 "</div>" +
               "</div>" +
             "</div>"
           );
         }).join("");
 
-        const tot = getDropTotals();
         document.getElementById("dropWrapAddon").checked = state.dropWrapAddon;
         document.getElementById("uiDropWrapLbl").textContent = dui.wrapLbl.replace("{amt}", formatDualPrice("฿90", state.lang));
-        document.getElementById("dropFreeShipHint").textContent =
-          tot.subtotal >= 1500
-            ? dui.freeHintDone
-            : dui.freeHintNeed.replace("{amt}", formatDualPrice("฿" + Math.max(0, 1500 - tot.subtotal).toLocaleString("en-US"), state.lang));
         document.getElementById("uiDropMetaLbl").textContent = dui.metaLbl;
-        document.getElementById("dropMetaValue").textContent = tot.count + " " + dui.boxUnit + " (~" + tot.weight + " " + dui.weightUnit + ")";
-        document.getElementById("uiDropSubLbl").textContent = dui.subLbl;
-        document.getElementById("dropSubtotalValue").textContent = formatDualPrice("฿" + tot.subtotal.toLocaleString("en-US"), state.lang);
+        const szName = state.dropSize === "jumbo" ? dui.jmbTitle : dui.stdTitle;
+        document.getElementById("dropMetaValue").textContent = szName + " (" + tot.picked + "/" + tot.cap + " " + dui.itemUnit + " • ~" + tot.weight + " " + dui.weightUnit + ")";
         document.getElementById("uiDropFeeLbl").textContent = dui.feeLbl;
-        document.getElementById("dropFeeValue").textContent = tot.fee === 0 && tot.count > 0 ? dui.freeTxt : formatDualPrice("฿" + tot.fee.toLocaleString("en-US"), state.lang);
+        document.getElementById("dropFeeValue").textContent = dui.feeFree;
         document.getElementById("uiDropTotalLbl").textContent = dui.totalLbl;
         document.getElementById("dropTotalValue").textContent = formatDualPrice("฿" + tot.total.toLocaleString("en-US"), state.lang);
+
+        const cal = getBkkClockAndCalendar();
+        const dateEl = document.getElementById("dropDateInput");
+        dateEl.min = cal.minDate;
+        dateEl.max = cal.maxDate;
+        if (!state.dropDate || state.dropDate < cal.minDate || state.dropDate > cal.maxDate) {
+          state.dropDate = cal.minDate;
+        }
+        dateEl.value = state.dropDate;
+        document.getElementById("uiDropDateLbl").textContent = dui.dateLbl;
 
         document.getElementById("dropHotelName").placeholder = dui.hotelPh;
         document.getElementById("dropGuestName").placeholder = dui.guestPh;
@@ -3414,18 +3625,57 @@
       document.getElementById("goWhereBtn").addEventListener("click", () => goTab("where"));
       document.getElementById("goDropBtn").addEventListener("click", () => goTab("drop"));
       document.getElementById("goScanBtn").addEventListener("click", () => goTab("scan"));
+      document.getElementById("dropSizeSelector").addEventListener("click", (e) => {
+        const card = e.target.closest("[data-drop-size]");
+        if (!card) return;
+        state.dropSize = card.dataset.dropSize === "jumbo" ? "jumbo" : "standard";
+        const sz = DROP_SIZES.find((s) => s.id === state.dropSize) || DROP_SIZES[0];
+        trimPicksToCap(sz.capacity);
+        renderDropPanel();
+      });
+      document.getElementById("dropUpsellBtn").addEventListener("click", () => {
+        state.dropSize = "jumbo";
+        renderDropPanel();
+      });
+      function applyQuickPreset(mode) {
+        const tot = getDropTotals();
+        const cap = tot.cap;
+        const fresh = {};
+        DROP_ITEMS.forEach((it) => { fresh[it.id] = 0; });
+        if (mode === "best") {
+          const seq = ["hongthai", "chatramue", "mango", "seaweed", "pocky", "elephant", "srichand", "smooto", "kohkae", "candy", "bento", "lipbalm"];
+          for (let i = 0; i < cap; i++) fresh[seq[i % seq.length]]++;
+        } else if (mode === "halal") {
+          const seq = DROP_ITEMS.filter((it) => it.halal && !it.warn).map((it) => it.id);
+          for (let i = 0; i < cap; i++) fresh[seq[i % seq.length]]++;
+        }
+        state.dropPicks = fresh;
+        renderDropPanel();
+      }
+      document.getElementById("dropQuickBestBtn").addEventListener("click", () => applyQuickPreset("best"));
+      document.getElementById("dropQuickHalalBtn").addEventListener("click", () => applyQuickPreset("halal"));
+      document.getElementById("dropQuickClearBtn").addEventListener("click", () => applyQuickPreset("clear"));
       document.getElementById("dropBoxesList").addEventListener("click", (e) => {
         const inc = e.target.closest("[data-drop-inc]");
         const dec = e.target.closest("[data-drop-dec]");
         if (inc) {
+          const tot = getDropTotals();
+          if (tot.picked >= tot.cap) {
+            const dui = DROP_UI[state.lang] || DROP_UI.en;
+            document.getElementById("dropPickStatus").textContent = dui.limitHint.replace(/\{cap\}/g, tot.cap);
+            return;
+          }
           const id = inc.dataset.dropInc;
-          state.dropCart[id] = Math.min(10, (state.dropCart[id] || 0) + 1);
+          state.dropPicks[id] = (state.dropPicks[id] || 0) + 1;
           renderDropPanel();
         } else if (dec) {
           const id = dec.dataset.dropDec;
-          state.dropCart[id] = Math.max(0, (state.dropCart[id] || 0) - 1);
+          state.dropPicks[id] = Math.max(0, (state.dropPicks[id] || 0) - 1);
           renderDropPanel();
         }
+      });
+      document.getElementById("dropDateInput").addEventListener("change", (e) => {
+        state.dropDate = e.target.value;
       });
       document.getElementById("dropWrapAddon").addEventListener("change", (e) => {
         state.dropWrapAddon = Boolean(e.target.checked);
@@ -3435,29 +3685,37 @@
         e.preventDefault();
         const dui = DROP_UI[state.lang] || DROP_UI.en;
         const tot = getDropTotals();
-        if (tot.count <= 0) {
-          alert(dui.emptyCartAlert);
+        const szName = state.dropSize === "jumbo" ? dui.jmbTitle : dui.stdTitle;
+        if (tot.picked < tot.cap) {
+          alert(
+            dui.incompleteAlert
+              .replace("{left}", tot.cap - tot.picked)
+              .replace("{size}", szName)
+              .replace("{n}", tot.picked)
+              .replace("{cap}", tot.cap)
+          );
           return;
         }
         const hotel = document.getElementById("dropHotelName").value.trim();
         const guest = document.getElementById("dropGuestName").value.trim();
         const room = document.getElementById("dropRoomOrDate").value.trim() || "Lobby Front Desk";
+        const dropDate = document.getElementById("dropDateInput").value;
         const slot = document.getElementById("dropSlot").value;
         const note = document.getElementById("dropNote").value.trim();
         const code = "ETD-2026-" + Math.floor(1000 + Math.random() * 9000);
-        const itemsTxt = DROP_BOXES.filter((b) => (state.dropCart[b.id] || 0) > 0)
-          .map((b) => (state.dropCart[b.id] || 0) + "× " + (b[state.lang] || b.en).title)
+        const itemsTxt = DROP_ITEMS.filter((it) => (state.dropPicks[it.id] || 0) > 0)
+          .map((it) => (state.dropPicks[it.id] || 0) + "× " + (it[state.lang] || it.en))
           .join(", ");
         const summary =
-          code + " • " + itemsTxt +
+          code + " • " + szName + " (" + itemsTxt + ")" +
           (state.dropWrapAddon ? " + Airport Bubble-Wrap" : "") +
-          " | " + hotel + " (" + guest + " / " + room + ") • " + slot +
+          " | " + hotel + " (" + guest + " / " + room + ") • " + dropDate + " • " + slot +
           " • " + formatDualPrice("฿" + tot.total.toLocaleString("en-US"), state.lang) +
           (note ? " | Note: " + note : "");
         const thaiNote =
           "เรียนแผนกต้อนรับ โรงแรม " + hotel +
           "\nจะมีพัสดุ EasyThai Hotel Drop (" + code + ") มาส่งให้คุณ " + guest +
-          " (" + room + ") รอบส่ง " + slot +
+          " (" + room + ") วันที่ " + dropDate + " รอบส่ง " + slot +
           " ชำระเงินเรียบร้อยแล้ว รบกวนรับฝากไว้ที่เคาน์เตอร์ด้วยครับ/ค่ะ";
         state.lastDropOrder = { code, summary, thaiNote };
         renderDropPanel();
