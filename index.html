@@ -444,11 +444,11 @@
       background: var(--emerald-bg);
     }
 
-    /* Mode Switcher Tabs (3 Pillars of Easy Living in Thailand) */
+    /* Mode Switcher Tabs (4 Pillars of Easy Living in Thailand) */
     .mode-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 5px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
       background: #16203a;
       padding: 4px;
       border-radius: 10px;
@@ -456,17 +456,19 @@
       border: 1px solid #334155;
     }
     .mode-tab {
-      padding: 8px 6px;
+      padding: 7px 3px;
       border-radius: 7px;
       border: none;
       background: transparent;
       color: #cbd5e1;
-      font-size: 11.8px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
       font-family: var(--font);
       transition: all 0.15s ease;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .mode-tab.active {
       background: #10b981;
@@ -991,6 +993,121 @@
       font-weight: 800;
       white-space: nowrap;
     }
+    /* Kup-style Same-Day Hotel Drop Styles */
+    .drop-cutoff {
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid #10b981;
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+      color: #ecfdf5;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .drop-cutoff.after {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, #451a03 0%, #0f172a 100%);
+      color: #fef3c7;
+    }
+    .drop-cutoff .alcohol-time-pill {
+      background: rgba(0, 0, 0, 0.35);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .drop-trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .drop-trust-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .drop-box-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .drop-box-card.active {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+    .drop-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 6px;
+    }
+    .drop-step-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: none;
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .drop-cart-box {
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .drop-form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .drop-input {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-family: var(--font);
+      background: #ffffff;
+      color: var(--text);
+    }
+    .drop-receipt {
+      border-radius: 12px;
+      padding: 13px;
+      background: #ecfdf5;
+      border: 2px solid #10b981;
+      font-size: 12px;
+      line-height: 1.45;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .drop-thai-card {
+      background: #ffffff;
+      border: 1.5px dashed #059669;
+      border-radius: 9px;
+      padding: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #064e3b;
+      white-space: pre-line;
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -1017,9 +1134,10 @@
         <button class="pass-pill" id="passBadgeBtn" type="button">3/3 Free • Get $5.99 Trip Pass</button>
       </div>
       <div class="mode-tabs" role="tablist">
-        <button class="mode-tab active" id="tabBtnHome" type="button" role="tab">🏠 Thailand 101</button>
-        <button class="mode-tab" id="tabBtnWhere" type="button" role="tab">📍 Buy Smart</button>
-        <button class="mode-tab" id="tabBtnScan" type="button" role="tab">📷 Scan Label</button>
+        <button class="mode-tab active" id="tabBtnHome" type="button" role="tab">🏠 Guide</button>
+        <button class="mode-tab" id="tabBtnWhere" type="button" role="tab">📍 Buy</button>
+        <button class="mode-tab" id="tabBtnDrop" type="button" role="tab">📦 Drop</button>
+        <button class="mode-tab" id="tabBtnScan" type="button" role="tab">📷 Scan</button>
       </div>
     </header>
 
@@ -1056,6 +1174,9 @@
         <div class="home-cta-group">
           <button class="camera-btn" id="goWhereBtn" type="button">
             <span id="uiGoWhereBtn">Start: Find Where to Buy &amp; VAT Stores →</span>
+          </button>
+          <button class="secondary-cta-btn" id="goDropBtn" type="button">
+            <span id="uiGoDropBtn">Or Order: 📦 Same-Day Hotel Souvenir Drop (Kup-Style) →</span>
           </button>
           <button class="secondary-cta-btn" id="goScanBtn" type="button">
             <span id="uiGoScanBtn">Or Open: 📷 7-11 Label &amp; Halal Scanner →</span>
@@ -1174,7 +1295,91 @@
         </section>
       </div>
 
-      <!-- ================= TAB 3: SCAN THAI PACKAGE LABEL ================= -->
+      <!-- ================= TAB 3: HOTEL DROP (KUP-STYLE BANGKOK SAME-DAY BOXES) ================= -->
+      <div id="dropPanel" style="display:none; flex-direction:column; gap:12px;">
+        <section class="drop-cutoff" id="dropCutoffBox">
+          <div class="alcohol-top">
+            <span id="dropCutoffTitle">📦 Same-Day Bangkok Hotel Drop OPEN</span>
+            <span class="alcohol-time-pill" id="dropBkkTime">BKK --:--</span>
+          </div>
+          <div style="font-weight:800; margin-top:4px;" id="dropCutoffCountdown"></div>
+          <div style="font-size:11px; opacity:0.9; margin-top:3px;" id="dropCutoffSub"></div>
+          <div class="drop-trust-row" id="dropTrustRow"></div>
+        </section>
+
+        <section class="card">
+          <h2 class="sec-title">
+            <span id="uiDropBoxesHeading">1. Pick Curated Bangkok Souvenir Boxes</span>
+          </h2>
+          <div style="display:flex; flex-direction:column; gap:9px;" id="dropBoxesList"></div>
+        </section>
+
+        <section class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <h2 class="sec-title" style="margin-bottom:0;">
+            <span id="uiDropFormHeading">2. Hotel Lobby Drop Details (No Thai Phone Needed)</span>
+          </h2>
+
+          <div class="drop-cart-box" id="dropCartSummary">
+            <label style="display:flex; align-items:center; gap:7px; font-weight:700; cursor:pointer;">
+              <input id="dropWrapAddon" type="checkbox" />
+              <span id="uiDropWrapLbl">+ ฿90 Airport Bubble-Wrap &amp; Luggage-Ready Sealed Box</span>
+            </label>
+            <div style="font-size:11px; font-weight:800; color:#047857;" id="dropFreeShipHint"></div>
+            <div style="display:flex; justify-content:space-between; font-weight:700;">
+              <span id="uiDropMetaLbl">Cart Summary:</span>
+              <span id="dropMetaValue">1 box (~1.4 kg)</span>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span id="uiDropSubLbl">Subtotal:</span>
+              <span id="dropSubtotalValue">฿990</span>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span id="uiDropFeeLbl">BKK Runner Fee:</span>
+              <span id="dropFeeValue">฿120</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; border-top:1px dashed #34d399; padding-top:6px; font-size:14px; font-weight:900; color:#065f46;">
+              <span id="uiDropTotalLbl">Total:</span>
+              <span id="dropTotalValue">฿1,110</span>
+            </div>
+          </div>
+
+          <form id="dropCheckoutForm" class="drop-form-grid">
+            <input id="dropHotelName" class="drop-input" type="text" required placeholder="Hotel Name in Bangkok (e.g. Centara Grand / Asok Hotel)" />
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
+              <input id="dropGuestName" class="drop-input" type="text" required placeholder="Passport Guest Name" />
+              <input id="dropRoomOrDate" class="drop-input" type="text" placeholder="Room # or Check-in Date" />
+            </div>
+            <select id="dropSlot" class="drop-input"></select>
+            <input id="dropContact" class="drop-input" type="text" placeholder="WhatsApp / LINE / WeChat / Email (for photo proof)" />
+            <input id="dropNote" class="drop-input" type="text" placeholder="Optional note (e.g. XL Elephant pants size, No Pork)" />
+            <button id="dropSubmitBtn" class="camera-btn" type="submit">
+              Place Hotel Drop Order (Demo) — ฿1,110
+            </button>
+          </form>
+
+          <div id="dropOrderResult" class="drop-receipt">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong id="uiDropConfirmedTitle" style="color:#065f46;">✓ Concierge Order Slips Ready</strong>
+              <span id="dropOrderCode" style="font-weight:900; font-family:monospace; color:#047857;"></span>
+            </div>
+            <div id="dropOrderSummaryText" style="font-size:11.5px; color:#064e3b;"></div>
+            <div style="font-size:11px; font-weight:800; color:#065f46;" id="uiDropReceptionLbl">
+              Show / Send This Thai Note to Hotel Front Desk:
+            </div>
+            <div id="dropReceptionThai" class="drop-thai-card"></div>
+            <div style="display:flex; gap:6px;">
+              <button id="copyDropOrderBtn" type="button" class="camera-btn" style="flex:1; padding:8px 10px; font-size:12px;">
+                📋 Copy Order + Thai Note
+              </button>
+              <a id="waDropOrderLink" href="https://wa.me/" target="_blank" rel="noopener" class="tdac-btn" style="flex:1; text-align:center; background:#059669; margin-top:0;">
+                💬 Open WhatsApp ↗
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= TAB 4: SCAN THAI PACKAGE LABEL ================= -->
       <div id="scanPanel" style="display:none; flex-direction:column; gap:12px;">
       <!-- Live Thailand 7-Eleven Alcohol Hours Clock -->
       <section class="alcohol-banner" id="alcoholStatusBox">
@@ -1382,11 +1587,12 @@
           vatBodyHtml: "• Spend <strong>฿2,000+/store/day</strong> at shops with the blue <em>VAT Refund</em> sign (bring passport &amp; ask for P.P.10 / e-PP10).<br/>• Refunds follow Thailand's sliding scale (e.g. ฿2,000 → ฿80, ฿5,000 → ฿250, ฿10,000 → ฿500, ฿20,000 → ฿1,060).<br/>• <strong>Airport Rule:</strong> For goods totaling <strong>฿20,000+</strong>, get a Customs stamp (Gate 10 at BKK) <em>BEFORE</em> bag check-in!",
           vatBtn: "Open VAT Refund Calculator & Store Filter →",
           goWhere: "Start: Find Where to Buy & VAT Stores →",
+          goDrop: "Or Order: 📦 Same-Day Hotel Souvenir Drop (Kup-Style) →",
           goScan: "Or Open: 📷 7-11 Label & Halal Scanner →",
           quota: "✨ 3 Free AI Searches/Scans included • Starter Guide, VAT Calculator & Top 6 Store Lists are 100% free • Unlimited AI Pass: $5.99 (~฿205 / 14 days)",
           steps: [
             { num: "1", title: "📍 Compare Prices, Payments & VAT Stores", desc: "Search or pick from Top 6 items (#1–#6) to see fair Thai prices, store-by-store payment rules (Cash, Card mins, Apple Pay, Alipay+, QR), and filter VAT Refund-eligible malls." },
-            { num: "2", title: "🛵 Order Online Straight to Your Hotel", desc: "Tap GrabMart Express (45 mins) or Shopee/LazMall Official links — enter Hotel Name + Guest Name + Room # for free front-desk parcel holding." },
+            { num: "2", title: "📦 Hotel Drop (Kup-Style) or Online Delivery", desc: "Pre-order curated Bangkok souvenir boxes straight to your hotel lobby the same night, or use GrabMart Express & Shopee/LazMall official hotel drop." },
             { num: "3", title: "📷 Scan 7-11 Labels + Live Alcohol Hours Clock", desc: "Check Halal/allergy warnings in 2 seconds, show giant Thai Ask-Cards to staff, and check live whether 7-Eleven alcohol registers are currently open or locked." },
           ],
         },
@@ -1400,11 +1606,12 @@
           vatBodyHtml: "• 在贴有蓝标 <em>VAT Refund</em> 的商场同店同日消费满 <strong>฿2,000</strong>（约 ¥421），带护照让店员开具 P.P.10 / e-PP10 退税单。<br/>• 按税务局阶梯表退税：消费 ฿2,000 退 ฿80、฿5,000 退 ฿250、฿10,000 退 ฿500、฿20,000 退 ฿1,060。<br/>• <strong>机场铁律：</strong>总价满 <strong>฿20,000</strong> 必须先去海关柜台（如素万那普10号门）盖章，<em>然后再托运行李</em>！",
           vatBtn: "打开退税计算器 & 筛选可退税门店 →",
           goWhere: "立即开始：查买哪里最划算 & 退税门店 →",
+          goDrop: "或体验：📦 曼谷伴手礼礼盒当日直达酒店 (仿韩Kup) →",
           goScan: "或直接打开：📷 7-11 扫包装 & 实时买酒倒计时 →",
           quota: "✨ 免费赠送 3 次 AI 搜索/拍照识别 • 入境/退税指南、计算器与 Top 6 榜单永久免费 • 14天无限 Pass 仅 $5.99 (~¥43 RMB)",
           steps: [
             { num: "1", title: "📍 比对本地真价、支付方式与退税资格", desc: "查热搜 Top 6 (#1–#6) 或任意商品，一眼看清支付宝/微信/刷卡门槛、是否支持退税，并带 Google 地图导航。" },
-            { num: "2", title: "🛵 线上直购：闪送或快递直达泰国酒店", desc: "点 GrabMart (45分钟) 或 Shopee/LazMall 官方店 — 填酒店英文名+房号并线上付款，酒店前台免费代收！" },
+            { num: "2", title: "📦 伴手礼盒闪送酒店 & 线上直购", desc: "支持精选曼谷礼盒当日直达酒店前台（附泰文代收条），也可直接跳转 GrabMart / Shopee 官方店寄酒店！" },
             { num: "3", title: "📷 扫 7-11 包装 + 实时买酒营业时段查询", desc: "秒查清真/海鲜过敏/孕妇禁用，全屏出示泰语卡，并实时查看当下泰国 7-11 能否买酒（11–14点 & 17–24点）。" },
           ],
         },
@@ -1418,11 +1625,12 @@
           vatBodyHtml: "• Gumastos ng <strong>฿2,000+/tindahan/araw</strong> sa mga tindahang may asul na <em>VAT Refund</em> sign (dalhin ang passport para sa P.P.10).<br/>• Sliding scale ng gobyerno: ฿2,000 → ฿80, ฿5,000 → ฿250, ฿10,000 → ฿500, ฿20,000 → ฿1,060.<br/>• <strong>Airport Rule:</strong> Kapag <strong>฿20,000+</strong> ang total, magpa-stamp muna sa Customs (Gate 10 BKK) <em>BAGO</em> mag-check-in ng maleta!",
           vatBtn: "Buksan ang VAT Calculator & Store Filter →",
           goWhere: "Magsimula: Hanapin Saan Mura & VAT Stores →",
+          goDrop: "O Umorder: 📦 Same-Day Hotel Souvenir Drop (Kup-Style) →",
           goScan: "O Buksan: 📷 7-11 Scanner & Live Alcohol Clock →",
           quota: "✨ May 3 Libreng AI Search/Scan • Libre ang Starter Guide, VAT Calculator at Top 6 lists • Unlimited 14-Day Pass: $5.99 (~₱350 PHP)",
           steps: [
             { num: "1", title: "📍 Ikumpara ang Presyo, Bayad at VAT Refund", desc: "I-search o piliin sa Top 6 (#1–#6) para makita ang presyong lokal, tinatanggap na bayad (Cash, Card, Apple Pay, QR), at VAT-eligible malls." },
-            { num: "2", title: "🛵 Umorder Online Diretso sa Hotel Mo", desc: "Gamitin ang GrabMart (45 mins) o Shopee/LazMall — ilagay ang Hotel Name + Room # para hawakan ng reception nang libre." },
+            { num: "2", title: "📦 Hotel Drop (Parang Kup) o Online Order", desc: "Mag-order ng curated Bangkok souvenir boxes diresto sa hotel lobby sa gabi, o gamitin ang GrabMart at Shopee/LazMall." },
             { num: "3", title: "📷 I-scan ang 7-11 Labels + Live Alcohol Hours", desc: "I-check agad ang Halal/allergy warnings, magpakita ng Thai Ask-Card, at tingnan kung bukas ang pagbebenta ng alak sa 7-11 ngayon." },
           ],
         },
@@ -1436,11 +1644,12 @@
           vatBodyHtml: "• ซื้อครบ <strong>฿2,000/ร้าน/วัน</strong> ในห้าง/ร้านที่มีป้ายฟ้า <em>VAT Refund for Tourists</em> (ใช้พาสปอร์ตขอใบ P.P.10 / e-PP10)<br/>• คืนตามตารางขั้นบันไดกรมสรรพากร (เช่น ฿2,000 คืน ฿80, ฿5,000 คืน ฿250, ฿10,000 คืน ฿500, ฿20,000 คืน ฿1,060)<br/>• <strong>จุดพลาดที่สนามบิน:</strong> ถ้ายอดรวม <strong>฿20,000+</strong> ต้องปั๊มตราศุลกากร (ประตู 10 สุวรรณภูมิ) <em>ก่อนโหลดกระเป๋า</em> เสมอ!",
           vatBtn: "ไปหน้าคำนวณ VAT Refund & กรองร้านคืนภาษี →",
           goWhere: "เริ่มต้น: ค้นหาแหล่งซื้อของ & ร้านมี VAT Refund →",
+          goDrop: "หรือลอง: 📦 เซตของฝากส่งโรงแรมในวันเดียว (สไตล์ Kup เกาหลี) →",
           goScan: "หรือไปหน้า: 📷 สแกนฉลาก 7-11 & เวลาซื้อเครื่องดื่ม →",
           quota: "✨ AI ค้นหา/สแกนฟรี 3 ครั้ง • คู่มือเบื้องต้น, เครื่องคิดเลข VAT และรายชื่อร้าน Top 6 ดูฟรี 100% • ปลดล็อก 14 วัน $5.99 (~฿205)",
           steps: [
             { num: "1", title: "📍 เทียบราคาคนไทย + เช็กร้านที่จ่ายบัตร/คืน VAT ได้", desc: "พิมพ์หาสินค้าหรือกดจาก Top 6 (#1–#6) พร้อมตัวกรองเลือกเฉพาะร้านที่มี VAT Refund, วิธีจ่ายเงินแต่ละร้าน และเครื่องคำนวณเงินคืนภาษีจริง" },
-            { num: "2", title: "🛵 สั่งออนไลน์ส่งตรงถึงล็อบบี้/ห้องพักโรงแรม", desc: "กดสั่งผ่าน GrabMart (ด่วน 45 นาที) หรือ Shopee/LazMall โดยใส่ชื่อโรงแรม + ชื่อผู้เข้าพัก + เลขห้อง ฟรอนต์โรงแรมรับพัสดุให้ฟรี" },
+            { num: "2", title: "📦 เซตของฝากส่งถึงโรงแรมวันเดียว (สไตล์ Kup เกาหลี)", desc: "กดเลือกเซตของฝากยอดฮิตใน กทม. พร้อมกล่องแพ็กขึ้นเครื่อง ส่งตรงล็อบบี้โรงแรมไม่ต้องใช้เบอร์ไทย และออกการ์ดฝากรับของภาษาไทยให้ฟรอนต์ทันที" },
             { num: "3", title: "📷 สแกนฉลาก 7-11 + นาฬิกาสดเวลาขายแอลกอฮอล์", desc: "เช็กฮาลาล/แพ้อาหาร พร้อมโชว์การ์ดภาษาไทยตัวใหญ่ และแถบสถานะเรียลไทม์ว่าตอนนี้ร้านเซเว่นเปิดขายแอลกอฮอล์หรือติดล็อกเวลาอยู่" },
           ],
         },
@@ -1450,9 +1659,10 @@
         en: {
           brand: "EasyThai Guide",
           sub: "Thailand Smart Shopping & Safety Guide",
-          tabHome: "🏠 Thailand 101",
-          tabWhere: "📍 Buy Smart",
-          tabScan: "📷 Scan Label",
+          tabHome: "🏠 Guide",
+          tabWhere: "📍 Buy",
+          tabDrop: "📦 Drop",
+          tabScan: "📷 Scan",
           profileTitle: "1. Your Safety Profile (Tap to Toggle)",
           scanTitle: "2. Scan Any Thai Package, Medicine or Menu",
           snapBtn: "Snap / Upload Package Photo",
@@ -1471,8 +1681,9 @@
         zh: {
           brand: "EasyThai 泰轻松指南",
           sub: "泰国防坑购物 · 酒店直邮与包装安全指南",
-          tabHome: "🏠 使用指南",
+          tabHome: "🏠 指南",
           tabWhere: "📍 去哪买",
+          tabDrop: "📦 送酒店",
           tabScan: "📷 扫包装",
           profileTitle: "1. 您的饮食/护肤禁忌 (点击切换)",
           scanTitle: "2. 拍照扫描任何泰文包装/药品",
@@ -1493,8 +1704,9 @@
           brand: "EasyThai Guide",
           sub: "Gabay sa Smart Shopping at Safety sa Thailand",
           tabHome: "🏠 Gabay",
-          tabWhere: "📍 Saan Bibili",
-          tabScan: "📷 Scan Label",
+          tabWhere: "📍 Bibili",
+          tabDrop: "📦 Hotel",
+          tabScan: "📷 Scan",
           profileTitle: "1. Safety Profile Mo (I-tap para Piliin)",
           scanTitle: "2. I-scan ang Thai Package o Gamot",
           snapBtn: "Kunan / I-upload ang Litrato",
@@ -1513,9 +1725,10 @@
         th: {
           brand: "EasyThai คู่มือไทย",
           sub: "คู่มือช้อปปิ้ง & เช็กความปลอดภัยในไทยให้ง่ายขึ้น",
-          tabHome: "🏠 คู่มือใช้งาน",
-          tabWhere: "📍 ซื้อที่ไหนคุ้ม",
-          tabScan: "📷 สแกนฉลาก",
+          tabHome: "🏠 คู่มือ",
+          tabWhere: "📍 ซื้อคุ้ม",
+          tabDrop: "📦 ส่งโรงแรม",
+          tabScan: "📷 สแกน",
           profileTitle: "1. ตั้งค่าข้อจำกัดส่วนตัว (กดเปิด/ปิด)",
           scanTitle: "2. ถ่ายรูปซองสินค้า ยา หรือฉลากภาษาไทย",
           snapBtn: "ถ่ายรูป / อัปโหลดภาพฉลากสินค้า",
@@ -2337,13 +2550,274 @@
         try { return localStorage.getItem("thaisnap_pass_token") || ""; } catch (_) { return ""; }
       })();
 
+      const DROP_BOXES = [
+        {
+          id: "bkk-classic",
+          icon: "🇹🇭",
+          price: 990,
+          touristRef: 1850,
+          weightKg: 1.4,
+          en: {
+            title: "Bangkok Best-Seller Souvenir Box",
+            desc: "6× Hong Thai Herbal Inhaler, 4× Tao Kae Noi Seaweed, 3× ChaTraMue Thai Tea, 2× Bento Squid, 2× Kunna Dried Mango.",
+          },
+          zh: {
+            title: "曼谷爆款手信礼盒（省去跑4家店）",
+            desc: "6× 泰国青草八仙鼻通、4× 小老板海苔、3× 手标泰奶包、2× Bento 辣鱿鱼、2× Kunna 芒果干。",
+          },
+          tl: {
+            title: "Bangkok Best-Seller Souvenir Box",
+            desc: "6× Hong Thai Inhaler, 4× Tao Kae Noi, 3× ChaTraMue Thai Tea, 2× Bento Squid, 2× Dried Mango.",
+          },
+          th: {
+            title: "Bangkok Best-Seller Box (รวมของฝากฮิต)",
+            desc: "ยาดมหงส์ไทย 6 กระปุก • สาหร่ายเถ้าแก่น้อย 4 • ชาตรามือ 3 • ปลาหมึกเบนโตะ 2 • มะม่วงอบแห้ง Kunna 2",
+          },
+        },
+        {
+          id: "seven-viral",
+          icon: "✨",
+          price: 790,
+          touristRef: 1390,
+          weightKg: 0.9,
+          en: {
+            title: "7-Eleven Viral Beauty & Snack Haul",
+            desc: "5× viral 7-11 skincare sachets (Srichand, Smooto Aloe, Rojukiss), 3× exclusive Thai Lay's, 2× Mango/Banana Pocky, 2× Royal-D ORS.",
+          },
+          zh: {
+            title: "7-11 网红美妆+零食盲盒套餐",
+            desc: "5× 7-11爆款护肤小样 (Srichand/Smooto芦荟/Rojukiss)、3× 泰国限定乐事、2× 芒果/香蕉百奇、2× Royal-D电解质。",
+          },
+          tl: {
+            title: "7-Eleven Viral Beauty & Snack Haul",
+            desc: "5× viral 7-11 skincare sachets (Srichand, Smooto Aloe, Rojukiss), 3× Thai Lay's, 2× Mango/Banana Pocky, 2× Royal-D.",
+          },
+          th: {
+            title: "เซตสกินแคร์ซองฮิต & ขนมตัวดัง 7-Eleven",
+            desc: "ครีมซองฮิต 5 ชิ้น (ศรีจันทร์, Smooto, Rojukiss) • เลย์รสไทย 3 • ป๊อกกี้มะม่วง/กล้วย 2 • เกลือแร่ Royal-D 2",
+          },
+        },
+        {
+          id: "pharmacy-kit",
+          icon: "💊",
+          price: 850,
+          touristRef: 1550,
+          weightKg: 0.8,
+          en: {
+            title: "Thai Pharmacy & Recovery Kit",
+            desc: "Counterpain Cool & Warm, 2× Siang Pure Oil, Soffell DEET spray, Snake Brand Cooling Powder, Tiger Balm Rub, 5× ORS packs.",
+          },
+          zh: {
+            title: "泰国药房常备顺手带礼盒",
+            desc: "Counterpain 红蓝酸痛膏、2× 上标油、Soffell 防蚊喷雾、蛇牌爽身粉、虎标万金油、5包补液盐。",
+          },
+          tl: {
+            title: "Thai Pharmacy & Recovery Kit",
+            desc: "Counterpain Cool & Warm, 2× Siang Pure Oil, Soffell DEET, Snake Brand Powder, Tiger Balm, 5× ORS.",
+          },
+          th: {
+            title: "เซตยาสามัญ & ของฮิตร้านขายยาไทย",
+            desc: "เคาน์เตอร์เพน สูตรเย็น+ร้อน • เซียงเพียวอิ๊ว 2 • ซอฟเฟล • แป้งตรางู • ยาหม่องตราเสือ • เกลือแร่ 5 ซอง",
+          },
+        },
+        {
+          id: "elephant-pack",
+          icon: "🐘",
+          price: 690,
+          touristRef: 1450,
+          weightKg: 0.7,
+          en: {
+            title: "Family Elephant Pants & Gifts Pack",
+            desc: "3× Zipper-Pocket Elephant Pants (M–4XL in notes), 2× Thai Silk Mini Pouches, 2× Coconut Lip Balms, 1× Herbal Compress.",
+          },
+          zh: {
+            title: "高腰拉链大象裤家庭伴手礼",
+            desc: "3条带拉链口袋大象裤 (M–4XL 备注)、2个泰丝小零钱包、2支椰子润唇膏、1个泰式草药热敷球。",
+          },
+          tl: {
+            title: "Family Elephant Pants & Gifts Pack",
+            desc: "3× Zipper-Pocket Elephant Pants (M–4XL sa notes), 2× Thai Silk Pouches, 2× Coconut Lip Balms, 1× Herbal Compress.",
+          },
+          th: {
+            title: "เซตกางเกงช้างมีซิป & ของขวัญครอบครัว",
+            desc: "กางเกงช้างกระเป๋ามีซิป 3 ตัว (ระบุไซส์ M–4XL ได้) • กระเป๋าผ้าไหมจิ๋ว 2 • ลิปบาล์มมะพร้าว 2 • ลูกประคบสมุนไพร 1",
+          },
+        },
+      ];
+
+      const DROP_UI = {
+        en: {
+          cutoffOpenTitle: "📦 Bangkok Same-Day Hotel Drop OPEN",
+          cutoffAfterTitle: "📦 Next-Day Bangkok Hotel Drop Open",
+          cutoffOpenMsg: "Order in next {dur} (before 18:00 BKK) → Drops tonight by 22:00!",
+          cutoffAfterMsg: "After 18:00 BKK cutoff — {dur} until midnight; arrives tomorrow by 14:00.",
+          cutoffSub: "Kup-style concierge: curated Big C / Boots / 7-11 boxes sent straight to your Bangkok hotel front desk.",
+          trust: ["✈️ Airport-Safe Box", "💳 Card / Apple Pay / Alipay+", "📱 No Thai Phone Needed"],
+          boxesHeading: "1. Pick Curated Bangkok Souvenir Boxes",
+          saveTag: "Save ~{amt} vs tourist shops",
+          weightUnit: "kg",
+          formHeading: "2. Hotel Lobby Drop Details (No Thai Phone Needed)",
+          wrapLbl: "+ {amt} Airport Bubble-Wrap & Luggage-Ready Sealed Box",
+          freeHintNeed: "Add {amt} more to unlock FREE BKK Runner Delivery!",
+          freeHintDone: "✓ FREE Bangkok Same-Day Runner Delivery unlocked!",
+          freeTxt: "FREE",
+          metaLbl: "Cart Summary:",
+          boxUnit: "box(es)",
+          subLbl: "Subtotal:",
+          feeLbl: "BKK Runner Fee:",
+          totalLbl: "Total:",
+          hotelPh: "Hotel Name in Bangkok (e.g. Centara Grand / Asok Hotel)",
+          guestPh: "Passport Guest Name",
+          roomPh: "Room # or Check-in Date",
+          contactPh: "WhatsApp / LINE / WeChat / Email (for photo proof)",
+          notePh: "Optional note (e.g. XL Elephant pants, No Pork)",
+          slots: [
+            "Tonight 19:00–22:00 (Order < 18:00 BKK)",
+            "Tomorrow 10:00–14:00 (Morning Drop)",
+            "Tomorrow 17:00–21:00 (Evening Drop)",
+          ],
+          submitBtn: "Place Hotel Drop Order (Demo) — ",
+          emptyCartAlert: "Select at least 1 Souvenir Box above first!",
+          confirmedTitle: "✓ Concierge Order Slip Ready",
+          receptionLbl: "Show / Send This Thai Note to Hotel Front Desk:",
+          copyBtn: "📋 Copy Order + Thai Note",
+          copiedBtn: "✓ Copied!",
+          waBtn: "💬 Open WhatsApp ↗",
+        },
+        zh: {
+          cutoffOpenTitle: "📦 曼谷当日直达酒店专送 营业中",
+          cutoffAfterTitle: "📦 曼谷次日直达酒店专送 预约中",
+          cutoffOpenMsg: "在 {dur} 内（曼谷 18:00 前）下单 → 今晚 22:00 前送达酒店前台！",
+          cutoffAfterMsg: "已过 18:00 截单时间（距明日还有 {dur}）→ 明日 14:00 前送达！",
+          cutoffSub: "韩国 Kup 同款服务：为您代买 Big C/药房/7-11 正品礼盒，直接送至曼谷酒店前台。",
+          trust: ["✈️ 登机箱直接装", "💳 刷卡 / 支付宝 / Apple Pay", "📱 无需泰国手机号"],
+          boxesHeading: "1. 选择曼谷精选伴手礼礼盒",
+          saveTag: "比景区店省约 {amt}",
+          weightUnit: "公斤",
+          formHeading: "2. 酒店代收信息（无需泰国电话卡）",
+          wrapLbl: "+ {amt} 机场防震气泡膜+防水封箱打包",
+          freeHintNeed: "再加 {amt} 即可解锁曼谷市区免运费配送！",
+          freeHintDone: "✓ 已解锁曼谷市区免配送费！",
+          freeTxt: "免运费",
+          metaLbl: "购物车合计：",
+          boxUnit: "盒",
+          subLbl: "商品小计：",
+          feeLbl: "曼谷骑手配送费：",
+          totalLbl: "应付总额：",
+          hotelPh: "曼谷酒店英文名 (如 Centara Grand / Asok Hotel)",
+          guestPh: "入住人护照拼音姓名",
+          roomPh: "房号 或 入住日期",
+          contactPh: "微信 / WhatsApp / Email (接收送达拍照凭证)",
+          notePh: "备注要求 (如大象裤要 XL 码、不要猪肉成分)",
+          slots: [
+            "今晚 19:00–22:00 (需 18:00 前下单)",
+            "明日 10:00–14:00 (上午送达酒店)",
+            "明日 17:00–21:00 (晚间送达酒店)",
+          ],
+          submitBtn: "提交酒店闪送预约 (演示版) — ",
+          emptyCartAlert: "请先在上方选择至少 1 盒伴手礼！",
+          confirmedTitle: "✓ 酒店代收预约单已生成",
+          receptionLbl: "可出示或发给酒店前台的泰文代收说明：",
+          copyBtn: "📋 复制订单与泰文代收卡",
+          copiedBtn: "✓ 已复制！",
+          waBtn: "💬 WhatsApp 联系派送 ↗",
+        },
+        tl: {
+          cutoffOpenTitle: "📦 Same-Day Bangkok Hotel Drop OPEN",
+          cutoffAfterTitle: "📦 Next-Day Bangkok Hotel Drop Open",
+          cutoffOpenMsg: "Mag-order sa loob ng {dur} (bago 18:00 BKK) → Darating ngayong gabi by 22:00!",
+          cutoffAfterMsg: "Tapos na 18:00 BKK cutoff ({dur} before midnight) → Darating bukas by 14:00.",
+          cutoffSub: "Parang Kup ng Korea: curated Big C / Boots / 7-11 boxes diresto sa hotel lobby sa Bangkok.",
+          trust: ["✈️ Airport-Safe Box", "💳 Card / Apple Pay / GCash Alipay+", "📱 Walang Thai SIM Needed"],
+          boxesHeading: "1. Pumili ng Curated Bangkok Souvenir Boxes",
+          saveTag: "Tipid ng ~{amt} vs tourist shops",
+          weightUnit: "kg",
+          formHeading: "2. Detalye ng Hotel Lobby Drop (No Thai Phone Needed)",
+          wrapLbl: "+ {amt} Airport Bubble-Wrap & Luggage-Ready Box",
+          freeHintNeed: "Magdagdag ng {amt} para sa FREE Bangkok Delivery!",
+          freeHintDone: "✓ FREE Bangkok Same-Day Delivery unlocked!",
+          freeTxt: "LIBRE",
+          metaLbl: "Laman ng Cart:",
+          boxUnit: "box(es)",
+          subLbl: "Subtotal:",
+          feeLbl: "BKK Runner Fee:",
+          totalLbl: "Kabuuan:",
+          hotelPh: "Pangalan ng Hotel sa Bangkok",
+          guestPh: "Pangalan sa Passport",
+          roomPh: "Room # o Check-in Date",
+          contactPh: "WhatsApp / Viber / Email (para sa photo proof)",
+          notePh: "Note (hal. XL Elephant pants, Halal/No Pork)",
+          slots: [
+            "Ngayong Gabi 19:00–22:00 (< 18:00 BKK)",
+            "Bukas 10:00–14:00 (Morning Drop)",
+            "Bukas 17:00–21:00 (Evening Drop)",
+          ],
+          submitBtn: "I-place ang Hotel Drop Order (Demo) — ",
+          emptyCartAlert: "Pumili muna ng kahit 1 Souvenir Box!",
+          confirmedTitle: "✓ Handa na ang Hotel Drop Slip",
+          receptionLbl: "Ipakita o Ipadala sa Hotel Front Desk:",
+          copyBtn: "📋 Kopyahin Order + Thai Note",
+          copiedBtn: "✓ Nakopya!",
+          waBtn: "💬 Buksan sa WhatsApp ↗",
+        },
+        th: {
+          cutoffOpenTitle: "📦 ส่งของฝากถึงโรงแรมใน กทม. วันนี้ (เปิดรับรอบเย็น)",
+          cutoffAfterTitle: "📦 จองส่งของฝากถึงโรงแรมใน กทม. รอบพรุ่งนี้",
+          cutoffOpenMsg: "สั่งภายในอีก {dur} (ก่อน 18:00 น.) → แมสเซนเจอร์ส่งถึงล็อบบี้คืนนี้ก่อน 22:00 น.!",
+          cutoffAfterMsg: "เลยรอบ 18:00 น. แล้ว (อีก {dur} เที่ยงคืน) → จัดส่งถึงโรงแรมพรุ่งนี้ก่อน 14:00 น.",
+          cutoffSub: "ไอเดียแบบแอป Kup เกาหลี: รวมเซตของฝากยอดฮิต Big C/Boots/7-11 ส่งตรงฟรอนต์โรงแรม",
+          trust: ["✈️ แพ็กกล่องพร้อมโหลดใต้เครื่อง", "💳 บัตรต่างประเทศ / Apple Pay / Alipay+", "📱 ไม่ต้องใช้เบอร์โทรไทย"],
+          boxesHeading: "1. เลือกเซตของฝากยอดนิยม (จัดรวมให้ไม่ต้องเดิน 4 ร้าน)",
+          saveTag: "ประหยัดกว่าร้านทัวร์ ~{amt}",
+          weightUnit: "กก.",
+          formHeading: "2. กรอกข้อมูลโรงแรมสำหรับส่งหน้าฟรอนต์",
+          wrapLbl: "+ {amt} ห่อบับเบิ้ลกันกระแทก + ซีลเทปพร้อมใส่กระเป๋าเดินทาง",
+          freeHintNeed: "สั่งเพิ่มอีก {amt} เพื่อปลดล็อกส่งด่วนฟรีใน กทม.!",
+          freeHintDone: "✓ ปลดล็อกสิทธิ์ส่งด่วนฟรีในกรุงเทพฯ แล้ว!",
+          freeTxt: "ส่งฟรี",
+          metaLbl: "สรุปรายการ:",
+          boxUnit: "กล่อง",
+          subLbl: "ค่าสินค้า:",
+          feeLbl: "ค่าแมสเซนเจอร์ กทม.:",
+          totalLbl: "ยอดรวมสุทธิ:",
+          hotelPh: "ชื่อโรงแรมในกรุงเทพฯ (เช่น Centara Grand / Asok Hotel)",
+          guestPh: "ชื่อผู้เข้าพักตามพาสปอร์ต",
+          roomPh: "เลขห้อง หรือ วันเช็กอิน",
+          contactPh: "WhatsApp / LINE / WeChat / Email (รับรูปถ่ายตอนส่ง)",
+          notePh: "โน้ตเพิ่มเติม (เช่น กางเกงช้าง XL, ขอสินค้าฮาลาล)",
+          slots: [
+            "คืนนี้ 19:00–22:00 น. (สั่งก่อน 18:00 น.)",
+            "พรุ่งนี้ 10:00–14:00 น. (รอบเช้า)",
+            "พรุ่งนี้ 17:00–21:00 น. (รอบเย็น)",
+          ],
+          submitBtn: "สั่งจอง Hotel Drop (เวอร์ชันทดลอง) — ",
+          emptyCartAlert: "กรุณากด + เลือกกล่องของฝากอย่างน้อย 1 กล่องก่อนครับ!",
+          confirmedTitle: "✓ ออกใบจองและข้อความฝากรับของสำเร็จ",
+          receptionLbl: "ข้อความภาษาไทยสำหรับยื่น/ส่งให้แผนกต้อนรับโรงแรม:",
+          copyBtn: "📋 คัดลอกใบจอง + โน้ตภาษาไทย",
+          copiedBtn: "✓ คัดลอกแล้ว!",
+          waBtn: "💬 ส่งเข้า WhatsApp ↗",
+        },
+      };
+
+      const initialHashTab = (function () {
+        const h = (location.hash || "").toLowerCase();
+        if (h === "#drop") return "drop";
+        if (h === "#where") return "where";
+        if (h === "#scan") return "scan";
+        return "home";
+      })();
+
       const state = {
         lang: "en",
-        activeTab: "home",
+        activeTab: initialHashTab,
         selectedWhereId: "souvenirs",
         vatOnly: false,
         vatAmount: 5000,
         customWhereGuide: null,
+        dropCart: { "bkk-classic": 1, "seven-viral": 0, "pharmacy-kit": 0, "elephant-pack": 0 },
+        dropWrapAddon: false,
+        lastDropOrder: null,
         activeFilters: { halal: true, seafood: true, nuts: false, dairy: false, pregnant: false, spicy: false },
         selectedId: "wonton",
         customScan: null,
@@ -2483,6 +2957,135 @@
         document.getElementById("uiVatChecklist").innerHTML = ex.vatChecklist.map((li) => "<li>" + li + "</li>").join("");
       }
 
+      function renderDropCutoff() {
+        const box = document.getElementById("dropCutoffBox");
+        if (!box) return;
+        const dui = DROP_UI[state.lang] || DROP_UI.en;
+        let bkkStr = "12:00";
+        try {
+          bkkStr = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Bangkok",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false,
+          }).format(new Date());
+        } catch (_) {}
+        const parts = bkkStr.split(":");
+        const h = parseInt(parts[0], 10) || 0;
+        const m = parseInt(parts[1], 10) || 0;
+        const mins = h * 60 + m;
+        const isSameDay = mins < 1080; // Before 18:00 BKK
+        const diff = Math.max(1, (isSameDay ? 1080 : 1440) - mins);
+        const dh = Math.floor(diff / 60);
+        const dm = diff % 60;
+        const dur = (dh > 0 ? dh + "h " : "") + dm + "m";
+
+        box.className = "drop-cutoff" + (isSameDay ? "" : " after");
+        document.getElementById("dropCutoffTitle").textContent = isSameDay ? dui.cutoffOpenTitle : dui.cutoffAfterTitle;
+        document.getElementById("dropBkkTime").textContent = "BKK " + bkkStr;
+        document.getElementById("dropCutoffCountdown").textContent = (isSameDay ? dui.cutoffOpenMsg : dui.cutoffAfterMsg).replace("{dur}", dur);
+        document.getElementById("dropCutoffSub").textContent = dui.cutoffSub;
+        document.getElementById("dropTrustRow").innerHTML = dui.trust
+          .map((t) => '<span class="drop-trust-pill">' + t + "</span>")
+          .join("");
+      }
+
+      function getDropTotals() {
+        let count = 0;
+        let itemsSub = 0;
+        let weight = 0;
+        DROP_BOXES.forEach((b) => {
+          const qty = state.dropCart[b.id] || 0;
+          if (qty > 0) {
+            count += qty;
+            itemsSub += b.price * qty;
+            weight += b.weightKg * qty;
+          }
+        });
+        const wrapFee = count > 0 && state.dropWrapAddon ? 90 : 0;
+        const subtotal = itemsSub + wrapFee;
+        const fee = count === 0 ? 0 : subtotal >= 1500 ? 0 : 120;
+        return { count, subtotal, fee, total: subtotal + fee, weight: Math.round(weight * 10) / 10 };
+      }
+
+      function renderDropPanel() {
+        const dui = DROP_UI[state.lang] || DROP_UI.en;
+        renderDropCutoff();
+        document.getElementById("uiDropBoxesHeading").textContent = dui.boxesHeading;
+        document.getElementById("uiDropFormHeading").textContent = dui.formHeading;
+
+        document.getElementById("dropBoxesList").innerHTML = DROP_BOXES.map((b) => {
+          const qty = state.dropCart[b.id] || 0;
+          const copy = b[state.lang] || b.en;
+          const saved = Math.max(0, b.touristRef - b.price);
+          return (
+            '<div class="drop-box-card' + (qty > 0 ? " active" : "") + '">' +
+              '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
+                '<div style="display:flex; gap:8px; align-items:flex-start;">' +
+                  '<span style="font-size:20px; line-height:1;">' + b.icon + "</span>" +
+                  "<div>" +
+                    '<div style="font-size:13px; font-weight:900; line-height:1.25;">' + copy.title + "</div>" +
+                    '<div style="font-size:11px; color:var(--emerald); font-weight:800; margin-top:2px;">~' + b.weightKg + " " + dui.weightUnit + " • " + dui.saveTag.replace("{amt}", formatDualPrice("฿" + saved.toLocaleString("en-US"), state.lang)) + "</div>" +
+                  "</div>" +
+                "</div>" +
+                '<strong style="font-size:13px; font-weight:900; color:#059669; white-space:nowrap;">' + formatDualPrice("฿" + b.price.toLocaleString("en-US"), state.lang) + "</strong>" +
+              "</div>" +
+              '<div style="font-size:11.5px; color:var(--muted); line-height:1.4;">' + copy.desc + "</div>" +
+              '<div style="display:flex; justify-content:flex-end; align-items:center;">' +
+                '<div class="drop-stepper">' +
+                  '<button class="drop-step-btn" type="button" data-drop-dec="' + b.id + '">−</button>' +
+                  '<span style="min-width:18px; text-align:center; font-weight:900; font-size:12.5px;">' + qty + "</span>" +
+                  '<button class="drop-step-btn" type="button" data-drop-inc="' + b.id + '">+</button>' +
+                "</div>" +
+              "</div>" +
+            "</div>"
+          );
+        }).join("");
+
+        const tot = getDropTotals();
+        document.getElementById("dropWrapAddon").checked = state.dropWrapAddon;
+        document.getElementById("uiDropWrapLbl").textContent = dui.wrapLbl.replace("{amt}", formatDualPrice("฿90", state.lang));
+        document.getElementById("dropFreeShipHint").textContent =
+          tot.subtotal >= 1500
+            ? dui.freeHintDone
+            : dui.freeHintNeed.replace("{amt}", formatDualPrice("฿" + Math.max(0, 1500 - tot.subtotal).toLocaleString("en-US"), state.lang));
+        document.getElementById("uiDropMetaLbl").textContent = dui.metaLbl;
+        document.getElementById("dropMetaValue").textContent = tot.count + " " + dui.boxUnit + " (~" + tot.weight + " " + dui.weightUnit + ")";
+        document.getElementById("uiDropSubLbl").textContent = dui.subLbl;
+        document.getElementById("dropSubtotalValue").textContent = formatDualPrice("฿" + tot.subtotal.toLocaleString("en-US"), state.lang);
+        document.getElementById("uiDropFeeLbl").textContent = dui.feeLbl;
+        document.getElementById("dropFeeValue").textContent = tot.fee === 0 && tot.count > 0 ? dui.freeTxt : formatDualPrice("฿" + tot.fee.toLocaleString("en-US"), state.lang);
+        document.getElementById("uiDropTotalLbl").textContent = dui.totalLbl;
+        document.getElementById("dropTotalValue").textContent = formatDualPrice("฿" + tot.total.toLocaleString("en-US"), state.lang);
+
+        document.getElementById("dropHotelName").placeholder = dui.hotelPh;
+        document.getElementById("dropGuestName").placeholder = dui.guestPh;
+        document.getElementById("dropRoomOrDate").placeholder = dui.roomPh;
+        document.getElementById("dropContact").placeholder = dui.contactPh;
+        document.getElementById("dropNote").placeholder = dui.notePh;
+
+        const slotSel = document.getElementById("dropSlot");
+        const prevIdx = slotSel.selectedIndex >= 0 ? slotSel.selectedIndex : 0;
+        slotSel.innerHTML = dui.slots.map((s, idx) => '<option value="' + s + '"' + (idx === prevIdx ? " selected" : "") + ">" + s + "</option>").join("");
+        document.getElementById("dropSubmitBtn").textContent = dui.submitBtn + formatDualPrice("฿" + tot.total.toLocaleString("en-US"), state.lang);
+
+        const resBox = document.getElementById("dropOrderResult");
+        if (state.lastDropOrder) {
+          const o = state.lastDropOrder;
+          resBox.style.display = "flex";
+          document.getElementById("uiDropConfirmedTitle").textContent = dui.confirmedTitle;
+          document.getElementById("dropOrderCode").textContent = o.code;
+          document.getElementById("dropOrderSummaryText").textContent = o.summary;
+          document.getElementById("uiDropReceptionLbl").textContent = dui.receptionLbl;
+          document.getElementById("dropReceptionThai").textContent = o.thaiNote;
+          document.getElementById("copyDropOrderBtn").textContent = dui.copyBtn;
+          document.getElementById("waDropOrderLink").textContent = dui.waBtn;
+          document.getElementById("waDropOrderLink").href = "https://wa.me/?text=" + encodeURIComponent(o.summary + "\n\n" + o.thaiNote);
+        } else {
+          resBox.style.display = "none";
+        }
+      }
+
       function renderAll() {
         const t = UI_TEXT[state.lang];
         const hui = HOME_UI[state.lang] || HOME_UI.en;
@@ -2491,6 +3094,7 @@
         document.getElementById("uiSubtitle").textContent = t.sub;
         document.getElementById("tabBtnHome").textContent = t.tabHome;
         document.getElementById("tabBtnWhere").textContent = t.tabWhere;
+        document.getElementById("tabBtnDrop").textContent = t.tabDrop;
         document.getElementById("tabBtnScan").textContent = t.tabScan;
 
         // Render Thailand Starter Home Guide (TDAC Alert + VAT Intro + 3 Steps)
@@ -2503,6 +3107,7 @@
         document.getElementById("uiHomeVatBody").innerHTML = hui.vatBodyHtml;
         document.getElementById("goVatCalcBtn").textContent = hui.vatBtn;
         document.getElementById("uiGoWhereBtn").textContent = hui.goWhere;
+        document.getElementById("uiGoDropBtn").textContent = hui.goDrop;
         document.getElementById("uiGoScanBtn").textContent = hui.goScan;
         document.getElementById("uiHomeQuotaNote").textContent = hui.quota;
         document.getElementById("homeStepsList").innerHTML = hui.steps
@@ -2634,13 +3239,16 @@
             ? buildThaiStaffMessage(prod)
             : ((state.customWhereGuide || WHERE_GUIDES.find((g) => g.id === state.selectedWhereId)).thaiAsk || "");
 
-        // Render 3-Tab Visibility (Home Quick Guide -> Buy Smart -> Scan Label)
+        // Render 4-Tab Visibility (Home -> Buy Smart -> Hotel Drop -> Scan Label)
         document.getElementById("homePanel").style.display = state.activeTab === "home" ? "flex" : "none";
         document.getElementById("wherePanel").style.display = state.activeTab === "where" ? "flex" : "none";
+        document.getElementById("dropPanel").style.display = state.activeTab === "drop" ? "flex" : "none";
         document.getElementById("scanPanel").style.display = state.activeTab === "scan" ? "flex" : "none";
         document.getElementById("tabBtnHome").className = "mode-tab" + (state.activeTab === "home" ? " active" : "");
         document.getElementById("tabBtnWhere").className = "mode-tab" + (state.activeTab === "where" ? " active" : "");
+        document.getElementById("tabBtnDrop").className = "mode-tab" + (state.activeTab === "drop" ? " active" : "");
         document.getElementById("tabBtnScan").className = "mode-tab" + (state.activeTab === "scan" ? " active" : "");
+        renderDropPanel();
 
         // Localize Where-to-Buy UI labels
         document.getElementById("uiWhereSearchTitle").textContent = rui.searchTitle;
@@ -2801,9 +3409,69 @@
 
       document.getElementById("tabBtnHome").addEventListener("click", () => goTab("home"));
       document.getElementById("tabBtnWhere").addEventListener("click", () => goTab("where"));
+      document.getElementById("tabBtnDrop").addEventListener("click", () => goTab("drop"));
       document.getElementById("tabBtnScan").addEventListener("click", () => goTab("scan"));
       document.getElementById("goWhereBtn").addEventListener("click", () => goTab("where"));
+      document.getElementById("goDropBtn").addEventListener("click", () => goTab("drop"));
       document.getElementById("goScanBtn").addEventListener("click", () => goTab("scan"));
+      document.getElementById("dropBoxesList").addEventListener("click", (e) => {
+        const inc = e.target.closest("[data-drop-inc]");
+        const dec = e.target.closest("[data-drop-dec]");
+        if (inc) {
+          const id = inc.dataset.dropInc;
+          state.dropCart[id] = Math.min(10, (state.dropCart[id] || 0) + 1);
+          renderDropPanel();
+        } else if (dec) {
+          const id = dec.dataset.dropDec;
+          state.dropCart[id] = Math.max(0, (state.dropCart[id] || 0) - 1);
+          renderDropPanel();
+        }
+      });
+      document.getElementById("dropWrapAddon").addEventListener("change", (e) => {
+        state.dropWrapAddon = Boolean(e.target.checked);
+        renderDropPanel();
+      });
+      document.getElementById("dropCheckoutForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const dui = DROP_UI[state.lang] || DROP_UI.en;
+        const tot = getDropTotals();
+        if (tot.count <= 0) {
+          alert(dui.emptyCartAlert);
+          return;
+        }
+        const hotel = document.getElementById("dropHotelName").value.trim();
+        const guest = document.getElementById("dropGuestName").value.trim();
+        const room = document.getElementById("dropRoomOrDate").value.trim() || "Lobby Front Desk";
+        const slot = document.getElementById("dropSlot").value;
+        const note = document.getElementById("dropNote").value.trim();
+        const code = "ETD-2026-" + Math.floor(1000 + Math.random() * 9000);
+        const itemsTxt = DROP_BOXES.filter((b) => (state.dropCart[b.id] || 0) > 0)
+          .map((b) => (state.dropCart[b.id] || 0) + "× " + (b[state.lang] || b.en).title)
+          .join(", ");
+        const summary =
+          code + " • " + itemsTxt +
+          (state.dropWrapAddon ? " + Airport Bubble-Wrap" : "") +
+          " | " + hotel + " (" + guest + " / " + room + ") • " + slot +
+          " • " + formatDualPrice("฿" + tot.total.toLocaleString("en-US"), state.lang) +
+          (note ? " | Note: " + note : "");
+        const thaiNote =
+          "เรียนแผนกต้อนรับ โรงแรม " + hotel +
+          "\nจะมีพัสดุ EasyThai Hotel Drop (" + code + ") มาส่งให้คุณ " + guest +
+          " (" + room + ") รอบส่ง " + slot +
+          " ชำระเงินเรียบร้อยแล้ว รบกวนรับฝากไว้ที่เคาน์เตอร์ด้วยครับ/ค่ะ";
+        state.lastDropOrder = { code, summary, thaiNote };
+        renderDropPanel();
+      });
+      document.getElementById("copyDropOrderBtn").addEventListener("click", async () => {
+        if (!state.lastDropOrder) return;
+        const dui = DROP_UI[state.lang] || DROP_UI.en;
+        try {
+          await navigator.clipboard.writeText(state.lastDropOrder.summary + "\n\n" + state.lastDropOrder.thaiNote);
+          const btn = document.getElementById("copyDropOrderBtn");
+          btn.textContent = dui.copiedBtn;
+          setTimeout(() => { btn.textContent = dui.copyBtn; }, 1600);
+        } catch (_) {}
+      });
       document.getElementById("goVatCalcBtn").addEventListener("click", () => {
         state.activeTab = "where";
         renderAll();
@@ -2827,7 +3495,10 @@
           renderVatCalculator();
         });
       });
-      setInterval(renderAlcoholClock, 30000);
+      setInterval(() => {
+        renderAlcoholClock();
+        renderDropCutoff();
+      }, 30000);
       document.getElementById("openWhereStaffBtn").addEventListener("click", () => {
         renderAll();
         document.getElementById("staffDialog").showModal();
