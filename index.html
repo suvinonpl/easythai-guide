@@ -115,15 +115,15 @@
     }
     .lang-bar {
       display: flex;
-      gap: 4px;
+      gap: 3px;
     }
     .lang-btn {
-      padding: 4px 9px;
+      padding: 4px 6px;
       border-radius: 6px;
       border: 1px solid #334155;
       background: #16203a;
       color: #cbd5e1;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       font-family: var(--font);
@@ -1234,7 +1234,8 @@
         </div>
         <div class="lang-bar" role="group" aria-label="Language">
           <button class="lang-btn active" type="button" data-lang="en">EN</button>
-          <button class="lang-btn" type="button" data-lang="zh">中文</button>
+          <button class="lang-btn" type="button" data-lang="zh">简体</button>
+          <button class="lang-btn" type="button" data-lang="tw">繁體</button>
           <button class="lang-btn" type="button" data-lang="tl">TL</button>
           <button class="lang-btn" type="button" data-lang="th">ไทย</button>
         </div>
@@ -1277,6 +1278,21 @@
           <button class="vat-intro-btn" id="goVatCalcBtn" type="button">
             Open VAT Refund Calculator &amp; Store Filter →
           </button>
+        </section>
+
+        <!-- 💵 Money, ATM ฿220 Fee & SuperRich Cheat Sheet -->
+        <section class="card" id="homeMoneyBox" style="border-color:#93c5fd; background:#f8fafc;">
+          <div style="font-weight:900; font-size:13px; color:#1e3a8a;" id="uiHomeMoneyTitle">💵 Cash, ฿220 ATM Fee &amp; SuperRich Tips</div>
+          <div id="uiHomeMoneyBody" style="font-size:12px; color:var(--text); line-height:1.5; margin-top:4px;"></div>
+          <a class="vat-intro-btn" id="uiSuperRichLink" href="https://www.google.com/maps/search/?api=1&query=SuperRich+Thailand+Ratchadamri" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-top:8px;">
+            📍 SuperRich HQ (Best Rate vs Airport) ↗
+          </a>
+        </section>
+
+        <!-- 🚫 Customs & Entry Red Lines -->
+        <section class="card" id="homeCustomsBox" style="border-color:#fca5a5; background:#fffafa;">
+          <div style="font-weight:900; font-size:13px; color:#991b1b;" id="uiHomeCustomsTitle">🚫 Customs &amp; Entry Red Lines (Strict Fines)</div>
+          <div id="uiHomeCustomsBody" style="font-size:12px; color:var(--text); line-height:1.5; margin-top:4px;"></div>
         </section>
 
         <div class="step-list" id="homeStepsList"></div>
@@ -1493,9 +1509,12 @@
           </form>
 
           <div id="dropOrderResult" class="drop-receipt">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
               <strong id="uiDropConfirmedTitle" style="color:#065f46;">✓ Custom Hotel Drop Slip Ready</strong>
               <span id="dropOrderCode" style="font-weight:900; font-family:monospace; color:#047857;"></span>
+            </div>
+            <div style="display:inline-flex; align-self:flex-start; padding:2px 7px; border-radius:999px; background:#ffffff; border:1px solid #86efac; font-size:10.5px; font-weight:800; color:#065f46;" id="dropOrderRefBadge">
+              Source: direct
             </div>
             <div id="dropOrderSummaryText" style="font-size:11.5px; color:#064e3b;"></div>
             <div style="font-size:11px; font-weight:800; color:#065f46;" id="uiDropReceptionLbl">
@@ -1510,6 +1529,9 @@
                 💬 Open WhatsApp ↗
               </a>
             </div>
+            <button id="copyDropJsonBtn" type="button" class="drop-quick-btn" style="width:100%; text-align:center; padding:6px;">
+              { } Copy Order JSON for Back-Office Dashboard
+            </button>
           </div>
         </section>
       </div>
@@ -1769,6 +1791,30 @@
             { num: "3", title: "📷 I-scan ang 7-11 Labels + Live Alcohol Hours", desc: "I-check agad ang Halal/allergy warnings, magpakita ng Thai Ask-Card, at tingnan kung bukas ang pagbebenta ng alak sa 7-11 ngayon." },
           ],
         },
+        tw: {
+          title: "泰國自由行懶人必備 101 — 換錢、退稅與必買",
+          sub: "右上角可切換語言 (EN / 简体 / 繁體 / TL / ไทย) — 全站自動顯示「泰銖 + 新台幣 NT$」雙幣參考價！",
+          tdacTitle: "🚨 行前必看：泰國電子入境卡 TDAC 100% 免費！",
+          tdacBody: "切勿點擊 Google 廣告中的收費山寨代辦網站（小心被騙 $30–$50 USD）！起飛前 72 小時內請務必只用下方泰國移民局唯一官網免費填寫：",
+          tdacLink: "開啟官方免費 TDAC 官網 (tdac.immigration.go.th) ↗",
+          vatTitle: "🧾 泰國購物可享旅客退稅（階梯退稅約 4%–6%）",
+          vatBodyHtml: "• 在貼有藍標 <em>VAT Refund</em> 的百貨/Big C 同店同日消費滿 <strong>฿2,000</strong>（約 NT$1,880），結帳出示護照索取 P.P.10 退稅單。<br/>• 依官方階梯表計算：฿2,000 退 ฿80、฿5,000 退 ฿250、฿10,000 退 ฿500、฿20,000 退 ฿1,060。<br/>• <strong>機場必記：</strong>總金額滿 <strong>฿20,000</strong> 務必先去海關櫃檯蓋章，<em>再辦理行李託運</em>！",
+          vatBtn: "開啟退稅計算機 & 篩選可退稅門市 →",
+          moneyTitle: "💵 曼谷換錢攻略 & ATM 手續費 ฿220 提醒",
+          moneyBodyHtml: "• 別在機場櫃檯大額換匯！帶乾淨台幣/美金現鈔去市區 <strong>SuperRich (綠標/橘標總店)</strong> 匯率最優。<br/>• 泰國各銀行 ATM 跨國提款統一收 <strong>฿220/筆</strong>，插卡若跳匯率換算務必選 <strong>Decline Conversion</strong>。",
+          moneyLink: "📍 導航去 SuperRich 水門總店 ↗",
+          customsTitle: "🚫 泰國海關三大紅線（重罰注意）",
+          customsBodyHtml: "• <strong>嚴禁電子煙 (Vape)：</strong>攜帶與使用皆屬違法，海關查獲面臨高額罰款。<br/>• <strong>免稅限額：</strong>香菸每人限帶 <strong>1 條 (200支)</strong>，酒類限 1 公升。<br/>• <strong>入境現金規定：</strong>抽查標準為每人至少等值 <strong>฿10,000 泰銖</strong>現鈔。",
+          goWhere: "開始比價：查泰國本地價 & 可刷卡/退稅門市 →",
+          goDrop: "立即體驗：📦 曼谷必買伴手禮自選直送飯店 (仿韓Kup) →",
+          goScan: "或開啟：📷 7-11 包裝掃描 & 即時買酒倒數 →",
+          quota: "✨ 免費贈送 3 次 AI 搜尋/拍照識別 • 換錢/退稅指南與 Top 6 永久免費 • 14天無限 Pass 僅 $5.99 (~NT$195)",
+          steps: [
+            { num: "1", title: "📍 比對泰銖/台幣本地價與門市付款方式", desc: "查熱搜 Top 6 (#1–#6)，一眼看清現金、Apple Pay、刷卡低消及 VAT 退稅門市，一鍵開啟地圖。" },
+            { num: "2", title: "📦 12款爆紅伴手禮 Mix & Match 直送飯店", desc: "一次選齊還魂梅 Mag Mag、座山肉鬆米餅、手標泰奶與大象褲，直接送到曼谷市區飯店大廳！" },
+            { num: "3", title: "📷 掃描 7-11 成分 + 即時買酒營業時段時鐘", desc: "秒查清真 Halal / 海鮮過敏 / 孕婦禁用成分，出示大字泰語卡，並查看 7-11 買酒是否鎖台。" },
+          ],
+        },
         th: {
           title: "คู่มือเที่ยวไทยเบื้องต้น — รู้ก่อนช้อป ไม่โดนหลอก",
           sub: "สลับภาษาได้ที่มุมขวาบน (EN / 中文 / TL / ไทย) — แปลงค่าเงินเป็น บาท + USD/หยวน/เปโซ อัตโนมัติ",
@@ -1834,6 +1880,28 @@
           cautionTitle: "注意 — 请查看辣度/成分提示",
           matchedSub: "已根据您的个人禁忌实时核对",
           allClearTag: "通过所有安全筛查",
+        },
+        tw: {
+          brand: "EasyThai 泰輕鬆指南",
+          sub: "曼谷購物比價 · 飯店直送 & 7-11 掃描指南",
+          tabHome: "🏠 指南",
+          tabWhere: "📍 去哪買",
+          tabDrop: "📦 送飯店",
+          tabScan: "📷 掃包裝",
+          profileTitle: "1. 您的飲食/護膚禁忌 (點擊切換)",
+          scanTitle: "2. 拍照掃描任何泰文包裝/藥品",
+          snapBtn: "拍照 / 上傳包裝圖片",
+          shelfLabel: "或點擊測試泰國 7-11 熱門商品：",
+          whatHow: "商品說明與使用方式",
+          thaiRaw: "泰文成分表解析",
+          fairPrice: "7-11 標準售價",
+          trapPrice: "觀光客溢價區",
+          staffBtn: "向店員/藥師出示泰語溝通卡",
+          safeTitle: "安全可用 — 符合您的設定",
+          dangerTitle: "請勿購買 — 含有您的禁忌成分！",
+          cautionTitle: "注意 — 請查看辣度/成分提示",
+          matchedSub: "已依據您的個人禁忌即時核對",
+          allClearTag: "通過所有安全篩查",
         },
         tl: {
           brand: "EasyThai Guide",
@@ -1989,10 +2057,10 @@
         },
       ];
 
-      // Automatic Dual-Currency Formatter: Pairs THB (฿) with USD (EN/TH), RMB (ZH), or PHP (TL)
+      // Automatic Dual-Currency Formatter: Pairs THB (฿) with USD (EN/TH), RMB (ZH), TWD (TW), or PHP (TL)
       function formatDualPrice(rawStr, lang) {
         if (!rawStr || typeof rawStr !== "string") return "";
-        const clean = rawStr.replace(/\s*\([~≈][$¥₱][^)]*\)/g, "").trim();
+        const clean = rawStr.replace(/\s*\([~≈][$¥₱NT][^)]*\)/g, "").trim();
         const matches = clean.match(/฿\s*([\d,]+(?:\.\d+)?)/g);
         if (!matches || matches.length === 0) return clean;
         const nums = matches
@@ -2006,6 +2074,10 @@
             const rmb = thb / 4.75;
             return "¥" + (rmb < 20 ? rmb.toFixed(1).replace(/\.0$/, "") : Math.round(rmb));
           }
+          if (lang === "tw") {
+            const twd = Math.round(thb * 0.94);
+            return "NT$" + twd.toLocaleString("en-US");
+          }
           if (lang === "tl") {
             const php = Math.round(thb * 1.7);
             return "₱" + php.toLocaleString("en-US");
@@ -2014,10 +2086,48 @@
           return "$" + (usd < 10 ? usd.toFixed(2).replace(/\.00$/, "") : Math.round(usd));
         }
 
-        const unit = lang === "zh" ? " RMB" : lang === "tl" ? " PHP" : " USD";
+        const unit = lang === "zh" ? " RMB" : lang === "tw" ? " TWD" : lang === "tl" ? " PHP" : " USD";
         const converted = nums.length === 1 ? conv(nums[0]) : conv(nums[0]) + "–" + conv(nums[1]);
         return clean + " (~" + converted + unit + ")";
       }
+
+      const EXTRA_HOME_INFO = {
+        en: {
+          moneyTitle: "💵 Cash, ฿220 ATM Fee & SuperRich Tips",
+          moneyBodyHtml: "• Avoid airport exchange counters for big sums — exchange clean USD/home bills at downtown <strong>SuperRich (Green/Orange HQ)</strong>.<br/>• All Thai ATMs charge a flat <strong>฿220 (~$6 USD)</strong> per withdrawal — tap <strong>Decline Conversion</strong> if prompted.",
+          moneyLink: "📍 Navigate to SuperRich Ratchadamri ↗",
+          customsTitle: "🚫 Customs & Entry Red Lines (Strict Fines)",
+          customsBodyHtml: "• <strong>Vapes / E-Cigs:</strong> 100% ILLEGAL to carry, import, or use in Thailand.<br/>• <strong>Duty-Free Cap:</strong> Max <strong>1 carton (200 cigarettes)</strong> &amp; 1L alcohol.<br/>• <strong>Cash Rule:</strong> Immigration random check requires <strong>฿10,000 cash/person</strong> (or equivalent).",
+        },
+        zh: {
+          moneyTitle: "💵 换泰铢攻略 & ATM 取现 ฿220 提醒",
+          moneyBodyHtml: "• 切勿在机场大额换汇！带无破损现金前往市区 <strong>SuperRich (绿/橘标总店)</strong> 汇率最佳。<br/>• 泰国 ATM 每次固定收 <strong>฿220 手续费</strong>（约 ¥46）— 如遇汇率转换提示请务必按 <strong>Decline Conversion</strong>。",
+          moneyLink: "📍 导航至 SuperRich 水门总店 ↗",
+          customsTitle: "🚫 泰国海关入境红线（重罚注意）",
+          customsBodyHtml: "• <strong>严禁电子烟：</strong>入境携带或吸食均违法，机场查获高额罚款。<br/>• <strong>免税限额：</strong>香烟每人限 <strong>1条 (200支)</strong>，酒类限 1 公升。<br/>• <strong>现金抽查：</strong>移民局规定每人随身带足等值 <strong>฿10,000 泰铢</strong>现金（手机余额不算）。",
+        },
+        tw: {
+          moneyTitle: "💵 曼谷換錢攻略 & ATM 手續費 ฿220 提醒",
+          moneyBodyHtml: "• 別在機場櫃檯大額換匯！帶乾淨台幣/美金現鈔去市區 <strong>SuperRich (綠標/橘標總店)</strong> 匯率最優。<br/>• 泰國各銀行 ATM 跨國提款統一收 <strong>฿220/筆</strong>，插卡若跳匯率換算務必選 <strong>Decline Conversion</strong>。",
+          moneyLink: "📍 導航去 SuperRich 水門總店 ↗",
+          customsTitle: "🚫 泰國海關三大紅線（重罰注意）",
+          customsBodyHtml: "• <strong>嚴禁電子煙 (Vape)：</strong>攜帶與使用皆屬違法，海關查獲面臨高額罰款。<br/>• <strong>免稅限額：</strong>香菸每人限帶 <strong>1 條 (200支)</strong>，酒類限 1 公升。<br/>• <strong>入境現金規定：</strong>抽查標準為每人至少等值 <strong>฿10,000 泰銖</strong>現鈔。",
+        },
+        tl: {
+          moneyTitle: "💵 Cash, ฿220 ATM Fee & SuperRich Tips",
+          moneyBodyHtml: "• Huwag magpapalit ng malaki sa airport — pumunta sa <strong>SuperRich (Pratunam HQ)</strong> sa city para sa best PHP/USD rate.<br/>• May flat <strong>฿220 (~₱375) fee</strong> bawat ATM withdrawal sa Thailand — piliin ang <strong>Decline Conversion</strong>.",
+          moneyLink: "📍 Buksan ang SuperRich sa Maps ↗",
+          customsTitle: "🚫 Customs & Entry Red Lines (Strict Fines)",
+          customsBodyHtml: "• <strong>Vapes / E-Cigs:</strong> 100% BAWAL ipasok o gamitin sa Thailand.<br/>• <strong>Duty-Free Limit:</strong> Max <strong>1 carton (200 sticks)</strong> at 1L alak lang.<br/>• <strong>Show Money:</strong> Random check ay <strong>฿10,000 cash/person</strong>.",
+        },
+        th: {
+          moneyTitle: "💵 ทริคแลกเงิน SuperRich & เตือนค่ากด ATM ฿220",
+          moneyBodyHtml: "• แนะนำเพื่อนต่างชาติไม่ให้แลกเงินก้อนใหญ่ที่สนามบิน ให้ไป <strong>SuperRich (เขียว/ส้ม ประตูน้ำ)</strong> แทน<br/>• ตู้ ATM ในไทยคิดค่าธรรมเนียมบัตรต่างชาติ <strong>฿220/ครั้ง</strong> ควรกดรวมทีเดียวและกด <strong>Decline Conversion</strong>",
+          moneyLink: "📍 ปักหมุด SuperRich ราชดำริ ↗",
+          customsTitle: "🚫 3 กฎเหล็กศุลกากร & ตม. ไทย (ค่าปรับสูง)",
+          customsBodyHtml: "• <strong>ห้ามบุหรี่ไฟฟ้า 100%:</strong> นำเข้าหรือสูบมีโทษปรับหนัก<br/>• <strong>ลิมิตปลอดภาษี:</strong> บุหรี่ไม่เกิน <strong>1 คอตตอน (200 มวน)</strong> และสุราไม่เกิน 1 ลิตร<br/>• <strong>เงินสดติดตัวเข้าเมือง:</strong> เกณฑ์สุ่มตรวจ <strong>฿10,000/คน</strong>",
+        },
+      };
 
       // Reusable Payment Method Presets (4 Languages)
       const PAY_PRESETS = {
@@ -2693,63 +2803,63 @@
       const DROP_ITEMS = [
         {
           id: "hongthai", icon: "🌿", halal: true, warn: false,
-          tags: { en: "Halal ✓ • FDA Herbal", zh: "清真 ✓ • 泰药监认证", tl: "Halal ✓ • FDA Herbal", th: "ฮาลาล ✓ • อย.สมุนไพร" },
-          en: "Hong Thai Inhaler (2-Jar)", zh: "八仙青草鼻通 (2罐装)", tl: "Hong Thai Inhaler (2-Jar)", th: "ยาดมหงส์ไทย (แพ็ก 2 กระปุก)",
+          tags: { en: "Halal ✓ • FDA Herbal", zh: "清真 ✓ • 泰药监认证", tw: "清真 ✓ • 泰藥監認證", tl: "Halal ✓ • FDA Herbal", th: "ฮาลาล ✓ • อย.สมุนไพร" },
+          en: "Hong Thai Inhaler (2-Jar)", zh: "八仙青草鼻通 (2罐装)", tw: "紅標八仙草本鼻通 (2罐)", tl: "Hong Thai Inhaler (2-Jar)", th: "ยาดมหงส์ไทย (แพ็ก 2 กระปุก)",
+        },
+        {
+          id: "pastel", icon: "🎨", halal: true, warn: false,
+          tags: { en: "Halal ✓ • Viral Slide", zh: "清真 ✓ • 网红滑盖", tw: "清真 ✓ • 網美滑蓋款", tl: "Halal ✓ • Viral Slide", th: "ฮาลาล ✓ • สไลด์ยอดฮิต" },
+          en: "Pastel Slide Inhaler (2x)", zh: "Pastel 滑盖香氛鼻通 (2支)", tw: "Pastel 滑蓋香氛鼻通 (2支)", tl: "Pastel Slide Inhaler (2x)", th: "ยาดม Pastel แบบสไลด์ (2 ชิ้น)",
         },
         {
           id: "chatramue", icon: "🍵", halal: true, warn: false,
-          tags: { en: "Halal ✓ • Carry-on ✓", zh: "清真 ✓ • 可随身登机", tl: "Halal ✓ • Carry-on ✓", th: "ฮาลาล ✓ • ขึ้นเครื่องได้" },
-          en: "ChaTraMue Thai Tea Pack", zh: "手标泰式奶茶茶叶包", tl: "ChaTraMue Thai Tea Pack", th: "ชาตรามือ ต้นตำรับ",
+          tags: { en: "Halal ✓ • Carry-on ✓", zh: "清真 ✓ • 可随身登机", tw: "清真 ✓ • 可隨身登機", tl: "Halal ✓ • Carry-on ✓", th: "ฮาลาล ✓ • ขึ้นเครื่องได้" },
+          en: "ChaTraMue Thai Tea Pack", zh: "手标泰式奶茶茶叶包", tw: "手標泰式奶茶茶葉包", tl: "ChaTraMue Thai Tea Pack", th: "ชาตรามือ ต้นตำรับ",
         },
         {
           id: "mango", icon: "🥭", halal: true, warn: false,
-          tags: { en: "Halal ✓ • Carry-on ✓", zh: "清真 ✓ • 可随身登机", tl: "Halal ✓ • Carry-on ✓", th: "ฮาลาล ✓ • ขึ้นเครื่องได้" },
-          en: "Kunna Dried Mango (Big)", zh: "Kunna 金枕芒果干大包", tl: "Kunna Dried Mango (Big)", th: "มะม่วงอบแห้ง Kunna ถุงใหญ่",
+          tags: { en: "Halal ✓ • Carry-on ✓", zh: "清真 ✓ • 可随身登机", tw: "清真 ✓ • 可隨身登機", tl: "Halal ✓ • Carry-on ✓", th: "ฮาลาล ✓ • ขึ้นเครื่องได้" },
+          en: "Kunna Dried Mango (Big)", zh: "Kunna 金枕芒果干大包", tw: "Kunna 金枕芒果乾大包", tl: "Kunna Dried Mango (Big)", th: "มะม่วงอบแห้ง Kunna ถุงใหญ่",
+        },
+        {
+          id: "magmag", icon: "🍑", halal: true, warn: false,
+          tags: { en: "Halal ✓ • Viral #1", zh: "清真 ✓ • 小红书头牌", tw: "清真 ✓ • 還魂梅必買", tl: "Halal ✓ • Viral #1", th: "ฮาลาล ✓ • ไวรัลอันดับ 1" },
+          en: "Mag Mag Return Plum (2x)", zh: "Mag Mag 还魂梅 (2大包)", tw: "Mag Mag 還魂梅 (2大包)", tl: "Mag Mag Sour Plum (2x)", th: "บ๊วย Mag Mag คืนชีพ (2 ซอง)",
         },
         {
           id: "seaweed", icon: "🌊", halal: true, warn: false,
-          tags: { en: "Halal ✓ • Carry-on ✓", zh: "清真 ✓ • 可随身登机", tl: "Halal ✓ • Carry-on ✓", th: "ฮาลาล ✓ • ขึ้นเครื่องได้" },
-          en: "Tao Kae Noi Seaweed (6x)", zh: "小老板烤海苔 (6片装)", tl: "Tao Kae Noi Seaweed (6x)", th: "สาหร่ายเถ้าแก่น้อย (6 ซอง)",
+          tags: { en: "Halal ✓ • Carry-on ✓", zh: "清真 ✓ • 可随身登机", tw: "清真 ✓ • 可隨身登機", tl: "Halal ✓ • Carry-on ✓", th: "ฮาลาล ✓ • ขึ้นเครื่องได้" },
+          en: "Tao Kae Noi Seaweed (6x)", zh: "小老板烤海苔 (6片装)", tw: "小老闆烤海苔 (6片裝)", tl: "Tao Kae Noi Seaweed (6x)", th: "สาหร่ายเถ้าแก่น้อย (6 ซอง)",
+        },
+        {
+          id: "chaosua", icon: "🍘", halal: false, warn: true,
+          tags: { en: "⚠️ Pork • Viral Crisp", zh: "⚠️ 含猪肉松 • 爆款锅巴", tw: "⚠️ 含豬肉鬆 • 座山米餅", tl: "⚠️ Pork • Crispy Rice", th: "⚠️ มีหมู • ไวรัลจีน/TW" },
+          en: "Chao Sua Rice Cracker", zh: "Chao Sua 座山肉松米饼", tw: "Chao Sua 座山肉鬆米餅", tl: "Chao Sua Crispy Rice", th: "ข้าวตังหมูหยองเจ้าสัว",
+        },
+        {
+          id: "mama", icon: "🍜", halal: false, warn: true,
+          tags: { en: "⚠️ Seafood • KR/EN Hit", zh: "⚠️ 含海鲜 • 韩欧美爆买", tw: "⚠️ 含海鮮 • 必買泡麵", tl: "⚠️ Seafood • KR/EN Hit", th: "⚠️ ซีฟู้ด • ฮิตเกาหลี/ฝรั่ง" },
+          en: "MAMA Creamy Tom Yum (4x)", zh: "MAMA 浓汤冬阴功泡面(4包)", tw: "MAMA 濃湯冬蔭功泡麵(4包)", tl: "MAMA Creamy Tom Yum (4x)", th: "มาม่าต้มยำกุ้งน้ำข้น (4 ซอง)",
         },
         {
           id: "bento", icon: "🌶️", halal: false, warn: true,
-          tags: { en: "⚠️ Seafood • Spicy", zh: "⚠️ 含海鲜 • 辣味", tl: "⚠️ Seafood • Spicy", th: "⚠️ อาหารทะเล • เผ็ด" },
-          en: "Bento Squid Snack (4-Pack)", zh: "Bento 超辣鱿鱼片 (4包)", tl: "Bento Squid Snack (4x)", th: "ปลาหมึกเบนโตะ (4 ซอง)",
+          tags: { en: "⚠️ Seafood • Spicy", zh: "⚠️ 含海鲜 • 辣味", tw: "⚠️ 含海鮮 • 香辣魷魚", tl: "⚠️ Seafood • Spicy", th: "⚠️ อาหารทะเล • เผ็ด" },
+          en: "Bento Squid Snack (4-Pack)", zh: "Bento 超辣鱿鱼片 (4包)", tw: "Bento 超辣魷魚片 (4包)", tl: "Bento Squid Snack (4x)", th: "ปลาหมึกเบนโตะ (4 ซอง)",
         },
         {
           id: "pocky", icon: "🍪", halal: true, warn: false,
-          tags: { en: "Halal ✓ • TH Exclusive", zh: "清真 ✓ • 泰国限定", tl: "Halal ✓ • TH Exclusive", th: "ฮาลาล ✓ • รสเฉพาะไทย" },
-          en: "Pocky Mango/Banana (3x)", zh: "泰国限定芒果香蕉百奇(3盒)", tl: "Pocky Mango/Banana (3x)", th: "ป๊อกกี้มะม่วง/กล้วย (3 กล่อง)",
-        },
-        {
-          id: "kohkae", icon: "🥜", halal: true, warn: true,
-          tags: { en: "Halal ✓ • ⚠️ Peanuts", zh: "清真 ✓ • ⚠️ 含花生", tl: "Halal ✓ • ⚠️ Peanuts", th: "ฮาลาล ✓ • ⚠️ ถั่วลิสง" },
-          en: "Koh-Kae Peanuts (2-Tin)", zh: "大哥花生豆椰奶/冬阴功(2罐)", tl: "Koh-Kae Peanuts (2-Tin)", th: "ถั่วโก๋แก่ (แพ็ก 2 กระป๋อง)",
-        },
-        {
-          id: "candy", icon: "🍬", halal: true, warn: false,
-          tags: { en: "Halal ✓ • Carry-on ✓", zh: "清真 ✓ • 可随身登机", tl: "Halal ✓ • Carry-on ✓", th: "ฮาลาล ✓ • ขึ้นเครื่องได้" },
-          en: "Milk Tea & Durian Candies", zh: "泰奶糖+金枕榴莲糖礼袋", tl: "Milk Tea & Durian Candies", th: "ลูกอมชานมไทย & ทุเรียน",
+          tags: { en: "Halal ✓ • TH Exclusive", zh: "清真 ✓ • 泰国限定", tw: "清真 ✓ • 泰國限定口味", tl: "Halal ✓ • TH Exclusive", th: "ฮาลาล ✓ • รสเฉพาะไทย" },
+          en: "Pocky Mango/Banana (3x)", zh: "泰国限定芒果香蕉百奇(3盒)", tw: "泰國限定芒果香蕉Pocky(3盒)", tl: "Pocky Mango/Banana (3x)", th: "ป๊อกกี้มะม่วง/กล้วย (3 กล่อง)",
         },
         {
           id: "srichand", icon: "✨", halal: false, warn: false,
-          tags: { en: "FDA Cosmetics ✓ • Dry", zh: "药监备案 ✓ • 粉状登机", tl: "FDA Cosmetics ✓ • Dry", th: "อย.เครื่องสำอาง ✓ • แห้ง" },
-          en: "Srichand Translucent Mini", zh: "Srichand 紫罐控油散粉", tl: "Srichand Powder Mini", th: "แป้งศรีจันทร์ ตลับพกพา",
-        },
-        {
-          id: "smooto", icon: "🧴", halal: false, warn: false,
-          tags: { en: "FDA Cosmetics ✓ • <100ml", zh: "药监备案 ✓ • 登机小样", tl: "FDA Cosmetics ✓ • <100ml", th: "อย.เครื่องสำอาง ✓ • ซอง<100ml" },
-          en: "Smooto Aloe Gel (3-Sachet)", zh: "7-11 芦荟蜗牛精华 (3袋)", tl: "Smooto Aloe Gel (3x)", th: "เจลว่านหางจระเข้ Smooto (3ซอง)",
+          tags: { en: "FDA Cosmetics ✓ • Dry", zh: "药监备案 ✓ • 粉状登机", tw: "藥監備案 ✓ • 粉狀登機", tl: "FDA Cosmetics ✓ • Dry", th: "อย.เครื่องสำอาง ✓ • แห้ง" },
+          en: "Srichand Translucent Mini", zh: "Srichand 紫罐控油散粉", tw: "Srichand 紫罐控油蜜粉", tl: "Srichand Powder Mini", th: "แป้งศรีจันทร์ ตลับพกพา",
         },
         {
           id: "elephant", icon: "🐘", halal: true, warn: false,
-          tags: { en: "Gift ✓ • Sizes M–4XL", zh: "伴手礼 ✓ • M–4XL大码", tl: "Gift ✓ • Sizes M–4XL", th: "ของขวัญ ✓ • ไซส์ M–4XL" },
-          en: "Zipper Elephant Pants (1x)", zh: "拉链口袋大象裤 (1条)", tl: "Zipper Elephant Pants (1x)", th: "กางเกงช้างกระเป๋าซิป (1 ตัว)",
-        },
-        {
-          id: "lipbalm", icon: "🥥", halal: true, warn: false,
-          tags: { en: "Carry-on ✓ • Gift Set", zh: "随身登机 ✓ • 伴手礼", tl: "Carry-on ✓ • Gift Set", th: "ขึ้นเครื่องได้ ✓ • ชุดของขวัญ" },
-          en: "Coconut Balm + Silk Pouch", zh: "椰子润唇膏+泰丝小袋", tl: "Coconut Balm + Silk Pouch", th: "ลิปบาล์มมะพร้าว + กระเป๋าไหม",
+          tags: { en: "Gift ✓ • Sizes M–4XL", zh: "伴手礼 ✓ • M–4XL大码", tw: "伴手禮 ✓ • M–4XL尺寸", tl: "Gift ✓ • Sizes M–4XL", th: "ของขวัญ ✓ • ไซส์ M–4XL" },
+          en: "Zipper Elephant Pants (1x)", zh: "拉链口袋大象裤 (1条)", tw: "拉鍊口袋大象褲 (1件)", tl: "Zipper Elephant Pants (1x)", th: "กางเกงช้างกระเป๋าซิป (1 ตัว)",
         },
       ];
 
@@ -2898,6 +3008,54 @@
           copiedBtn: "✓ Nakopya!",
           waBtn: "💬 Buksan sa WhatsApp ↗",
         },
+        tw: {
+          cutoffOpenTitle: "🟢 曼谷飯店次日專送 預約開放中",
+          cutoffAfterTitle: "🌙 最快可選後天起送達飯店",
+          cutoffOpenMsg: "在 {dur} 內（曼谷 22:00 前）下單 → 明早退房前送達飯店櫃檯！",
+          cutoffAfterMsg: "已過 22:00 截單時間 — 請在下方日曆選擇 2–7 天內的任意日期！",
+          cutoffSub: "100% 可隨身登機 + 泰藥監合規自由搭配禮盒 • 曼谷市區含免運費專送。",
+          zoneHint: "配送範圍：暹羅 Siam • 水門 • 阿索克 Asok • 素坤逸 • 是隆 • 考山路",
+          trust: ["🚚 含曼谷市區免運費", "✈️ 100% 無液體可登機", "💳 Visa/MC & Apple Pay (THB)", "📱 免泰國手機號"],
+          sizeHeading: "1. 選擇禮盒規格（皆含曼谷市區免運）",
+          stdTitle: "標準裝 Standard",
+          stdSub: "任選 6 件單品 • ~1.2 公斤",
+          jmbTitle: "超值家庭裝 Jumbo",
+          jmbSub: "任選 12 件單品 • ~2.3 公斤",
+          bestBadge: "最划算 (省฿490)",
+          boxesHeading: "2. 自由搭配 12 款泰國爆紅必買伴手禮",
+          quickBest: "✨ 一鍵熱門組合",
+          quickHalal: "☪️ 清真 / 無海鮮",
+          quickClear: "↺ 清空重選",
+          statusReady: "已選 {n} / {cap} 件 ✓ 可以送出！",
+          statusNeed: "已選 {n} / {cap} 件 — 還需再加 {left} 件",
+          upsellBtn: "升級 12 件超值裝 (฿1,890) →",
+          formHeading: "3. 日曆自選日期（未來 1–7 天）與飯店資訊",
+          wrapLbl: "+ {amt} 機場防震氣泡膜 + 防水封箱打包",
+          metaLbl: "目前禮盒：",
+          itemUnit: "件",
+          weightUnit: "公斤",
+          feeLbl: "曼谷市區專送費：",
+          feeFree: "免費（已包含）",
+          totalLbl: "訂單總額（泰銖結算）：",
+          hotelPh: "曼谷市區飯店英文名 (如 Centara Grand / Asok Hotel)",
+          guestPh: "入住人護照拼音姓名",
+          roomPh: "房號 或 入住確認號",
+          dateLbl: "送達日期（可選未來 1–7 天）",
+          contactPh: "LINE / WhatsApp / Email (接收櫃檯送達照片)",
+          notePh: "備註（如大象褲 XL 碼、退房時間）",
+          slots: [
+            "上午 09:00–11:30 (趕在12點退房前送達)",
+            "下午 13:00–17:00 (放飯店櫃檯代收)",
+          ],
+          submitBtn: "確認預約客製禮盒 (展示版) — ",
+          incompleteAlert: "請再加選 {left} 件商品填滿目前 {size} 禮盒 ({n}/{cap})！",
+          limitHint: "目前禮盒已滿 ({cap}/{cap})！可點擊升級 Jumbo 裝或先減 1 件再換。",
+          confirmedTitle: "✓ 客製手信閃送預約單已產生",
+          receptionLbl: "可出示或傳給飯店櫃檯的泰文代收說明：",
+          copyBtn: "📋 複製訂單與泰文代收卡",
+          copiedBtn: "✓ 已複製！",
+          waBtn: "💬 WhatsApp 聯繫派送 ↗",
+        },
         th: {
           cutoffOpenTitle: "🟢 เปิดจองส่งของฝากวันถัดไป (Next-Day BKK Drop)",
           cutoffAfterTitle: "🌙 รอบถัดไปที่ว่าง: มะรืนนี้เป็นต้นไป",
@@ -2948,6 +3106,18 @@
         },
       };
 
+      const urlParams = (function () {
+        try { return new URLSearchParams(location.search || ""); } catch (_) { return new URLSearchParams(""); }
+      })();
+
+      const initialLang = (function () {
+        const l = (urlParams.get("lang") || "").toLowerCase();
+        if (["en", "zh", "tw", "tl", "th"].includes(l)) return l;
+        return "en";
+      })();
+
+      const initialRef = (urlParams.get("ref") || urlParams.get("utm_source") || "direct").slice(0, 48);
+
       const initialHashTab = (function () {
         const h = (location.hash || "").toLowerCase();
         if (h === "#drop") return "drop";
@@ -2957,14 +3127,15 @@
       })();
 
       const state = {
-        lang: "en",
+        lang: initialLang,
+        refSource: initialRef,
         activeTab: initialHashTab,
         selectedWhereId: "souvenirs",
         vatOnly: false,
         vatAmount: 5000,
         customWhereGuide: null,
         dropSize: "standard",
-        dropPicks: { hongthai: 1, chatramue: 1, mango: 1, seaweed: 1, pocky: 1, elephant: 1 },
+        dropPicks: { hongthai: 1, pastel: 1, chatramue: 1, mango: 1, magmag: 1, elephant: 1 },
         dropDate: "",
         dropWrapAddon: false,
         lastDropOrder: null,
@@ -2990,6 +3161,11 @@
         } catch (_) {}
       }
 
+      function pickLang(obj) {
+        if (!obj) return "";
+        return obj[state.lang] || (state.lang === "tw" ? obj.zh : null) || obj.en;
+      }
+
       function renderChips() {
         const wrap = document.getElementById("profileChips");
         wrap.innerHTML = "";
@@ -2997,7 +3173,7 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "chip" + (state.activeFilters[f.id] ? " active" : "");
-          btn.textContent = (state.activeFilters[f.id] ? "✓ " : "+ ") + f[state.lang];
+          btn.textContent = (state.activeFilters[f.id] ? "✓ " : "+ ") + pickLang(f);
           btn.addEventListener("click", () => {
             state.activeFilters[f.id] = !state.activeFilters[f.id];
             renderAll();
@@ -3040,7 +3216,7 @@
       }
 
       function renderAlcoholClock() {
-        const ex = EXTRA_UI[state.lang] || EXTRA_UI.en;
+        const ex = pickLang(EXTRA_UI);
         const box = document.getElementById("alcoholStatusBox");
         if (!box) return;
         let bkkStr = "12:00";
@@ -3082,7 +3258,7 @@
       }
 
       function renderVatCalculator() {
-        const ex = EXTRA_UI[state.lang] || EXTRA_UI.en;
+        const ex = pickLang(EXTRA_UI);
         document.getElementById("uiVatCalcTitle").textContent = ex.vatCalcTitle;
         document.getElementById("uiVatResLbl").textContent = ex.vatResLbl;
         const amt = state.vatAmount || 0;
@@ -3286,6 +3462,7 @@
           resBox.style.display = "flex";
           document.getElementById("uiDropConfirmedTitle").textContent = dui.confirmedTitle;
           document.getElementById("dropOrderCode").textContent = o.code;
+          document.getElementById("dropOrderRefBadge").textContent = "Source: " + (o.ref || state.refSource || "direct") + " • Lang: " + state.lang.toUpperCase();
           document.getElementById("dropOrderSummaryText").textContent = o.summary;
           document.getElementById("uiDropReceptionLbl").textContent = dui.receptionLbl;
           document.getElementById("dropReceptionThai").textContent = o.thaiNote;
@@ -3298,9 +3475,11 @@
       }
 
       function renderAll() {
-        const t = UI_TEXT[state.lang];
-        const hui = HOME_UI[state.lang] || HOME_UI.en;
-        const ex = EXTRA_UI[state.lang] || EXTRA_UI.en;
+        const t = pickLang(UI_TEXT);
+        const hui = pickLang(HOME_UI);
+        const ex = pickLang(EXTRA_UI);
+        const hm = pickLang(EXTRA_HOME_INFO);
+        document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("active", b.dataset.lang === state.lang));
         document.getElementById("uiBrandTitle").textContent = t.brand;
         document.getElementById("uiSubtitle").textContent = t.sub;
         document.getElementById("tabBtnHome").textContent = t.tabHome;
@@ -3308,7 +3487,7 @@
         document.getElementById("tabBtnDrop").textContent = t.tabDrop;
         document.getElementById("tabBtnScan").textContent = t.tabScan;
 
-        // Render Thailand Starter Home Guide (TDAC Alert + VAT Intro + 3 Steps)
+        // Render Thailand Starter Home Guide (TDAC + VAT + Money/ATM + Customs + 3 Steps)
         document.getElementById("uiHomeTitle").textContent = hui.title;
         document.getElementById("uiHomeSub").textContent = hui.sub;
         document.getElementById("uiTdacTitle").textContent = hui.tdacTitle;
@@ -3317,6 +3496,11 @@
         document.getElementById("uiHomeVatTitle").textContent = hui.vatTitle;
         document.getElementById("uiHomeVatBody").innerHTML = hui.vatBodyHtml;
         document.getElementById("goVatCalcBtn").textContent = hui.vatBtn;
+        document.getElementById("uiHomeMoneyTitle").textContent = hm.moneyTitle;
+        document.getElementById("uiHomeMoneyBody").innerHTML = hm.moneyBodyHtml;
+        document.getElementById("uiSuperRichLink").textContent = hm.moneyLink;
+        document.getElementById("uiHomeCustomsTitle").textContent = hm.customsTitle;
+        document.getElementById("uiHomeCustomsBody").innerHTML = hm.customsBodyHtml;
         document.getElementById("uiGoWhereBtn").textContent = hui.goWhere;
         document.getElementById("uiGoDropBtn").textContent = hui.goDrop;
         document.getElementById("uiGoScanBtn").textContent = hui.goScan;
@@ -3362,7 +3546,7 @@
         renderShelf();
 
         const prod = state.customScan || PRODUCTS.find((x) => x.id === state.selectedId);
-        const cpy = prod.copy[state.lang] || prod.copy.en;
+        const cpy = pickLang(prod.copy);
 
         const thumb = document.getElementById("prodThumb");
         if (prod.imgUrl) {
@@ -3384,7 +3568,7 @@
           prod.trapSource || "Source: Tourist souvenir stall & night market price comparison";
 
         // Populate Online Hotel-Delivery Links on Scan Tab too (with Dual Currency + Payment info)
-        const rui = RANK_UI[state.lang] || RANK_UI.en;
+        const rui = pickLang(RANK_UI);
         document.getElementById("uiScanOnlineTitle").textContent = rui.onlineTitle;
         const scanOnlineWrap = document.getElementById("scanOnlineLinks");
         const scanKw = encodeURIComponent(prod.thaiName || cpy.name);
@@ -3440,7 +3624,7 @@
           hits.forEach((h) => {
             const span = document.createElement("span");
             span.className = "flag-tag" + (h.level === "caution" ? " warn" : "");
-            span.textContent = (h.level === "danger" ? "✕ " : "! ") + (h[state.lang] || h.en);
+            span.textContent = (h.level === "danger" ? "✕ " : "! ") + pickLang(h);
             flist.appendChild(span);
           });
         }
@@ -3494,7 +3678,7 @@
         });
 
         const wItem = state.customWhereGuide || WHERE_GUIDES.find((g) => g.id === state.selectedWhereId);
-        const wCopy = wItem[state.lang] || wItem.en;
+        const wCopy = pickLang(wItem);
         document.getElementById("whereIcon").textContent = wItem.icon || "🛍️";
         document.getElementById("whereTitle").textContent = wCopy.title;
         document.getElementById("whereFairPrice").textContent = formatDualPrice(wItem.fairPrice, state.lang);
@@ -3543,9 +3727,9 @@
         } else {
           storeListEl.innerHTML = storesArr
             .map((st) => {
-              const sc = st[state.lang] || st.en;
+              const sc = pickLang(st);
               const paySource = st.payments || st.pay || PAY_PRESETS.bigCMall;
-              const payItems = paySource[state.lang] || paySource.en || [];
+              const payItems = pickLang(paySource) || [];
               const mapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(st.mapQuery || "Big C Bangkok");
               const vatHtml = st.vatRefund
                 ? '<div><span class="vat-tag yes">' + ex.vatYes + '</span>' +
@@ -3643,7 +3827,7 @@
         const fresh = {};
         DROP_ITEMS.forEach((it) => { fresh[it.id] = 0; });
         if (mode === "best") {
-          const seq = ["hongthai", "chatramue", "mango", "seaweed", "pocky", "elephant", "srichand", "smooto", "kohkae", "candy", "bento", "lipbalm"];
+          const seq = ["hongthai", "magmag", "chatramue", "mango", "pastel", "elephant", "seaweed", "pocky", "mama", "chaosua", "srichand", "bento"];
           for (let i = 0; i < cap; i++) fresh[seq[i % seq.length]]++;
         } else if (mode === "halal") {
           const seq = DROP_ITEMS.filter((it) => it.halal && !it.warn).map((it) => it.id);
@@ -3711,13 +3895,26 @@
           (state.dropWrapAddon ? " + Airport Bubble-Wrap" : "") +
           " | " + hotel + " (" + guest + " / " + room + ") • " + dropDate + " • " + slot +
           " • " + formatDualPrice("฿" + tot.total.toLocaleString("en-US"), state.lang) +
+          " | Ref: " + state.refSource +
           (note ? " | Note: " + note : "");
         const thaiNote =
           "เรียนแผนกต้อนรับ โรงแรม " + hotel +
           "\nจะมีพัสดุ EasyThai Hotel Drop (" + code + ") มาส่งให้คุณ " + guest +
           " (" + room + ") วันที่ " + dropDate + " รอบส่ง " + slot +
           " ชำระเงินเรียบร้อยแล้ว รบกวนรับฝากไว้ที่เคาน์เตอร์ด้วยครับ/ค่ะ";
-        state.lastDropOrder = { code, summary, thaiNote };
+        const orderRecord = {
+          code, hotel, guest, room, size: state.dropSize, wrap: state.dropWrapAddon,
+          total: tot.total, date: dropDate, slot, ref: state.refSource, lang: state.lang,
+          note, status: "new", picks: { ...state.dropPicks }, summary, thaiNote,
+        };
+        try {
+          const prev = JSON.parse(localStorage.getItem("easythai_drop_orders_v1") || "[]");
+          if (Array.isArray(prev)) {
+            prev.unshift(orderRecord);
+            localStorage.setItem("easythai_drop_orders_v1", JSON.stringify(prev.slice(0, 50)));
+          }
+        } catch (_) {}
+        state.lastDropOrder = orderRecord;
         renderDropPanel();
       });
       document.getElementById("copyDropOrderBtn").addEventListener("click", async () => {
@@ -3728,6 +3925,16 @@
           const btn = document.getElementById("copyDropOrderBtn");
           btn.textContent = dui.copiedBtn;
           setTimeout(() => { btn.textContent = dui.copyBtn; }, 1600);
+        } catch (_) {}
+      });
+      document.getElementById("copyDropJsonBtn").addEventListener("click", async () => {
+        if (!state.lastDropOrder) return;
+        try {
+          const { summary, thaiNote, ...exportObj } = state.lastDropOrder;
+          await navigator.clipboard.writeText(JSON.stringify(exportObj));
+          const b = document.getElementById("copyDropJsonBtn");
+          b.textContent = "✓ Copied Order JSON! Paste into Back-Office";
+          setTimeout(() => { b.textContent = "{ } Copy Order JSON for Back-Office Dashboard"; }, 1800);
         } catch (_) {}
       });
       document.getElementById("goVatCalcBtn").addEventListener("click", () => {
